@@ -1,0 +1,6 @@
+ordinal,name,seg,offset,flags,kind
+1,?SIMPLEABORT@@ZCHPBUHDC__@@H@Z,5,ae78,1,movable
+2,?DRAWCELLINTERFACE@@ZCXPBUHDC__@@PEUTAGRECT@@PEXH@Z,3,da0c,1,movable
+3,___EXPORTEDSTUB,2,6b46,1,movable
+4,_AFX_VERSION,1,8fe0,1,movable
+5,?ALGOFRAMEPAINTINTERFACE@@ZCXPBUHDC__@@PEUTAGRECT@@PEXH@Z,5,0bfa,1,movable

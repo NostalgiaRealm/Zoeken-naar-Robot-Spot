@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-03T08:50:56.420Z",
+ "url": "https://games.nostalgiarealm.com/zoekennaarrobotspot/?keeprunning&debug=text",
+ "viewportCss": [
+  800,
+  360
+ ],
+ "dpr": 2,
+ "throttle": 8,
+ "throttled": {
+  "page": true,
+  "worker": false,
+  "workerError": "cdpSession.send: Protocol error (Emulation.setCPUThrottlingRate): 'Emulation.setCPUThrottlingRate' wasn't found"
+ },
+ "seconds": 40,
+ "warm": 8,
+ "drawingBuffer": [
+  1600,
+  720
+ ],
+ "stageCss": {
+  "x": 160,
+  "y": 0,
+  "w": 480,
+  "h": 360
+ },
+ "renderer": "webgl2",
+ "settings": {
+  "resolution": "auto",
+  "renderScale": 100,
+  "pauseOnBlur": true,
+  "keypad": "auto",
+  "muted": false
+ },
+ "frameTimeMs": {
+  "n": 2400,
+  "mean": 16.67,
+  "p50": 16.67,
+  "p95": 16.67,
+  "p99": 16.67,
+  "max": 16.67
+ },
+ "mainThreadWorkPerFrameMs": {
+  "n": 2400,
+  "mean": 0.11,
+  "p50": 0.01,
+  "p95": 0.74,
+  "p99": 1.59,
+  "max": 3.32
+ },
+ "fps": {
+  "mean": 60,
+  "p95FrameFps": 60
+ },
+ "slowFrames": {
+  "over33ms": 0,
+  "over50ms": 0
+ },
+ "workerBusyPercent": 2.7,
+ "gameFramesPresented": 497,
+ "gameFramesPerSecond": 12.4,
+ "bot": {
+  "answered": 15,
+  "fired": 19,
+  "during": 41
+ },
+ "audioEvents": 107,
+ "errors": [],
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.7632.6 Safari/537.36",
+ "screenshot": "public-8x.png"
+}

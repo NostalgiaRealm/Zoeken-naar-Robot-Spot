@@ -1,0 +1,8 @@
+original-game-decompiled/** linguist-vendored
+public/game/** linguist-generated
+public/src/** linguist-generated
+*.wasm binary
+*.MBD binary
+*.HLP binary
+*.DLL binary
+*.EXE binary

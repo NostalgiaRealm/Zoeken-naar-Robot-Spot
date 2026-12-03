@@ -1,0 +1,39 @@
+address,length,type,value,referenced_from_functions
+1008:0084,26,string,"R6000
+- stack overflow
+",1000:0280
+1008:00a0,31,string,"R6003
+- integer divide by 0
+",
+1008:00c1,44,string,"R6009
+- not enough space for environment
+",
+1008:00ef,33,string,"R6018
+- unexpected heap error
+",
+1008:0117,16,string,run-time error ,
+1008:0129,45,string,"R6002
+- floating-point support not loaded
+",
+1020:5543,89,string,Wsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgs,
+1020:569c,130,string,sgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgs,
+1020:597e,130,string,gsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsfsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsgsg,
+16c8:076d,7,string,BABABA,
+1838:4e5f,11,string,	EUEUEUEUE,
+1838:5357,11,string,	EUEUEUEUE,
+1c18:34b1,53,string,3hohohohohohohohohohohohohohohohohohohohohohohohohoh,
+1c18:7c73,35,string,!hohohohohohohohohohohohohohohohoD,
+1c18:7ca5,65,string,?=DhohohohohohohohohohohohohohohohohohohohohohohohohohohohohoXD/,
+1c1a:1e94,15,string,;N?ONGHONONS-=,
+1c1a:42a6,18,string,",?GH?ONONOHONHNON",
+1c1a:43da,12,string,NHONONOGH?N,
+1c1a:456a,6,string,NOGON,
+1c1a:5244,8,string,NONOHNO,
+1c1a:6cb5,15,string,"NHONOHGHGHNON",
+1c1a:7006,18,string,NOHONONONONONOHGN,
+1c1a:7834,8,string,NONONON,
+1c1a:9ac8,22,string,6?NONONONONONONOHNOHq,
+1c1a:e082,12,string,OHOHONOHON_,
+1c1b:37fb,25,string,QGONONONONOGHGONONOGHG?&,
+1c28:3816,8,string,EDRESTS,
+1c28:3b46,6,string,STSTR,

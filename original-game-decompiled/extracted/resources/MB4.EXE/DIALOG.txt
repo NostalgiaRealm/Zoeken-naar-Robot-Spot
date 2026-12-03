@@ -1,0 +1,245 @@
+[145]
+DIALOG style=80c800c0 at 21,21 size 258x270 menu= class= caption='Zoeken naar robot Spot' font=MS Sans Serif 8
+  STATIC    id=65535 style=50000003 at 31,5 size 18x20 text='#2'
+  STATIC    id=65535 style=50020000 at 56,10 size 170x11 text='Zoeken naar robot Spot-team'
+  BUTTON    id=1     style=50030001 at 110,254 size 32x14 text='OK'
+  STATIC    id=65535 style=50020002 at 0,30 size 124x11 text='Produktontwikkeling door:'
+  STATIC    id=65535 style=50020000 at 135,30 size 120x11 text='Dori Friedman, Product Manager'
+  STATIC    id=65535 style=50020000 at 135,43 size 120x11 text='Cathy Siegel, Product Advisor'
+  STATIC    id=65535 style=50020002 at 0,56 size 124x11 text='Programmering:'
+  STATIC    id=65535 style=50020000 at 135,56 size 120x11 text='Carl Byington'
+  STATIC    id=65535 style=50020002 at 0,69 size 124x11 text='Grafieken door:'
+  STATIC    id=65535 style=50020000 at 135,69 size 120x11 text='Luke Anderson, Lead Graphic Artist'
+  STATIC    id=65535 style=50020002 at 0,82 size 124x11 text='Kwaliteitsbewaking:'
+  STATIC    id=65535 style=50020000 at 135,82 size 120x11 text='Lori Hayase, Lead Support'
+  STATIC    id=65535 style=50020002 at 0,95 size 124x11 text='Geluidseffecten:'
+  STATIC    id=65535 style=50020000 at 135,95 size 120x11 text='Robert Koenigsberg'
+  STATIC    id=65535 style=50020000 at 135,108 size 120x11 text='Tom Zehnder'
+  STATIC    id=65535 style=50020002 at 0,121 size 124x11 text='Muziek:'
+  STATIC    id=65535 style=50020000 at 135,121 size 120x11 text='Tom Zehnder'
+  STATIC    id=65535 style=50020002 at 0,134 size 124x11 text='Beeldbewerking:'
+  STATIC    id=65535 style=50020000 at 135,134 size 120x11 text='Sam Wright'
+  STATIC    id=65535 style=50020002 at 1,146 size 124x11 text='Stemmen:'
+  STATIC    id=65535 style=50020000 at 135,147 size 120x11 text='Mark Sawyer'
+  STATIC    id=65535 style=50020000 at 135,160 size 120x11 text='Laura Boedeker'
+  STATIC    id=65535 style=50020002 at 4,218 size 102x11 text='Copyright © 1993'
+  STATIC    id=65535 style=50000003 at 108,212 size 18x20 text='#157'
+  STATIC    id=65535 style=50020000 at 128,218 size 126x11 text='Davidson && Associates, Inc.'
+  STATIC    id=65535 style=50020000 at 3,259 size 40x11 text='V1.2nl'
+  STATIC    id=65535 style=50020002 at 1,173 size 124x11 text='Nederlandse versie door:'
+  STATIC    id=65535 style=50020000 at 135,173 size 120x11 text='Ian L. Johnson'
+  STATIC    id=65535 style=50020000 at 135,185 size 120x11 text='Stefan Jager'
+  STATIC    id=65535 style=50020002 at 20,239 size 218x11 text='Voor de Nederlandse vertaling: 1994 © A.W. Bruna Uitgevers B.V.'
+  STATIC    id=65535 style=50020002 at 0,198 size 124x11 text='Nederlandse stemmen:'
+  STATIC    id=65535 style=50020000 at 134,198 size 120x11 text='META Sound, Amsterdam'
+
+[151]
+DIALOG style=90c800c0 at 0,0 size 273x143 menu= class= caption='Scorebord Getallen Recyclen' font=MS Sans Serif 8
+  BUTTON    id=158   style=50010000 at 96,115 size 80x18 text='&Hoofdscherm'
+  BUTTON    id=161   style=50010000 at 5,115 size 80x18 text='&Afdrukken scorebord'
+  BUTTON    id=159   style=50010001 at 185,115 size 80x18 text='&Nog een keer'
+  STATIC    id=118   style=50020002 at 10,10 size 30x8 text='Naam:'
+  STATIC    id=116   style=50020002 at 10,27 size 30x8 text='Datum:'
+  STATIC    id=122   style=50020002 at 10,44 size 30x8 text='Tijdstip:'
+  STATIC    id=121   style=50020002 at 0,61 size 40x8 text='Onderwerp:'
+  STATIC    id=117   style=50020002 at 10,78 size 30x8 text='Niveau:'
+  STATIC    id=120   style=50020002 at 148,10 size 86x8 text='Aantal sommen:'
+  STATIC    id=115   style=50020002 at 165,27 size 69x8 text='Aantal goed:'
+  STATIC    id=140   style=50020000 at 236,10 size 30x8 text='possible'
+  STATIC    id=135   style=50020000 at 236,27 size 30x8 text='correct'
+  STATIC    id=138   style=50020000 at 44,10 size 94x8 text='name'
+  STATIC    id=136   style=50020000 at 44,27 size 111x8 text='date'
+  STATIC    id=142   style=50020000 at 44,44 size 94x8 text='activity'
+  STATIC    id=141   style=50020000 at 44,61 size 94x8 text='subject'
+  STATIC    id=137   style=50020000 at 44,78 size 94x8 text='level'
+  STATIC    id=119   style=50020002 at 148,44 size 86x8 text='Percentage goed:'
+  STATIC    id=139   style=50020000 at 236,44 size 30x8 text='percentage'
+
+[156]
+DIALOG style=90c800c0 at 0,0 size 272x149 menu= class= caption='Scorebord Grotten Zoeken' font=MS Sans Serif 8
+  BUTTON    id=158   style=50010000 at 95,117 size 80x18 text='&Hoofdscherm'
+  BUTTON    id=161   style=50010000 at 5,117 size 80x18 text='&Afdrukken scorebord'
+  BUTTON    id=159   style=50010001 at 185,117 size 80x18 text='&Nog een keer'
+  STATIC    id=118   style=50020002 at 10,10 size 30x8 text='Naam:'
+  STATIC    id=116   style=50020002 at 10,27 size 30x8 text='Datum:'
+  STATIC    id=122   style=50020002 at 10,44 size 30x8 text='Tijdstip:'
+  STATIC    id=121   style=50020002 at 0,61 size 40x8 text='Onderwerp:'
+  STATIC    id=117   style=50020002 at 10,78 size 30x8 text='Niveau:'
+  STATIC    id=120   style=50020002 at 148,10 size 86x8 text='Aantal platforms:'
+  STATIC    id=115   style=50020002 at 151,27 size 83x8 text='Aantal in één keer goed:'
+  STATIC    id=140   style=50020000 at 236,10 size 30x8 text='possible'
+  STATIC    id=135   style=50020000 at 236,27 size 30x8 text='correct'
+  STATIC    id=138   style=50020000 at 44,10 size 94x8 text='name'
+  STATIC    id=136   style=50020000 at 44,27 size 101x8 text='date'
+  STATIC    id=142   style=50020000 at 44,44 size 94x8 text='activity'
+  STATIC    id=141   style=50020000 at 44,61 size 94x8 text='subject'
+  STATIC    id=137   style=50020000 at 44,78 size 94x8 text='level'
+  STATIC    id=119   style=50020002 at 148,44 size 86x8 text='Percentage goed:'
+  STATIC    id=139   style=50020000 at 236,44 size 30x8 text='percentage'
+
+[150]
+DIALOG style=90c800c0 at 0,0 size 272x149 menu= class= caption='Scorebord Sprongen Maken' font=MS Sans Serif 8
+  BUTTON    id=158   style=50010000 at 45,120 size 77x18 text='&Hoofdscherm'
+  BUTTON    id=161   style=50010000 at 45,95 size 77x18 text='&Afdrukken scorebord'
+  BUTTON    id=159   style=50010000 at 150,120 size 75x18 text='&Nog een keer'
+  STATIC    id=118   style=50020002 at 10,10 size 30x8 text='Naam:'
+  STATIC    id=116   style=50020002 at 10,27 size 30x8 text='Datum:'
+  STATIC    id=122   style=50020002 at 10,44 size 30x8 text='Tijdstip:'
+  STATIC    id=121   style=50020002 at 0,61 size 40x8 text='Onderwerp:'
+  STATIC    id=117   style=50020002 at 10,78 size 30x8 text='Niveau:'
+  STATIC    id=120   style=50020002 at 148,10 size 86x8 text='Aantal sommen:'
+  STATIC    id=115   style=50020002 at 165,27 size 69x8 text='Aantal goed:'
+  STATIC    id=135   style=50020000 at 236,27 size 30x8 text='correct'
+  STATIC    id=140   style=50020000 at 236,10 size 30x8 text='possible'
+  STATIC    id=138   style=50020000 at 44,10 size 94x8 text='name'
+  STATIC    id=136   style=50020000 at 44,27 size 111x8 text='date'
+  STATIC    id=142   style=50020000 at 44,44 size 106x8 text='activity'
+  STATIC    id=141   style=50020000 at 44,61 size 94x8 text='subject'
+  STATIC    id=137   style=50020000 at 44,78 size 94x8 text='level'
+  STATIC    id=119   style=50020002 at 160,44 size 74x8 text='Percentage goed:'
+  STATIC    id=139   style=50020000 at 236,44 size 30x8 text='percentage'
+  BUTTON    id=162   style=50010000 at 150,95 size 75x18 text='&Herkansing'
+
+[148]
+DIALOG style=90c800c0 at 0,0 size 158x80 menu= class= caption='Aanmelden' font=MS Sans Serif 8
+  BUTTON    id=1     style=50010001 at 15,53 size 50x14 text='OK'
+  STATIC    id=65535 style=50020001 at 16,9 size 127x10 text='Vul je naam in:'
+  EDIT      id=144   style=50810080 at 15,30 size 127x12 text=''
+  BUTTON    id=2     style=50010000 at 92,53 size 50x14 text='Annuleren'
+
+[155]
+DIALOG style=90c800c0 at 0,0 size 272x149 menu= class= caption='Scorebord Vuilnis Vernietigen' font=MS Sans Serif 8
+  BUTTON    id=158   style=50010000 at 45,120 size 77x18 text='&Hoofdscherm'
+  BUTTON    id=161   style=50010000 at 45,95 size 77x18 text='&Afdrukken scorebord'
+  BUTTON    id=159   style=50010000 at 150,120 size 75x18 text='&Nog een keer'
+  STATIC    id=118   style=50020002 at 10,10 size 30x8 text='Naam:'
+  STATIC    id=116   style=50020002 at 10,27 size 30x8 text='Datum:'
+  STATIC    id=122   style=50020002 at 10,44 size 30x8 text='Tijdstip:'
+  STATIC    id=121   style=50020002 at 0,61 size 40x8 text='Onderwerp:'
+  STATIC    id=117   style=50020002 at 10,78 size 30x8 text='Niveau:'
+  STATIC    id=120   style=50020002 at 148,10 size 86x8 text='Aantal sommen:'
+  STATIC    id=115   style=50020002 at 165,27 size 69x8 text='Aantal goed:'
+  STATIC    id=135   style=50020000 at 236,27 size 30x8 text='correct'
+  STATIC    id=140   style=50020000 at 236,10 size 30x8 text='possible'
+  STATIC    id=138   style=50020000 at 44,10 size 94x8 text='name'
+  STATIC    id=136   style=50020000 at 44,27 size 111x8 text='date'
+  STATIC    id=142   style=50020000 at 44,44 size 94x8 text='activity'
+  STATIC    id=141   style=50020000 at 44,61 size 94x8 text='subject'
+  STATIC    id=137   style=50020000 at 44,78 size 94x8 text='level'
+  STATIC    id=119   style=50020002 at 148,44 size 86x8 text='Percentage goed:'
+  STATIC    id=139   style=50020000 at 236,44 size 30x8 text='percentage'
+  BUTTON    id=162   style=50010000 at 150,95 size 75x18 text='&Herkansing'
+  STATIC    id=114   style=50020002 at 148,61 size 86x8 text='Verzameld vuilnis:'
+  STATIC    id=134   style=50020000 at 236,61 size 30x8 text='collected'
+
+[147]
+DIALOG style=90c800c0 at 0,0 size 159x135 menu= class= caption='Prestatiebepaler' font=MS Sans Serif 8
+  STATIC    id=65535 style=50020000 at 16,9 size 127x21 text='Percentage goed voor verhoging niveau:'
+  EDIT      id=112   style=50810080 at 63,32 size 31x12 text=''
+  STATIC    id=65535 style=50020000 at 16,46 size 127x21 text='Minimum percentage goed voor verlaging niveau:'
+  EDIT      id=113   style=50810080 at 63,69 size 31x12 text=''
+  BUTTON    id=65535 style=50000007 at 16,86 size 34x45 text=''
+  BUTTON    id=111   style=50030009 at 22,96 size 21x12 text='Uit'
+  BUTTON    id=111   style=50010009 at 22,114 size 23x12 text='Aan'
+  BUTTON    id=1     style=50030001 at 95,90 size 50x18 text='OK'
+  BUTTON    id=2     style=50010000 at 95,114 size 50x17 text='Annuleren'
+  STATIC    id=65535 style=50020000 at 95,32 size 7x12 text='%'
+  STATIC    id=65535 style=50020000 at 95,69 size 7x12 text='%'
+
+[152]
+DIALOG style=900000c0 at 0,0 size 341x93 menu= class= caption='' font=MS Sans Serif 8
+  BUTTON    id=1     style=50010001 at 280,70 size 50x14 text='OK'
+  BUTTON    id=163   style=50010000 at 215,70 size 50x14 text='&Laat zien'
+  BUTTON    id=123   style=50000000 at 0,20 size 340x36 text=''
+  BUTTON    id=165   style=50000000 at 0,75 size 30x18 text=''
+
+[149]
+DIALOG style=900000c0 at 0,0 size 341x93 menu= class= caption='' font=MS Sans Serif 8
+  BUTTON    id=1     style=50010001 at 280,70 size 50x14 text='OK'
+  BUTTON    id=163   style=50010000 at 215,70 size 50x14 text='&Laat zien'
+  BUTTON    id=123   style=50000000 at 0,0 size 340x56 text=''
+  BUTTON    id=165   style=50000000 at 0,75 size 30x18 text=''
+
+[154]
+DIALOG style=900000c0 at 0,0 size 200x56 menu= class= caption='' font=MS Sans Serif 8
+  STATIC    id=123   style=50020000 at 0,0 size 200x56 text=''
+
+[153]
+DIALOG style=90c800c0 at 0,0 size 248x194 menu= class= caption='Persoonlijk record' font=MS Sans Serif 8
+  BUTTON    id=1     style=50010001 at 98,170 size 50x14 text='OK'
+  STATIC    id=65535 style=50020000 at 40,10 size 30x8 text='Score'
+  STATIC    id=65535 style=50020000 at 115,10 size 30x8 text='Datum'
+  STATIC    id=65535 style=50020000 at 10,25 size 15x8 text='1.'
+  STATIC    id=65535 style=50020000 at 10,38 size 15x8 text='2.'
+  STATIC    id=65535 style=50020000 at 10,51 size 15x8 text='3.'
+  STATIC    id=65535 style=50020000 at 10,64 size 15x8 text='4.'
+  STATIC    id=65535 style=50020000 at 10,77 size 15x8 text='5.'
+  STATIC    id=65535 style=50020000 at 10,90 size 15x8 text='6.'
+  STATIC    id=65535 style=50020000 at 10,103 size 15x8 text='7.'
+  STATIC    id=65535 style=50020000 at 10,116 size 15x8 text='8.'
+  STATIC    id=65535 style=50020000 at 10,129 size 15x8 text='9.'
+  STATIC    id=65535 style=50020000 at 10,142 size 15x8 text='10.'
+  STATIC    id=124   style=50020000 at 40,25 size 37x8 text=''
+  STATIC    id=126   style=50020000 at 40,38 size 37x8 text=''
+  STATIC    id=127   style=50020000 at 40,51 size 37x8 text=''
+  STATIC    id=128   style=50020000 at 40,64 size 37x8 text=''
+  STATIC    id=129   style=50020000 at 40,77 size 37x8 text=''
+  STATIC    id=130   style=50020000 at 40,90 size 37x8 text=''
+  STATIC    id=131   style=50020000 at 40,103 size 37x8 text=''
+  STATIC    id=132   style=50020000 at 40,116 size 37x8 text=''
+  STATIC    id=133   style=50020000 at 40,129 size 37x8 text=''
+  STATIC    id=125   style=50020000 at 40,142 size 37x8 text=''
+  STATIC    id=101   style=50020000 at 115,25 size 125x8 text=''
+  STATIC    id=103   style=50020000 at 115,38 size 125x8 text=''
+  STATIC    id=104   style=50020000 at 115,51 size 125x8 text=''
+  STATIC    id=105   style=50020000 at 115,64 size 125x8 text=''
+  STATIC    id=106   style=50020000 at 115,77 size 125x8 text=''
+  STATIC    id=107   style=50020000 at 115,90 size 125x8 text=''
+  STATIC    id=108   style=50020000 at 115,103 size 125x8 text=''
+  STATIC    id=109   style=50020000 at 115,116 size 125x8 text=''
+  STATIC    id=110   style=50020000 at 115,129 size 125x8 text=''
+  STATIC    id=102   style=50020000 at 115,142 size 125x8 text=''
+
+[146]
+DIALOG style=900000c0 at 0,0 size 217x40 menu= class= caption='' font=MS Sans Serif 8
+  BUTTON    id=160   style=50010001 at 15,9 size 80x20 text='&Afdrukken diploma'
+  BUTTON    id=2     style=50010000 at 120,9 size 80x20 text='&Hoofdscherm'
+
+[164]
+DIALOG style=900000c0 at 0,0 size 219x82 menu= class= caption='' font=MS Sans Serif 8
+  BUTTON    id=1     style=50010001 at 40,56 size 60x14 text='&Doorgaan'
+  BUTTON    id=2     style=50010000 at 111,56 size 64x14 text='&Nieuwe opdracht'
+  STATIC    id=164   style=50020000 at 31,15 size 155x30 text=''
+
+[165]
+DIALOG style=90c800c0 at 0,0 size 186x92 menu= class= caption='Afdrukken' font=MS Sans Serif 8
+  BUTTON    id=2     style=50010000 at 68,68 size 50x14 text='Annuleren'
+  STATIC    id=166   style=50020000 at 17,13 size 151x42 text=''
+
+[30721]
+DIALOG style=80c800c0 at 9,26 size 183x70 menu= class= caption='New' font=Helv 8
+  STATIC    id=65535 style=50000000 at 6,5 size 123x8 text='&New '
+  LISTBOX   id=100   style=50a10001 at 6,15 size 125x49 text=''
+  BUTTON    id=1     style=50010001 at 137,6 size 40x14 text='OK'
+  BUTTON    id=2     style=50010000 at 137,23 size 40x14 text='Cancel'
+  BUTTON    id=57669 style=50010000 at 137,43 size 40x14 text='&Help'
+
+[30722]
+DIALOG style=80c000c0 at 6,18 size 133x95 menu= class= caption='' font=Helv 8
+  STATIC    id=65535 style=50020001 at 0,9 size 133x8 text='Afdrukken van'
+  STATIC    id=201   style=50020001 at 0,19 size 133x8 text=''
+  STATIC    id=65535 style=50020001 at 0,29 size 133x8 text='op de'
+  STATIC    id=202   style=50020001 at 0,39 size 133x8 text=''
+  STATIC    id=203   style=50020001 at 0,49 size 133x8 text=''
+  STATIC    id=204   style=50020001 at 0,59 size 133x8 text=''
+  BUTTON    id=2     style=50010000 at 46,74 size 50x14 text='Annuleren'
+
+[30723]
+DIALOG style=40002840 at 0,0 size 330x16 menu= class= caption='' font=Helv 8
+  BUTTON    id=58116 style=50010000 at 2,2 size 60x12 text='&Afdrukken...'
+  BUTTON    id=58114 style=50010000 at 66,2 size 60x12 text='&Volgende Pagina'
+  BUTTON    id=58115 style=50010000 at 130,2 size 60x12 text='V&orige Pagina'
+  BUTTON    id=58113 style=50010000 at 194,2 size 60x12 text=''
+  BUTTON    id=58117 style=50010000 at 258,2 size 60x12 text='&Inzoomen'
+  BUTTON    id=58118 style=50010000 at 322,2 size 60x12 text='&Uitzoomen'
+  BUTTON    id=58112 style=50010000 at 386,2 size 60x12 text='&Sluiten'

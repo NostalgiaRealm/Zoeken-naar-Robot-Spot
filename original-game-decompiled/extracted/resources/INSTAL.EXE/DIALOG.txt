@@ -1,0 +1,7 @@
+[7501]
+DIALOG style=80400800 at 78,39 size 134x100 menu= class= caption='' font=
+
+[7500]
+DIALOG style=908000c0 at 72,53 size 190x72 menu= class= caption='' font=Helv 8
+  STATIC    id=101   style=50020000 at 53,30 size 114x12 text='Even geduld...                        '
+  STATIC    id=1000  style=50000003 at 22,26 size 18x20 text='#1000'

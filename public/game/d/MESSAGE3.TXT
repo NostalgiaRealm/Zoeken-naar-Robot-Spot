@@ -1,0 +1,8 @@
+<R>A.W. Bruna Informatica<N> is uitgever van een reeks boeken en 
+softwarepakketten voor kinderen van alle leeftijden, geschreven
+door Addo Stuur. Alle produkten worden van tevoren uitgebreid
+door kinderen getest.
+
+- vanaf 3 jaar - <R>Mijn eerste Windows boek met Floppie<N> 
+- vanaf 8 jaar - <R>Windows voor kinderen<N>
+- vanaf 9 jaar - <R>Programmeren voor kinderen met SuperLogo<N>

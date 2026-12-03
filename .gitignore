@@ -1,0 +1,55 @@
+# Zoeken naar Robot Spot — what is NOT tracked.
+# Tracked: source, tools, the generated site input in public/ (so a checkout runs after npm run build), docs,
+# validation evidence and the decompilation package (pseudocode, analysis, resources) with the 23 original game files.
+
+node_modules/
+dist/
+__pycache__/
+*.pyc
+tools/recomp/out/
+tools/host-test/out/
+.claude/
+.env
+.env.*
+*.pem
+*.key
+
+# Kept local (project brief): the archive records, the ready-to-play Windows 3.1 / DOSBox environment
+# (Microsoft Windows, drivers, DOSBox, the repacker's RUNEXIT.EXE) and the Ghidra decompilation databases.
+original-game-decompiled/original/archive-records/
+original-game-decompiled/original/ready-to-play/
+original-game-decompiled/analysis-projects/
+original-game-decompiled/decompiled/launcher__RUNEXIT.EXE/
+original-game-decompiled/analysis/RUNEXIT.EXE/
+original-game-decompiled/logs/ghidra/
+
+# The Packard Bell bundle disc also holds Freddi Fish (Humongous), Packard Bell's catalogue, launchers and system
+# installers. Only Robot Spot's own 23 files from the disc root are published; the disc image, its dump logs and
+# the scan stay local (hashes in records-packard-bell/).
+original-game-decompiled/original/disc-logs-packard-bell/
+original-game-decompiled/original/disc-packard-bell/*
+!original-game-decompiled/original/disc-packard-bell/files/
+original-game-decompiled/original/disc-packard-bell/files/*
+!original-game-decompiled/original/disc-packard-bell/files/EDITOR.HLP
+!original-game-decompiled/original/disc-packard-bell/files/INSTAL.EXE
+!original-game-decompiled/original/disc-packard-bell/files/INSTALL.INS
+!original-game-decompiled/original/disc-packard-bell/files/LEESMIJ.TXT
+!original-game-decompiled/original/disc-packard-bell/files/MB4.BMP
+!original-game-decompiled/original/disc-packard-bell/files/MB4DLL2.DLL
+!original-game-decompiled/original/disc-packard-bell/files/MB4DLL3.DLL
+!original-game-decompiled/original/disc-packard-bell/files/MB4DLL4.DLL
+!original-game-decompiled/original/disc-packard-bell/files/MB4DLL.DLL
+!original-game-decompiled/original/disc-packard-bell/files/MB4EDIT.EXE
+!original-game-decompiled/original/disc-packard-bell/files/MB4.EXE
+!original-game-decompiled/original/disc-packard-bell/files/MB4RECS.EXE
+!original-game-decompiled/original/disc-packard-bell/files/MBDATA1.MBD
+!original-game-decompiled/original/disc-packard-bell/files/MBDATA2.MBD
+!original-game-decompiled/original/disc-packard-bell/files/MBEDIT.ICO
+!original-game-decompiled/original/disc-packard-bell/files/MBHELP.HLP
+!original-game-decompiled/original/disc-packard-bell/files/MBWIN.ICO
+!original-game-decompiled/original/disc-packard-bell/files/MESSAGE1.TXT
+!original-game-decompiled/original/disc-packard-bell/files/MESSAGE2.TXT
+!original-game-decompiled/original/disc-packard-bell/files/MESSAGE3.TXT
+!original-game-decompiled/original/disc-packard-bell/files/MESSAGE4.TXT
+!original-game-decompiled/original/disc-packard-bell/files/MYRES.DLL
+!original-game-decompiled/original/disc-packard-bell/files/WANIM.DLL

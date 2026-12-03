@@ -1,0 +1,5 @@
+ghidra_address,seg,off,evidence
+1000:0010,1,0010,callf;callf:0001:0550
+1000:0038,1,0038,export:1:WEP
+1000:053c,1,053c,export:2:___EXPORTEDSTUB
+1000:0550,1,0550,cs:ip

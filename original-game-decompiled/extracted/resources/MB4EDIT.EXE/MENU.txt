@@ -1,0 +1,29 @@
+[2]
+POPUP '&Bestand' flags=0010
+  ITEM id=57600 '&Nieuw\tCtrl+N' flags=0000
+  ITEM id=57601 '&Openen...\tCtrl+O' flags=0000
+  ITEM id=57604 'Opslaan &als...' flags=0000
+  ITEM id=57603 'Op&slaan\tCtrl+S' flags=0000
+  ITEM id=32780 '&Verwijderen...' flags=0000
+  ITEM id=0 '' flags=0000
+  ITEM id=57616 'Recent file' flags=0001
+  ITEM id=0 '' flags=0000
+  ITEM id=57665 'A&fsluiten' flags=0080
+POPUP 'Be&werken' flags=0010
+  ITEM id=32770 '&Herstellen scherm' flags=0080
+POPUP '&Opties' flags=0010
+  POPUP '&Weergave sommen' flags=0010
+    ITEM id=32771 '&Horizontaal' flags=0000
+    ITEM id=32772 '&Verticaal' flags=0080
+  POPUP '&Volgorde sommen' flags=0010
+    ITEM id=32773 '&Willekeurig' flags=0000
+    ITEM id=32774 '&Bestand' flags=0080
+  POPUP '&Plek ontbrekende getal' flags=0090
+    ITEM id=32776 '&Resultaat' flags=0000
+    ITEM id=32777 '&Bewerking' flags=0000
+    ITEM id=32778 '&Gemengd' flags=0080
+POPUP '&?' flags=0090
+  ITEM id=57666 '&Help' flags=0000
+  ITEM id=57667 'Help &gebruiken' flags=0000
+  ITEM id=0 '' flags=0000
+  ITEM id=57664 '&Over...' flags=0080

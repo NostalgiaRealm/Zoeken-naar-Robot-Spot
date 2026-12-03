@@ -1,0 +1,3 @@
+- For game ports, prefer recompiling the original native code to WebAssembly and running it live in the browser.
+- When the user says "recompile in realtime" for game ports, it means the A2 Racer 4 and Autobahn Raser III approach.
+- Keep the original archives unchanged and extract working copies into the project.

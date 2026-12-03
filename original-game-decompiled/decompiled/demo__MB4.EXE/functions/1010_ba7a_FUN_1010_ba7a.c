@@ -1,0 +1,100 @@
+
+/* ==== FUN_1010_ba7a @ 1010:ba7a ==== 
+ * signature: undefined __stdcall16far FUN_1010_ba7a(undefined4 param_1)
+ * body: 1010:ba7a-1010:bad7;1010:baee-1010:bb36;1010:bb38-1010:bb44;1010:bb46-1010:bb62;1010:bb64-1010:bbc1
+ */
+
+void __stdcall16far FUN_1010_ba7a(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  undefined2 uVar5;
+  uint local_6;
+  
+  uVar5 = (undefined2)((ulong)param_1 >> 0x10);
+  iVar4 = (int)param_1;
+  local_6 = 0;
+  if (*(int *)(iVar4 + 0x306) == 0) {
+    return;
+  }
+  iVar3 = *(int *)(iVar4 + 0x306);
+  iVar1 = (iVar3 / 2 + *(int *)(iVar4 + 0x30a)) / iVar3;
+  iVar2 = iVar3 - *(int *)(iVar4 + 0x308);
+  switch((*(int *)(iVar4 + 0x308) * 10 + iVar3 / 2) / *(int *)(iVar4 + 0x306)) {
+  case 0:
+  case 1:
+    if (1 < *(int *)(iVar4 + 0x306)) {
+      local_6 = 0xfffe;
+    }
+  case 2:
+    if (1 < iVar2) {
+      local_6 = 0xfffe;
+    }
+  case 3:
+    goto switchD_1010_bad3_caseD_3;
+  case 4:
+    goto switchD_1010_bad3_caseD_4;
+  case 5:
+    if (2 < *(int *)(iVar4 + 0x306)) {
+      local_6 = 0xffff;
+    }
+  case 6:
+    if (4 < iVar1) {
+      local_6 = 0xffff;
+    }
+    if (10 < iVar1) {
+      local_6 = 0xfffe;
+    }
+    break;
+  case 7:
+  case 8:
+  case 9:
+    local_6 = 0;
+    if (iVar1 < 0xb) break;
+    goto LAB_1010_bb40;
+  case 10:
+    local_6 = 0;
+    if ((2 < *(int *)(iVar4 + 0x306)) && (local_6 = (uint)(iVar1 < 6), iVar1 < 3)) {
+      local_6 = 2;
+    }
+    break;
+  default:
+    local_6 = 0;
+  }
+  goto LAB_1010_bb77;
+switchD_1010_bad3_caseD_3:
+  if (2 < iVar2) {
+    local_6 = 0xfffe;
+  }
+switchD_1010_bad3_caseD_4:
+  if (4 < iVar1) {
+    local_6 = 0xfffe;
+  }
+  if (local_6 == 0) {
+LAB_1010_bb40:
+    local_6 = 0xffff;
+  }
+LAB_1010_bb77:
+  if (local_6 != 0) {
+    *(undefined2 *)(iVar4 + 0x306) = 0;
+    *(undefined2 *)(iVar4 + 0x308) = 0;
+    *(undefined2 *)(iVar4 + 0x30a) = 0;
+    *(int *)(iVar4 + 0x2f4) = *(int *)(iVar4 + 0x2f4) + local_6;
+    iVar3 = *(int *)(iVar4 + 0x2f4);
+    if (iVar3 < 0) {
+      iVar3 = 0;
+    }
+    if (0xf < iVar3) {
+      iVar3 = 0xf;
+    }
+    *(int *)(iVar4 + 0x2f4) = iVar3;
+    *(int *)(iVar4 + 100) = iVar3;
+    FUN_1018_c52c(iVar4,uVar5,(undefined2 *)(iVar4 + 0x56),uVar5);
+  }
+  return;
+}
+
+

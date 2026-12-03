@@ -1,0 +1,354 @@
+id,text
+2,"Zoeken naar robot Spot
+
+Verzameling sommen
+Verzameling sommen (*.mbd)
+.mbd"
+32768,Aanmelden nieuwe leerling
+32769,Sommenverzameling laden
+32770,Sommenmaker starten
+32771,Prestatiedoelstellingen bepalen
+32772,Uitslagen wel/niet bijhouden
+32773,Uitslagen bekijken
+32774,Persoonlijke records bekijken
+32776,Vuilnis Vernietigen oefenen
+32777,Getallen Recyclen oefenen
+32778,Grotten Zoeken oefenen
+32779,Sprongen Maken oefenen
+32780,Terug naar het begin
+32781,Geluid aan/uit
+32784,Een lang spel starten
+32785,Een kort spel starten
+32786,Laatste bewerking ongedaan maken
+32787,Herstarten spel Getallen Recyclen
+32788,Nieuw spel Getallen Recyclen beginnen
+32789,Selecteer optelsommen
+32790,Selecteer aftreksommen
+32791,Selecteer getalpatronen
+32792,Selecteer schattingssommen
+32793,Selecteer vermenigvuldigingssommen
+32794,Selecteer deelsommen
+32795,Selecteer breuken
+32796,Selecteer herhalingsoefening
+32797,Selecteer niveau 1 (gemakkelijk)
+32798,Selecteer niveau 2
+32799,Selecteer niveau 3
+32800,Selecteer niveau 4
+32801,Selecteer niveau 5
+32802,Selecteer niveau 6 (moeilijk)
+32803,Demonstreer huidige activiteit
+32804,Laat een rekentip zien
+32812,Vul oplossing in van rechts naar links
+32813,Vul oplossing in van links naar rechts
+32814,Toon sommen verticaal
+32815,Toon sommen horizontaal
+32816,Gemengde weergave van sommen
+32817,Sommen in vaste volgorde
+32818,Sommen in willekeurige volgorde
+32819,Een grote opdracht starten
+32820,Een kleine opdracht starten
+32821,Sommen met ontbrekende uitkomst
+32822,Sommen met ontbrekende bewerking
+32823,Sommen met ontbrekende uitkomst of bewerking
+32824,Overgangen aan/uit
+40000,zondag
+40001,maandag
+40002,dinsdag
+40003,woensdag
+40004,donderdag
+40005,vrijdag
+40006,zaterdag
+40007,zon
+40008,ma
+40009,din
+40010,woe
+40011,don
+40012,vrij
+40013,zat
+40014,januari
+40015,februari
+40016,maart
+40017,april
+40018,mei
+40019,juni
+40020,juli
+40021,augustus
+40022,september
+40023,oktober
+40024,november
+40025,december
+40026,jan
+40027,feb
+40028,maa
+40029,apr
+40030,mei
+40031,jun
+40032,jul
+40033,aug
+40034,sep
+40035,okt
+40036,nov
+40037,dec
+40038,Uitgebreide opdracht
+40039,Vuilnis Vernietigen
+40040,Getallen Recyclen
+40041,Grotten Zoeken
+40042,Sprongen Maken
+40043,Begin
+40044,Monster laat vuilnis achter
+40045,Openingsscherm
+40046,volle tank
+40047,landen op planeet
+40100,Optellen
+40101,Aftrekken
+40102,Getalpatronen
+40103,Schatten
+40104,Vermenigvuldigen
+40105,Delen
+40106,"Breuken, decimalen, procenten"
+40107,Herhalingsoefening
+40108,Breuken
+40109,Niveau 1
+40110,Niveau 2
+40111,Niveau 3
+40112,Niveau 4
+40113,Niveau 5
+40114,Niveau 6
+40115,Wat is de som?
+40116,Wat is het ontbrekende getal?
+40117,Wat is het verschil?
+40118,Wat is het ontbrekende getal?
+40119,Wat is het ontbrekende getal?
+40120,Wat is het ontbrekende getal?
+40121,Schatten door afronden.
+40122,Afronden op het dichtstbijzijnde %d-tal.
+40123,Wat is het antwoord?
+40124,Wat is het te vermenigvuldigen getal?
+40125,Wat is het antwoord?
+40126,Wat is de deler?
+40127,Druk %s af op %s op %s
+40200,Kan standaard printerinstellingen niet opvragen.
+40201,Cannot get printer device context.
+40202,Onvoldoende geheugen om Zoeken naar robot Spot te starten
+40203,maximaal 100 uitslagen per leerling
+40204,%d
+40205,Bonusronde
+40206,Fase %d
+40207,Druk op een toets om de opdracht te beginnen.
+40208,Wil je verdergaan met de grote opdracht opgeslagen op %s?
+40209,Wil je deze grote opdracht opslaan?
+40210,Wil je verdergaan met de kleine opdracht opgeslagen op %s?
+40211,Wil je deze kleine opdracht opslaan?
+40212,Nieuwe gegevens
+40213,"Hulp bij Getallen Recyclen is alleen
+voor een ronde beschikbaar."
+40214,"Veranderingen van onderwerp en niveau
+gaan de volgende ronde in."
+40215,Er zijn geen sommen meer.
+40216,"Getalpatronen, schatten en breuken zijn
+niet beschikbaar voor Getallen Recyclen."
+40217,"In Getallen Recyclen kan men een databestand alleen
+selecteren bij het begin van een nieuwe ronde."
+40218,"In Getallen Recyclen kan men het onderwerp en niveau
+alleen wijzigen bij het begin van een ronde."
+40219,"Rekentips bij Getallen Recyclen zijn alleen
+beschikbaar bij het begin van een ronde."
+40220,OK
+40221,Wil je Zoeken naar robot Spot verlaten?
+40222,Score:
+40223,Naam invoeren
+40224,Leraar
+40225,"Er zijn geen rekentips
+voor deze som."
+40226,"!0 + |1 = !2
+Tip: Denk  !2 - !0 = |1"
+40227,"!0 + !1 = |2
+Tip: Denk  !3 tientallen + !4 tientallen = |5 tientallen
+|5 tientallen = |2"
+40228,"!0 - |1 = !2
+Tip: Denk  !0 - !2 = |1"
+40229,"!0 - !1 = |2
+Tip: Denk  !3 tientallen - !4 tientallen = |5 tientallen
+|5 tientallen = |2"
+40230,"!0 × |1 = !2
+Tip: Denk  !2 : !0 = |1"
+40231,Vermenigvuldigen met 0 is 0.
+40232,Vermenigvuldigen met 1 blijft gelijk.
+40233,"!0 × !1 = |2
+Tip: Denk  !3 tientallen × !4 tientallen = !5 honderdtallen
+!5 honderdtallen = |2"
+40234,"!0 × !1 = |2
+Tip: Denk  !s0"
+40235,"!0 × !1 = !0 × (!2 + !3)
+!0 × (!2 + !3) = (!0 × !2) + (!0 × !3)
+(!0 × !2) + (!0 × !3) = !4 + !5 = |6"
+40236,"|0 : !1 = !2
+Tip: Denk  |0 = !1 × !2"
+40237,Delen door 1 blijft gelijk.
+40238,"!0 : !1 = |2
+Tip: Denk  !3 tientallen : !4 tientallen = |2 eenheden"
+40239,"!0 : !1 = |2
+Tip: Denk  !1 × |2 = !0"
+40240,"!0 / !1 = |2 / !3
+Vermenigvuldig beide kanten met !3
+!0 × !3 : !1 = |2"
+40241,"Tip: Vermenigvuldig beide kanten met !1
+!1 × |0/!1 = !1 × (!2 + !3/!4)
+|0 = (!1 × !2) + (!1 × !3) : !4
+|0 = !5 + !6"
+40242,"!0 / !1 = |2 + !3 / !4
+|2 = !0 / !1 - !3 / !4
+|2 = (!0 - !5) / !1"
+40243,"!0 / !1 = |2 + !3 / !4
+|2 = !0 / !1 - !3 / !4
+|2 = !0 / !1 - !5 / !1
+|2 = (!0 - !5) / !1"
+40244,"!0 / !1 !s0 !2 / !1 = |3 / !4
+!0 !s0 !2 = |3"
+40245,"!0 / !1 + |2 / !1 = !3 / !4
+!0 + |2 = !3
+|2 = !3 - !0"
+40246,"!0 / !1 - |2 / !1 = !3 / !4
+!0 - |2 = !3
+|2 = !0 - !3"
+40247,"!0 / !1 !s0 !2 / !1 = |3 / !4
+Tip: Vermenigvuldig beide kanten met !4
+|3 = (!0 !s0 !2) × !4 / !1
+|3 = !5 × !4 / !1"
+40248,"!0 / !1 + |2 / !1 = !3 / !4
+Tip: Vermenigvuldig beide kanten met !1
+!0 + |2 = (!3 × !1) / !4
+|2 = ((!3 × !1) / !4) - !0"
+40249,"!0 / !1 - |2 / !1 = !3 / !4
+Tip: Vermenigvuldig beide kanten met !1
+!0 - |2 = (!3 × !1) / !4
+|2 = !0 - ((!3 × !1) / !4)"
+40250,"!0 × |s1 = !s2
+|s1 = !s2 : !0
+Delen door !0 verschuift de
+decimale punt  !1 plaats naar links."
+40251,"Vermenigvuldigen met !0 verschuift de
+decimale punt  !1 plaatsen naar rechts."
+40252,"!0% × |s1 = !s2
+|s1 = !s2 : !0%
+Delen door !0% verschuift de
+decimale punt  !1 plaatsen naar rechts."
+40253,"Vermenigvuldigen met !0% verschuift de
+decimale punt  !1 plaatsen naar links."
+40254,"Tip: Vermenigvuldig beide kanten met !1
+!1 × |0/!1 = !1 × !2%
+|0 = (!1 × !2) : 100"
+40256,"Tip: Vermenigvuldig beide kanten met !1
+!1 × |0/!1 = !1 × (!2   !3/!4%)
+|0 = ((!1 × !2) + (!1 × !3) : !4) : 100
+|0 = (!5 + !6) : 100"
+40257,"Tip: Omdat !0 × 1 / !1 = !0 / !1
+en omdat 1 / !1 = !5   !6 / !4%
+Vermenigvuldig !0 × (!5   !6 / !4%) = |2   !3 / !4%"
+40258,"Tip: Omdat !0 × 1 / !1 = !0 / !1
+en omdat 1 / !1 = !5%
+Vermenigvuldig !0 × !5% = |2%"
+40259,Tel met eenheden van !1
+40260, 
+40262,De oplossing is %s.
+40263,1000 bonuspunten toegekend
+40264,Druk op Enter.
+40265,%d van de %d verzameld
+40266,Zie onderstaande tip.
+40267,5000 bonuspunten toegekend
+40268,Opening score: %d
+40270,Probeer een andere opening.
+40271,Pak de zaklantaarn van de schatkist.
+40272,Probeer een andere opening.
+40273,Pak de insektenverdelger van de schatkist.
+40274,Probeer een andere opening.
+40275,Maak een getal tussen %d en %d.
+40276,Pak de hamer van de schatkist.
+40277,Probeer een andere opening.
+40278,Pak de schaar van de schatkist.
+40279,Probeer een andere opening.
+40280,"Bestand %s is in gebruik.
+Kan uitslag niet opslaan. Opnieuw proberen?"
+40281,diploma
+40282,scorebord
+40283,Lettertype
+41002,Ohhhh!
+41037,Heb je de brandstofmeter gecontroleerd? We zitten waarschijnlijk zonder..
+41038,Ik zit beneden mocht je me nodig hebben.
+41039,Ik heb het! Het is waarschijnlijk de polytronische ontstekingsregulator!
+41040,Hmmm... wat kan er toch aan de hand zijn...
+41041,Wie ik? Mij niet gezien!
+41042,"Spot, klaarmaken voor Megasnelheid!"
+41045,Spot?  Spot?!....Huh!
+41046,Whoa!
+41047,"Werken, werken, werken, ik moet altijd alles opknappen!"
+41048,"Hallo, daar ben ik weer."
+41049,"Oh, dat lijkt het werk te zijn van het gele, drie-ogige Vuilnis monster!"
+41050,"Ik stuur je uit op een opdracht, Blasternaut!"
+41051,Ruimte Kapitein hier!
+41052,Gefeliciteerd Blasternaut! Opdracht voltooid!
+41053,"Goed werk, Blasternaut, en nu op weg! Veel geluk!"
+41054,Veel geluk!
+41055,Niet opgeven Blasternaut! Probeer de opdracht opnieuw!
+41058,"Spot, maak je gereed om de reparatie uit te voeren."
+41059,Ik kan Spot nergens vinden...
+41060,..en er is overal rotzooi...
+41061,Ik kan geraakt worden door een meteoor of in een zwart gat worden gezogen.
+57344,Zoeken naar robot Spot
+57345, 
+57600,Nieuw document maken
+57601,Bestaand document openen
+57602,Document sluiten
+57603,Document opslaan
+57604,Opslaan als
+57605,Printeropties wijzigen
+57606,Printer en printeropties wijzigen
+57607,Document afdrukken
+57608,Volledige pagina tonen
+57664,Copyright tonen
+57665,Afsluiten Zoeken naat robot Spot
+57666,Lijst van Help-onderwerpen
+57667,Help gebruiken
+57668,"Help voor knoppen, menu's en vensters"
+57669,Help voor huidige opdracht
+61440,Bestand openen
+61441,Opslaan als
+61442,Alle bestanden (*.*)
+61443,Naamloos
+61504,op %1
+61505,&1 Pagina
+61506,&2 Pagina's
+61507,Pagina %u
+61508,"Pagina %u
+Pagina's %u-%u
+"
+61696,Ongeldige bestandsnaam.
+61697,Bestand niet kunnen openen.
+61698,Bestand niet kunnen opslaan.
+61699,Veranderingen in %1 bewaren?
+61700,Nieuw bestand niet kunnen aanmaken.
+61701,Bestand is te groot om te openen.
+61702,Afdrukken kan niet worden uitgevoerd.
+61703,Help kan niet worden opgestart.
+61704,Internal application error.
+61705,Command failed.
+61706,Onvoldoende geheugen voor deze operatie.
+61707,"VBX control called a VB 2.0 API
+Unpredictable actions may occur."
+61712,Voer een getal in.
+61713,Voer een getal in.
+61714,Voer een getal in tussen de %1 en %2.
+61715,Voer een getal in tussen de %1 en %2.
+61716,Niet meer dan %1 karakters invoeren.
+61717,Selecteer een knop.
+61728,Onbekend bestandsformaat.
+61729,"%1
+Bestand kan niet worden gevonden.
+Controleer opgegeven pad en bestandsnaam."
+61730,Schijf is vol.
+61731,"Kan niet van %1 lezen, het is reeds in gebruik."
+61732,"Kan niet naar %1 schrijven, het is schrijf-beveiligd of reeds in gebruik."
+61733,Onverwachte fout tijdens het lezen van %1.
+61734,Onverwachte fout tijdens het schrijven van %1.
+61836,Unable to read write-only property.
+61837,Unable to write read-only property.

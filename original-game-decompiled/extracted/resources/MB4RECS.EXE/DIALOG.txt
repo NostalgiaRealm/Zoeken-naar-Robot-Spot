@@ -1,0 +1,34 @@
+[3003]
+DIALOG style=90c800c0 at 0,0 size 183x135 menu= class= caption='Selecteer een leerling' font=MS Sans Serif 8
+  BUTTON    id=102   style=50010001 at 66,110 size 50x14 text='&Verwijderen'
+  BUTTON    id=2     style=50010000 at 123,110 size 50x14 text='Annuleren'
+  LISTBOX   id=108   style=50a10003 at 14,15 size 155x80 text=''
+  BUTTON    id=1     style=50010001 at 9,110 size 50x14 text='&Bekijken'
+
+[30721]
+DIALOG style=80c800c0 at 9,26 size 183x70 menu= class= caption='New' font=Helv 8
+  STATIC    id=65535 style=50000000 at 6,5 size 123x8 text='&New '
+  LISTBOX   id=100   style=50a10001 at 6,15 size 125x49 text=''
+  BUTTON    id=1     style=50010001 at 137,6 size 40x14 text='OK'
+  BUTTON    id=2     style=50010000 at 137,23 size 40x14 text='Cancel'
+  BUTTON    id=57669 style=50010000 at 137,43 size 40x14 text='&Help'
+
+[30722]
+DIALOG style=80c000c0 at 6,18 size 133x95 menu= class= caption='' font=Helv 8
+  STATIC    id=65535 style=50020001 at 0,9 size 133x8 text='Afdrukken van'
+  STATIC    id=201   style=50020001 at 0,19 size 133x8 text=''
+  STATIC    id=65535 style=50020001 at 0,29 size 133x8 text='op de'
+  STATIC    id=202   style=50020001 at 0,39 size 133x8 text=''
+  STATIC    id=203   style=50020001 at 0,49 size 133x8 text=''
+  STATIC    id=204   style=50020001 at 0,59 size 133x8 text=''
+  BUTTON    id=2     style=50010000 at 46,74 size 50x14 text='Annuleren'
+
+[30723]
+DIALOG style=40002840 at 0,0 size 330x16 menu= class= caption='' font=Helv 8
+  BUTTON    id=58116 style=50010000 at 1,2 size 43x12 text='&Afdrukken'
+  BUTTON    id=58114 style=50010000 at 49,2 size 42x12 text='&Volgend'
+  BUTTON    id=58115 style=50010000 at 98,2 size 32x12 text='V&orig'
+  BUTTON    id=58113 style=50010000 at 135,2 size 46x12 text=''
+  BUTTON    id=58117 style=50010000 at 187,2 size 42x12 text='&Inzoomen'
+  BUTTON    id=58118 style=50010000 at 235,2 size 47x12 text='&Uitzoomen'
+  BUTTON    id=58112 style=50010000 at 287,2 size 35x12 text='&Sluiten'

@@ -1,0 +1,1 @@
+[{"wait":7000},{"type":"Test"},{"key":"Enter"},{"wait":6000},{"key":"Escape"},{"wait":6000},{"key":"Alt+n"},{"wait":3000},{"frame":"menu"},{"wait":1500},{"frame":"menu2"}]

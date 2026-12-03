@@ -1,0 +1,1510 @@
+; Text extracted from EDITOR.HLP by winhelp_to_text.py. Formatting, hotspots and pictures omitted.
+; WinHelp version 1.21, flags 0, internal files: |CONTEXT, |CTXOMAP, |FONT, |KWBTREE, |KWDATA, |KWMAP, |SYSTEM, |TOPIC, |TTLBTREE, |bm0, |bm1, |bm10, |bm11, |bm12, |bm13, |bm14, |bm15, |bm16, |bm17, |bm18, |bm19, |bm2, |bm20, |bm21, |bm22, |bm23, |bm24, |bm25, |bm26, |bm27, |bm28, |bm29, |bm3, |bm30, |bm31, |bm32, |bm33, |bm34, |bm35, |bm36, |bm37, |bm38, |bm39, |bm4, |bm40, |bm41, |bm42, |bm43, |bm44, |bm45, |bm46, |bm47, |bm48, |bm49, |bm5, |bm50, |bm51, |bm52, |bm53, |bm54, |bm55, |bm56, |bm57, |bm58, |bm59, |bm6, |bm60, |bm61, |bm7, |bm8, |bm9
+
+
+===== TOPIC 1: Zoeken naar robot Spot Sommenmaker =====
+
+
+
+===== TOPIC 2: Introductie =====
+
+
+Introductie
+
+
+Welkom bij de Sommenmaker voor 
+Zoeken naar robot Spot
+!
+
+Met de Sommenmaker kun je je eigen sommenverzamelingen aanleggen om te gebruiken met 
+Zoeken naar robot Spot
+. De sommenverzamelingen kunnen worden gebruikt bij zowel de opdrachten als de afzonderlijke activiteiten.
+
+In de Sommenmaker maak je niet een enkele som, maar automatisch een hele reeks sommen. Voor elk onderwerp en niveau geef je op binnen welke grenzen (parameters) de sommen moeten vallen. (Het maximum aantal sommen dat gegenereerd kan worden binnen één verzameling is 50.000.)
+
+
+
+
+Elke verzameling bevat acht onderwerpen met elk zes niveaus. Bij het opslaan van een verzameling worden ook de parameters voor elk onderwerp en niveau bewaard. De onderwerpen in niveaus die niet waren gewijzigd, worden bewaard met hun standaardwaarden.
+
+Gebruik de knoppen om te bladeren door eenvoudige, stap-voor-stap instructies voor het gebruik van de Sommenmaker, of keer terug naar de lijst van Help-onderwerpen.
+
+
+
+
+===== TOPIC 3: De Sommenmaker starten =====
+
+
+De Sommenmaker starten
+
+
+Kies 
+Sommenmaker
+ in het menu Bestand van 
+Zoeken naar robot Spot
+
+
+Het scherm van de Sommenmaker verschijnt met drie vensters: Onderwerp, Niveau en Sommenmaker.
+
+
+
+
+===== TOPIC 4: Een sommenverzameling aanleggen =====
+
+
+Een sommenverzameling aanleggen
+
+
+(
+Opmerking:
+ Ga naar het 
+venster Sommenmaker
+ voor een overzicht en uitleg van het scherm)
+
+Een sommenverzameling aanleggen:
+
+
+1. Selecteer een Onderwerp en Niveau
+
+Selecteer een onderwerp en niveau in de vensters voor onderwerp en niveau op het scherm.
+
+
+2. Vul nieuwe parameters in
+
+In het Sommenmakervenster vul je de gewenste parameters in. Het aantal sommen wordt bepaald door de opgegeven limieten in het bereik van de parameters. Het bereik van de parameters staat tussen haakjes vermeld.
+
+
+
+
+Boven in het Sommenmakervenster worden soms 
+letters
+ gebruikt in voorbeeldsommen voor een goede beeldvorming van de som.
+
+
+3. Gebruik de te markeren opties
+
+Bij een aantal onderwerpen en niveaus zijn er additionele opties aan te klikken. Om de optie te markeren, klik je met de muis of gebruik je de 
+TAB-
+toets om de optie te selecteren en de 
+SPATIEBALK
+ om de optie te markeren.
+
+Selecteer hieronder een optie voor informatie over die optie.
+
+
+
+
+Hergroeperen toegestaan
+
+
+Alleen veelvouden van 10 toegestaan
+
+
+Omgekeerd patroon mogelijk
+
+
+Elk getal mag ontbreken
+
+
+Afronden op het dichtstbijzijnde 10-tal
+
+
+Afronden op het dichtstbijzijnde 100-tal
+
+
+Afronden op het dichtstbijzijnde 1000-tal
+
+
+10 x .A = U toegestaan
+
+
+100 x .A = U toegestaan
+
+
+A mag een geheel getal zijn
+
+
+A mag een decimaal zijn
+
+
+
+
+
+
+Gerelateerde onderwerpen
+
+
+Je weg vinden in de Sommenmaker
+
+
+Het venster Sommenmaker
+
+
+Bewaren en wijzigen van sommenverzamelingen
+
+
+Sommen uit een verzameling bekijken
+
+
+Sommen uit een verzameling afdrukken
+
+
+Een sommenverzameling gebruiken
+
+
+
+
+
+===== TOPIC 5: Het venster Sommenmaker =====
+
+
+Het venster Sommenmaker
+
+
+Klik en bekijk het onderstaande venster van de Sommenmaker.
+
+
+
+
+
+Gerelateerde onderwerpen
+
+
+Je weg vinden in de Sommenmaker
+
+
+Een sommenverzameling aanleggen
+
+
+Bewaren en wijzigen van sommenverzamelingen
+
+
+Sommen uit een verzameling bekijken
+
+
+Sommen uit een verzameling afdrukken
+
+
+
+
+
+===== TOPIC 6: venster Onderwerpen =====
+
+
+venster Onderwerpen
+
+
+Selecteer een onderwerp in het venster Onderwerpen. De parameters voor dit onderwerp verschijnen in het venster Sommenmaker.
+
+
+
+
+===== TOPIC 7: venster Niveau =====
+
+
+venster Niveau
+
+
+Selecteer een niveau in het venster Niveau. De parameters voor dat niveau venschijnen in het venster Sommenmaker.
+
+
+
+
+===== TOPIC 8: venster Sommenmaker =====
+
+
+venster Sommenmaker
+
+
+Leg een nieuwe verzameling aan door in dit venster de parameters aan te passen.
+
+Boven in het venster zie je de soort sommen die je kunt maken voor het geselecteerde onderwerp en niveau.
+
+
+
+
+===== TOPIC 9: Invullen parameters =====
+
+
+Invullen parameters
+
+
+Het invullen van de parameters geschiedt in de daartoe bestemde kaders.
+
+Het bereik voor een parameter staat rechts tussen haakjes vermeld.
+
+
+
+
+===== TOPIC 10: Bereik =====
+
+
+Bereik
+
+
+Deze getallen geven het bereik van de in te vullen parameters weer.
+
+
+
+
+===== TOPIC 11: Sommenmaker opties =====
+
+
+Opties
+
+
+Markeer deze opties om de sommenverzameling verder op de behoefte af te stemmen.
+
+
+
+
+===== TOPIC 12: Knop Bekijken sommen =====
+
+
+Bekijken sommen
+
+
+Klik op deze knop om de sommenverzameling te 
+bekijken
+.
+
+Je kunt de weergave van de sommen in het 
+menu Opties
+ wijzigen.
+
+
+
+
+===== TOPIC 13: Knop Afdrukken sommen =====
+
+
+Afdrukken sommen
+
+
+Klik op deze knop om de sommenverzameling 
+af te drukken
+.
+
+Je kunt de weergave van de sommen in het 
+menu Opties
+ wijzigen.
+
+
+
+
+===== TOPIC 14: Weergave =====
+
+
+Je kunt de weergave van de sommen in het menu Opties wijzigen.
+
+
+
+
+
+
+Weergave sommen
+: de sommen kunnen horizontaal of verticaal worden weergegeven.
+
+
+
+Volgorde sommen
+: de sommen kunnen in willekeurige of in vaste volgorde staan.
+
+
+
+Plek ontbrekende getal
+: je kunt kiezen welk gedeelte van een som moet worden opgelost. (Alleen voor optel-, aftrek-, vermenigvuldigings- en deelsommen.)
+
+
+
+
+===== TOPIC 15: Je weg vinden in de Sommenmaker =====
+
+
+Je weg vinden in de Sommenmaker
+
+
+Kies uit de onderstaande onderwerpen:
+
+
+
+Het gebruik van het toetsenbord
+
+
+
+
+
+Een keuze maken uit de menus
+
+
+Selecteren vanaf het scherm
+
+
+
+
+
+
+
+Het gebruik van de muis
+
+
+
+
+
+Termen
+
+
+Een keuze maken uit de menus
+
+
+Selecteren vanaf het scherm
+
+
+
+
+
+===== TOPIC 16: Selecteren uit menu's via het toetsenbord =====
+
+
+
+
+Een keuze maken uit de menus
+
+
+
+
+
+
+
+Om een menu te openen: druk tegelijkertijd op de 
+ALT-
+toets en de onderstreepte letter in een menu. Als het menu verschijnt, moet je de 
+ALT
+-toets en de lettertoets loslaten.
+
+
+Kies met 
+PIJLTJE OMHOOG 
+of
+ PIJLTJE OMLAAG
+ de gewenste menuoptie en druk op 
+ENTER
+. (Of druk op de onderstreepte letter van de menuoptie.)
+
+
+
+
+===== TOPIC 17: Selecteren vanaf het scherm via het toetsenbord =====
+
+
+
+
+Selecteren vanaf het scherm
+
+
+
+
+
+
+
+Als er keuzen op het scherm verschijnen, kun je de 
+TAB-toets
+ en de 
+PIJLTJES TOETSEN
+ gebruiken om je keuze te maken. Gebruik de 
+SPATIEBALK
+ om markeringen te plaatsen.
+
+
+Gebruik 
+ENTER
+ om op een OK-knop te drukken. Gebruik 
+ESC
+ om op Annuleren te drukken
+
+
+
+BACKSPACE
+ en 
+DELETE
+ kunnen worden gebruikt om getypte tekst te wissen.
+
+
+
+
+===== TOPIC 18: Muistermen =====
+
+
+
+
+Muistermen
+
+
+
+
+
+
+
+
+Klikken
+ - Druk op de linker muisknop en laat deze knop snel weer los.
+
+
+
+Dubbelklikken
+ - Druk twee keer snel achter elkaar op de linker muisknop zonder de muis te bewegen.
+
+
+
+Klikken en slepen
+ - Druk op de linker muisknop en houd deze ingedrukt terwijl je met de muis de muiswijzer op het scherm beweegt. Laat de knop los op de plaats van bestemming.
+
+
+
+
+===== TOPIC 19: Selecteren uit menu's met de muis =====
+
+
+
+
+Een keuze maken uit de menus
+
+
+
+
+
+
+
+Klik op een menutitel. Het menu wordt geopend en blijft geopend totdat er een keuze wordt gemaakt of totdat er buiten het menu wordt geklikt.
+
+
+Klik op een menuoptie om deze te selecteren.
+
+
+
+
+===== TOPIC 20: Selecteren vanaf het scherm met de muis =====
+
+
+
+
+Selecteren vanaf het scherm
+
+
+
+
+
+
+
+Als er opties of keuzen verschijnen op het scherm, kun je met de muis klikken op de gewenste keuze.
+
+
+Klik op OK om door te gaan
+
+
+
+
+===== TOPIC 21: Symbolen =====
+
+
+Symbolen in de Sommenmaker
+
+
+
+A, B, C
+
+= Operatoren
+
+S
+
+= Som
+
+V
+
+= Verschil
+
+P
+
+= Produkt
+
+Q
+
+= Deling (Quotiënt)
+
+U
+
+= Uitkomst
+
+
+
+
+===== TOPIC 22: Veelvouden van 10 =====
+
+
+Alleen veelvouden van 10 toegestaan
+
+
+(Voor optel-, aftrek-, vermenigvuldigings- en deelsommen, niveaus 1-6)
+
+
+Getallen in de som zijn veelvouden van 10.
+
+
+
+
+===== TOPIC 23: Hergroeperen =====
+
+
+Hergroeperen toegestaan
+
+
+(Voor optel- en aftreksommen, niveaus 1-6)
+
+
+Hierdoor zijn sommen waarbij de eenheden invloed hebben op de 10-tallen toegestaan. (Het principe x opschrijven en y onthouden.)
+
+
+
+
+===== TOPIC 24: Omgekeerde volgorde =====
+
+
+Omgekeerd patroon mogelijk
+
+
+(Voor getalpatronen, niveaus 1-6)
+
+
+Hierdoor zijn er ook patronen met een omgekeerde volgorde mogelijk (van hoog naar laag.)
+
+
+
+
+===== TOPIC 25: Elk getal mag ontbreken =====
+
+
+Elk getal mag ontbreken
+
+
+(Voor getalpatronen, niveaus 1-6)
+
+
+Elk getal in een reeks mag ontbreken in plaats van alleen het laatste getal.
+
+
+
+
+===== TOPIC 26: Afronden op het dichtstbijzijnde 10-tal =====
+
+
+Afronden op het dichtstbijzijnde 10-tal
+
+
+Afronden op het dichtstbijzijnde 100-tal
+
+
+Afronden op het dichtstbijzijnde 1000-tal
+
+
+(Voor schattingssommen, niveaus 1-6)
+
+
+Kies één van deze opties om de afrondingswaarde te bepalen.
+
+
+
+
+===== TOPIC 27: 10 x .A = U toegestaan =====
+
+
+10 x .A = U toegestaan
+
+
+10 x .A = U toegestaan
+
+
+(Voor breuken, decimalen, procenten, niveau 4)
+
+
+Kies één van deze opties om de sommen te beperken tot sommen waarin 10 of 100 een factor is.
+
+
+
+
+===== TOPIC 28: A mag een geheel getal zijn =====
+
+
+A mag een geheel getal zijn
+
+A mag een decimaal zijn
+
+
+(Voor breuken, decimalen, procenten, niveau 5)
+
+
+Kies één van deze opties om één van de getallen in een som een geheel getal of een decimaal te laten zijn.
+
+
+
+
+===== TOPIC 29: Bewaren en wijzigen van sommenverzamelingen =====
+
+
+Bewaren en wijzigen van sommenverzamelingen
+
+
+Bij het opslaan van een verzameling worden ook de parameters voor elk onderwerp en niveau bewaard. De onderwerpen in niveaus die niet waren gewijzigd, worden bewaard met hun standaardwaarden.
+
+
+
+
+
+
+Bij het bewaren van een nieuwe sommenverzameling of om de sommenverzameling een nieuwe naam te geven, kies je 
+Opslaan als...
+ in het menu Bestand. Het venster 
+Nieuwe gegevens
+ verschijnt.
+
+
+Om veranderingen in een sommenverzameling te bewaren, kies je 
+Opslaan
+ in het menu Bestand.
+
+
+
+
+
+Opmerking: 
+de bijgeleverde sommenverzamelingen kunnen niet worden overschreven. Ze zijn altijd beschikbaar voor gebruik binnen het programma.
+
+
+Om een sommenverzameling te openen,
+
+
+
+
+
+Selecteer 
+Openen
+ in het menu Bestand. Het venster 
+Nieuwe gegevens
+ verschijnt.
+
+
+Selecteer een sommenverzameling uit de lijst en klik op OK. Je kunt nu wijzigingen aanbrengen en die bewaren.
+
+
+
+
+
+Gerelateerde onderwerpen
+
+
+Een sommenverzameling aanleggen
+
+
+Nieuwe gegevens
+
+
+
+
+
+===== TOPIC 30: Sommen bekijken =====
+
+
+Sommen uit een verzameling bekijken
+
+
+
+
+
+
+
+Na het openen van een sommenverzameling kies je het onderwerp en niveau waarvan je de sommen wilt bekijken.
+
+
+Selecteer de knop 
+Bekijken sommen
+ in het venster Sommenmaker. De sommen worden getoond.
+
+
+Klik op het scherm om deze te sluiten en terug te keren naar het venster Sommenmaker.
+
+
+
+
+Je kunt de weergave van de sommen in het menu Opties wijzigen.
+
+
+
+
+
+
+Weergave sommen
+: de sommen kunnen horizontaal of verticaal worden weergegeven.
+
+
+
+Volgorde sommen
+: de sommen kunnen in willekeurige of in vaste volgorde staan.
+
+
+
+Plek ontbrekende getal
+: je kunt kiezen welk gedeelte van een som moet worden opgelost (dit geldt alleen voor optel-, aftrek-, vermenigvuldigings- en deelsommen).
+
+
+
+
+
+Gerelateerd onderwerp
+
+
+Nieuwe gegevens
+
+
+
+
+
+===== TOPIC 31: Sommen afdrukken =====
+
+
+Sommen uit een verzameling afdrukken
+
+
+Voor elk onderwerp en niveau kun je de opgaven afdrukken (sommen zonder antwoord) of een compleet overzicht van sommen (inclusief antwoorden) om als correctieblad te gebruiken.
+
+
+
+
+
+
+Selecteer het onderwerp en niveau dat je wilt afdrukken.
+
+
+
+Je kunt de weergave van de sommen in het 
+menu Opties
+ wijzigen.
+
+
+
+Selecteer de knop 
+Afdrukken sommen
+ in het venster Sommenmaker.
+
+
+
+In het venster Sommenverzameling afdrukken kies je 
+Antwoorden
+ om de sommen met antwoord af te drukken (correctieblad) of 
+Opgaven
+ om de sommen zonder antwoord af te drukken (opgavenblad.)
+
+
+
+Typ een titel of aanwijzing voor de opgaven in het Aanwijzingen-venster.
+
+
+
+
+
+
+Het venster Aantal sommen vertelt je hoeveel sommen er zijn voor het betreffende onderwerp en niveau. Bij de optie 
+Afdrukken
+ in het venster Aantal sommen geef je op hoeveel sommen je wilt afdrukken.
+
+
+
+Selecteer 
+Afdrukken
+ om de opgaven of antwoorden af te drukken of selecteer 
+Annuleren
+ om het afdrukken te annuleren en het venster te sluiten. Nadat je hebt gekozen voor Afdrukken verschijnt het venster 
+Lettertype selecteren
+.
+
+
+
+
+
+Opmerking: 
+o
+m bij bepaalde opgaven ook de antwoorden af te drukken, moet je die direct na het afdrukken van de opgaven afdrukken.
+
+
+
+Gerelateerde onderwerpen
+
+
+Lettertype selecteren
+
+
+
+
+
+===== TOPIC 32: Opties weergave =====
+
+
+Opties Afdrukweergave
+
+
+Menu Opties:
+
+
+
+
+
+
+Weergave sommen:
+ sommen worden horizontaal of verticaal weergegeven.
+
+
+
+Volgorde sommen:
+ sommen staan in willekeurige of in vaste volgorde.
+
+
+
+Plek ontbrekende getal: 
+Bij het afdrukken van opgaven kun je opgeven welk deel van de som moet worden opgelost (dit geldt alleen voor optel-, aftrek-, vermenigvuldigings- en deelsommen).
+
+
+
+
+===== TOPIC 33: Een sommenverzameling gebruiken =====
+
+
+Een sommenverzameling gebruiken
+
+
+
+
+
+
+
+Kies in 
+Zoeken naar robot Spot 
+in het menu Bestand 
+Nieuwe sommen
+. Het venster 
+Nieuwe gegevens
+ verschijnt.
+
+
+Selecteer de sommenverzameling uit de lijst.
+
+
+Selecteer het onderwerp en niveau in de vensters Onderwerp en Niveau.
+
+
+Selecteer een activiteit of een opdracht in het menu Activiteiten.
+
+
+
+
+
+Gerelateerde onderwerpen
+
+
+Nieuwe gegevens
+
+
+
+
+
+===== TOPIC 34: Menu's Sommenmaker =====
+
+
+Menus Sommenmaker
+
+
+Klik en bekijk de menus en menuonderdelen hieronder.
+
+
+
+
+
+
+
+===== TOPIC 35: Bestand =====
+
+
+Bestand
+
+
+Via het menu Bestand kun je sommenverzamelingen bewaren en openen.
+
+
+
+
+===== TOPIC 36: Nieuw =====
+
+
+Nieuw
+
+
+Selecteer deze optie om een nieuwe sommenverzameling te maken.
+
+
+
+
+===== TOPIC 37: Openen =====
+
+
+Openen
+
+
+Selecteer deze optie om een bestaande sommenverzameling te openen. Daarna kun je deze wijzigen, sommen bekijken of afdrukken.
+
+Wanneer je 
+Openen
+ selecteert, verschijnt het venster 
+Nieuwe gegevens
+.
+
+
+
+
+===== TOPIC 38: Verwijderen =====
+
+
+Verwijderen
+
+
+Selecteer deze optie om een bestand te verwijderen.
+
+Het venster 
+Nieuwe gegevens
+ verschijnt.
+
+
+
+
+===== TOPIC 39: Opslaan =====
+
+
+Opslaan
+
+
+Selecteer deze optie om de wijzigingen te bewaren.
+
+Om het onder een andere naam te bewaren kies je 
+Opslaan als...
+
+
+
+
+
+===== TOPIC 40: Opslaan als... =====
+
+
+Opslaan als...
+
+
+Selecteer deze optie om een nieuwe sommenverzameling te bewaren of om een sommenverzameling een andere naam te geven.
+
+Wanneer je 
+Opslaan als...
+ selecteerd, verschijnt het venster 
+Nieuwe gegevens
+.
+
+
+
+
+===== TOPIC 41: Afsluiten =====
+
+
+Afsluiten
+
+
+Hiermee verlaat je de Sommenmaker.
+
+Indien de sommenverzameling nog niet was opgeslagen, zal het programma vragen of je dit alsnog wilt doen.
+
+
+
+
+===== TOPIC 42: Sommenverzamelingen =====
+
+
+Sommenverzamelingen
+
+
+Dit onderdeel in het menu Bestand toont de laatste vier sommenverzamelingen die je hebt gebruikt. Je kunt één van deze verzamelingen openen door deze te selecteren in plaats van de opdracht 
+Openen 
+in het menu Bestand.
+
+
+Bij 
+Zoeken naar robot Spot
+ horen standaard twee sommenverzamelingen: MBDATA1.MBD en MBDATA2.MBD. De standaard sommenverzameling is MBDATA1.MBD.
+
+
+
+
+
+===== TOPIC 43: Bewerken =====
+
+
+Bewerken
+
+
+Het menu Bewerken geeft je de mogelijkheid om de bewerkingen in je sommenverzameling (vanaf het moment dat deze voor het laatst was bewaard) ongedaan te maken.
+
+
+
+
+===== TOPIC 44: Herstellen parameters =====
+
+
+Herstellen scherm
+
+
+Hiermee herstel je de waarden die het laatst voor de sommenverzameling zijn bewaard.
+
+
+
+
+===== TOPIC 45: Opties =====
+
+
+Opties
+
+
+Hiermee wijzig je de verschillende afdruk- weergaveopties voor je sommenverzameling.
+
+
+
+
+===== TOPIC 46: Weergave sommen =====
+
+
+Weergave sommen
+
+
+Hiermee bepaal je of sommen verticaal of horizontaal moeten worden weergegeven of afgedrukt.
+
+
+
+
+===== TOPIC 47: Volgorde sommen =====
+
+
+Volgorde sommen
+
+
+Hiermee bepaal je in welke volgorde (vast of willekeurig) de sommen worden weergegeven of afgedrukt.
+
+
+
+
+===== TOPIC 48: Plek ontbrekende getal =====
+
+
+Plek ontbrekende getal
+
+
+Hiermee bepaal je welk gedeelte van de som moet worden opgelost bij de weergave of het afdrukken van opgaven.
+
+
+
+
+===== TOPIC 49: Menu help =====
+
+
+Help
+
+
+Het menu Help biedt hulp en overige programmainformatie.
+
+
+
+
+===== TOPIC 50: Help =====
+
+
+Help
+
+
+Kies deze optie voor hulp voor de Sommenmaker.
+
+
+
+
+===== TOPIC 51: Help gebruiken =====
+
+
+Help gebruiken
+
+
+Kies deze optie om informatie te krijgen over  het gebruik van de Help-functie binnen Windows.
+
+
+
+
+===== TOPIC 52: Over =====
+
+
+Over
+
+
+Kies deze optie om meer te weten te komen over de makers van dit programma.
+
+
+
+
+===== TOPIC 53: Problemen oplossen =====
+
+
+Problemen oplossen
+
+
+Selecteer een van de onderstaande problemen voor meer informatie.
+
+
+Wanneer het programma traag is...
+
+
+Indien er niet genoeg geheugen is...
+
+
+Wanneer tekst overlapt op afdrukken...
+
+
+Wanneer er problemen zijn met de schermweergave...
+
+
+Aanpassen schermgrootte...
+
+
+
+
+
+===== TOPIC 54: Probleem 1 =====
+
+
+Wanneer het programma traag is:
+
+
+Sluit alle toepassingen voordat je 
+Sommenmaker 
+start.
+
+Om de snelheid van het programma te verhogen, raden we aan SMARTDrive te gebruiken, een diskcache-programma van Windows en DOS 5.0 (en hoger.) SMARTDrive is normaal gesproken actief onder Windows, tenzij je dit hebt uitgeschakeld. Zie voor meer informatie de Windows-handleiding.
+
+
+
+
+===== TOPIC 55: Probleem 2 =====
+
+
+Indien er niet genoeg geheugen is:
+
+
+Maak zoveel mogelijk geheugen vrij door andere Windows-toepassingen te sluiten. Kijk ook of je computer aan de minimale geheugeneisen voldoet.
+
+Zorg ervoor dat je Windows in de Enhanced mode draait. Voor meer informatie hieromtrent: zie de Windows-handleiding.
+
+
+
+
+===== TOPIC 56: Probleem 3 =====
+
+
+Wanneer tekst overlapt op afdrukken:
+
+
+Kies een kleiner lettertype nadat je op Afdrukken hebt geklikt.
+
+Zie het venster 
+Lettertype selecteren
+ voor meer informatie.
+
+
+
+
+===== TOPIC 57: Probleem 4 =====
+
+
+Wanneer er problemen zijn met de schermweergave:
+
+
+Selecteer VGA als scherm in het Windows Setup-programma (te bereiken via de programmagroep Hoofdgroep).
+
+
+
+
+===== TOPIC 58: Probleem 5 =====
+
+
+Aanpassen schermgrootte:
+
+
+Zie het Windows Setup-programma (te bereiken via de programmagroep Hoofdgroep).
+
+
+
+
+===== TOPIC 59: Nieuwe gegevens =====
+
+
+Nieuwe gegevens
+
+
+Een venster verschijnt als je een bestand wilt openen, opslaan met een andere naam of verwijderen.
+
+Om een onderdeel van dit venster te activeren, moet je met de muis erin klikken of de 
+ALT
+-toets gebruiken in combinatie met de onderstreepte letter van de naam van het onderdeel.
+
+
+Bestandsnaam
+
+
+
+
+
+
+
+Vul de naam in van het bestand of selecteer het uit de lijst eronder.
+
+
+
+
+
+Bestandstype
+
+
+
+
+
+
+
+Selecteer het soort bestand. 
+.MBD
+ is de extensie voor sommenverzamelingen.
+
+
+
+
+
+Directory
+
+
+
+
+
+
+
+Kies de directory waar het bestand zich bevindt (of waar je een nieuw bestand wilt opslaan).
+
+
+Wanneer je een directory selecteert, zullen eventuele subdirectories ook worden getoond. Eventuele bestanden (van het geselecteerde bestandstype) worden ook getoond onder Bestandsnaam.
+
+
+Indien je een directory selecteert, wordt het volledig pad erboven aangegeven.
+
+
+
+
+
+Station
+
+
+
+
+
+
+
+Kies het diskettestation waar het bestand zich bevindt (of waar je een nieuw bestand wilt opslaan).
+
+
+
+
+
+Knoppen
+
+
+
+
+
+
+
+Selecteer de knop 
+OK
+ of druk op 
+ENTER
+ om je keuze te bevestigen en het venster te sluiten.
+
+
+Selecteer de knop 
+Annuleren
+ of druk op 
+ESC
+ om je keuze te annuleren en het venster te sluiten.
+
+
+Selecteer de knop 
+Help
+ voor eventuele hulp.
+
+
+
+
+
+Gerelateerde onderwerpen
+
+
+Bewaren en wijzigen van een sommenverzameling
+
+
+Sommen uit een verzameling bekijken
+
+
+Een sommenverzameling gebruiken
+
+
+Sommenmaker menus
+
+
+
+
+
+===== TOPIC 60: Lettertype selecteren =====
+
+
+Lettertype selecteren
+
+
+Dit venster verschijnt als je iets wilt afdrukken. Je kunt de grootte, kleur en lettertype kiezen van de tekst voor het af te drukken document.
+
+Om een onderdeel van dit venster te activeren, moet je met de muis erop klikken of de 
+ALT
+-toets gebruiken in combinatie met de onderstreepte letter van de naam van het onderdeel.
+
+
+Lettertype
+
+
+
+
+
+
+
+Vul de naam in van het lettertype dat je wilt gebruiken, of selecteer het uit de lijst.
+
+
+
+
+
+Stijl
+
+
+
+
+
+
+
+Selecteer de stijl van het lettertype: normaal, cursief of vet.
+
+
+
+
+
+Grootte
+
+
+
+
+
+
+
+Vul de grootte in van de letters die je wilt of kies het uit de lijst. 
+Opmerking:
+ een te groot lettertype wordt misschien niet correct afgedrukt.
+
+
+
+
+
+Effecten
+
+
+
+
+
+
+
+Je kunt verschillende effecten (zoals doorstrepen of onderstrepen) kiezen door het effect aan te kruisen.
+
+
+
+
+
+Kleur
+
+
+
+
+
+
+
+Kies de kleur die je wenst voor je lettertype uit de lijst van kleuren.
+
+
+
+
+
+Voorbeeld
+
+
+
+
+
+
+
+Indien je een keus maakt, zie je een voorbeeld van hoe het lettertype eruit ziet in dit venster. Een omschrijving van het lettertype staat eronder.
+
+
+
+
+
+Knoppen
+
+
+
+
+
+
+
+Kies de knop 
+OK
+ om je keuze te bevestigen en het afdrukken te laten beginnen.
+
+
+Kies de knop 
+Annuleren
+ om je keuze te annuleren en het venster te sluiten.
+
+
+Kies de knop 
+Help
+ voor eventuele hulp.
+
+
+
+
+
+Gerelateerde onderwerpen
+
+
+Sommen uit een verzameling afdrukken
+
+
+
+
+
+===== TOPIC 61:  =====

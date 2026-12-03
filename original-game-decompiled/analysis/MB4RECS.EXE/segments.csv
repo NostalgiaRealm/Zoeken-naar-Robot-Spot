@@ -1,0 +1,4 @@
+seg,ghidra_selector,kind,file_offset,length,minalloc,flags,relocations
+1,1000,code,1056,46990,46990,1d50,168
+2,1008,code,49408,60038,60038,1d50,143
+3,1010,data,110624,5794,5794,0d51,3

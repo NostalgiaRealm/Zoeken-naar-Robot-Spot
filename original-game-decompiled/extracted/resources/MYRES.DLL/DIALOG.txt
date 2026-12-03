@@ -1,0 +1,13 @@
+[1001]
+DIALOG style=84c800c0 at 49,38 size 254x165 menu= class= caption='Zoeken naar robot Spot - Installatie ' font=Helv 8
+  STATIC    id=65535 style=50020000 at 17,72 size 213x16 text='Zoeken naar robot Spot wordt geïnstalleerd in de volgende directory:'
+  BUTTON    id=1     style=50010001 at 43,142 size 51x14 text='OK '
+  BUTTON    id=2     style=50010000 at 156,143 size 51x14 text='&Stoppen'
+  BUTTON    id=201   style=50010009 at 43,42 size 99x10 text='Spelen vanaf CD-ROM'
+  BUTTON    id=202   style=50010009 at 43,56 size 185x10 text='Installeren op harde schijf (10 Mb schijfruimte nodig)'
+  EDIT      id=301   style=50810080 at 17,95 size 213x13 text=''
+  STATIC    id=65535 style=50020000 at 32,10 size 213x10 text='Welkom bij de installatie van Zoeken naar robot Spot!'
+  STATIC    id=65535 style=50020000 at 32,22 size 213x17 text='Je kunt Zoeken naar robot Spot spelen vanaf CD-ROM of vanaf je harde schijf.'
+  STATIC    id=401   style=50000003 at 6,14 size 18x20 text='#101'
+  STATIC    id=65535 style=50020000 at 17,114 size 24x8 text='N.B.:'
+  STATIC    id=65535 style=50020000 at 42,114 size 186x19 text='Bij het spelen vanaf CD-ROM worden de uitslagen in de bovenstaande directory bewaard.'

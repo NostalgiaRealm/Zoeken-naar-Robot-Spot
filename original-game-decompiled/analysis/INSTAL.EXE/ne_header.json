@@ -1,0 +1,17 @@
+{
+ "module": "IS20SET",
+ "sha256": "213af67ccbc805bc50241916f55d761d2dda7c7725c342d15b6ac9603a5b6de6",
+ "flags": "0302",
+ "autodata": 2,
+ "heap": 12024,
+ "stack": 8096,
+ "cs_ip": "1:4e76",
+ "ss_sp": "2:0000",
+ "expected_windows": "3.00",
+ "modrefs": [
+  "KERNEL",
+  "GDI",
+  "USER"
+ ],
+ "alignment_shift": 9
+}

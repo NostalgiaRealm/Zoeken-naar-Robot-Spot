@@ -1,0 +1,23 @@
+
+/* ==== FUN_1020_6472 @ 1020:6472 ==== 
+ * signature: undefined2 __stdcall16far FUN_1020_6472(undefined4 * param_1, undefined2 param_2, char * param_3, int param_4)
+ * body: 1020:6472-1020:64a0;1020:64a2-1020:64b6
+ */
+
+undefined2 __stdcall16far
+FUN_1020_6472(undefined4 *param_1,undefined2 param_2,char *param_3,int param_4)
+
+{
+  int iVar1;
+  undefined2 uVar2;
+  
+  iVar1 = FUN_1020_1c58((int)param_1,param_2,param_3,param_4);
+  if (iVar1 != 0) {
+    uVar2 = FUN_1008_4aa6((undefined4 *)CONCAT22(param_2,param_1),param_3);
+    return uVar2;
+  }
+  FUN_1008_208c(0xffff,0,0x9d1a);
+  return 1;
+}
+
+

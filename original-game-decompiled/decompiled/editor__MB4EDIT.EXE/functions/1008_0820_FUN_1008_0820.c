@@ -1,0 +1,28 @@
+
+/* ==== FUN_1008_0820 @ 1008:0820 ==== 
+ * signature: undefined4 __stdcall16far FUN_1008_0820(undefined4 param_1, undefined2 param_2, undefined2 param_3)
+ * body: 1008:0820-1008:0871
+ */
+
+undefined4 __stdcall16far FUN_1008_0820(undefined4 param_1,undefined2 param_2,undefined2 param_3)
+
+{
+  undefined2 unaff_CS;
+  undefined2 uVar1;
+  undefined4 uVar2;
+  undefined2 local_6;
+  undefined2 local_4;
+  
+  uVar2 = CONCAT22(local_4,local_6);
+  uVar1 = unaff_CS;
+  if (*(int *)((int)param_1 + 4) != *(int *)((int)param_1 + 6)) {
+    uVar1 = 0x1208;
+    uVar2 = SETBKCOLOR(unaff_CS,param_2,param_3);
+  }
+  if (*(int *)((int)param_1 + 6) != 0) {
+    uVar2 = SETBKCOLOR(uVar1,param_2,param_3);
+  }
+  return uVar2;
+}
+
+

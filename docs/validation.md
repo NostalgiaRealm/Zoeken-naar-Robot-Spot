@@ -1,0 +1,100 @@
+# Validation record
+
+All checks in headless Chromium (Playwright 1.58, SwiftShader GL) against `node tools/serve.mjs` unless stated. Source tests, page checks and the benchmark are separate kinds of evidence; none is a substitute for real-device testing, which was not done.
+
+## Recompile
+
+- `npm run recompile` (2026-12-03): mb4 1834/1834, mb4edit 1258/1258, mb4recs 1073/1073 functions lifted, 0 failed.
+- No `badfar` (unknown far target) traps in any session below. Fixed along the way: jump-table bound for byte-indexed tables (MB4 `1:b1f6`), thunk hidden in a bogus "function" (`1:2bb0`).
+
+## Arithmetic activity: Vuilnis Vernietigen (Optellen, niveau 1)
+
+- Sign-in, Esc skips the intro (allowed by the game), sums appear in the viewer ("6 + 2 = _", "Wat is de som?"), correct answers accepted, wrong answer keeps the same sum, tractor beams fire at garbage, counter "0 van de 15 verzameld" updates, Dutch speech and effects play (98 audio events in 40 s).
+- With "Uitslagen bijhouden" on, a round of 25 sums ends in the scorebord and writes `C:\MBWINCD\<name>.REC`; Uitslagen shows the bar chart.
+- Screenshots: `validation/drive/vv.png`, `round.png`, `recs1-3.png`, `validation/page/touch-*.png`.
+
+## Performance (`validation/performance/run-8x.json`, 2026-12-03)
+
+Spec: 800×360 CSS, DPR 2, 8× CPU throttle, resolution Auto, scale 100 %.
+
+| Metric | Result |
+|---|---|
+| Drawing buffer / stage | 1600×720 / 480×360 CSS at x=160 |
+| Renderer | WebGL2 |
+| Frame time | mean 16.67 ms, p99 16.67 ms → **60 fps**, 0 frames > 33 ms |
+| Main-thread work per frame | mean 0.19, p95 1.11, p99 1.79, max 7.13 ms |
+| Game frames presented | 11/s (the game's own animation rate) |
+| Worker busy | 2.8 % |
+| Errors | none |
+
+Caveat: Chrome does not allow CPU throttling of dedicated workers (`Emulation.setCPUThrottlingRate` not found on the worker target), so only the page thread was throttled 8×. At 2.8 % busy unthrottled, 8× would be ≈ 22 %. Canvas2D fallback under the same conditions: 60 fps (`run-8x-canvas2d.json`). Unthrottled: `run-unthrottled.json`.
+
+## Other features
+
+| Check | Result |
+|---|---|
+| Persistence | `MB4.INI` (both), `MB4EDIT.INI`, `EIGEN.MBD`, `MB4.REC` survive reload; sign-in list shows the student |
+| Sommenmaker from the game (WinExec) and standalone | opens `D:\MBDATA1.MBD`; edit, *Opslaan als* `C:\MBWINCD\EIGEN.MBD`; MRU updated; *Opslaan* greyed for D:; Afsluiten returns to the game |
+| Afsluiten | "Wil je deze kleine opdracht opslaan?" then "Wil je Zoeken naar robot Spot verlaten?"; ending shows "Opnieuw starten" |
+| Help | ?-menu → topic text from MBHELP.HLP; HELP_QUIT on exit closes the viewer (EDITOR.HLP is converted the same way, not opened separately) |
+| Printing | Sommenmaker answer sheet rendered in the print overlay (ChooseFont + print dialog) |
+| Touch / orientation | 800×360 DPR 2 touch (`tools/shot.mjs --touch 1 --steps validation/page/touch-steps.json`; sign-in tap moved to (318,243) after the caption fix): tap sign-in, keypad answers; rotate to 360×800 → buffer 720×1600, stage at y=265, current sum kept |
+| Reference | `validation/reference-wine/`: MB4 start-up under Wine (relay log) compared with the Node host harness relay |
+
+## Public URL (2026-12-03)
+
+- `tools/deploy-website.sh`: live `index.html`, `src/main.js`, `src/worker.js`, `game/mb4.wasm` match the build (SHA-256); COOP `same-origin`, COEP `require-corp`, CORP `same-origin`; `mb4.wasm` served as `application/wasm` with gzip; `/zoekennaarrobotspot` → 301; `.map.json` not deployed (404); `/a2racer4/` still 200.
+- `npm run bench -- --url https://games.nostalgiarealm.com/zoekennaarrobotspot/ --out validation/performance/public-8x.json`: bot signed in and played Vuilnis Vernietigen (15 sums answered, 19 shots, "13 van de 15 verzameld", score 2300), 107 audio events, 60 fps, 0 frames > 33 ms, buffer 1600×720 WebGL2, no errors (`public-8x.png`).
+
+## Activities, topics, levels (2026-12-03)
+
+- Getallen Recyclen, Grotten Zoeken and Sprongen Maken started from the Activiteit menu and played in the browser through the driver (`tools/drive.mjs`) (`validation/check/gr*.png`, `gz1-7.png`, `sm1-4.png`).
+- All 8 topics × levels 1–6 selected in Vuilnis Vernietigen; each generates sums of that kind (`validation/check/tl-<topic>-<level>.png`).
+- 40+ topic switches used to crash the port ("Cannot read properties of undefined (reading 'face')"): the GDI handle counter wrapped and overwrote stock fonts. Fixed in `gdi16.js` (`add()` skips handles in use); a run past the wrap (65140 → 1580) shows no error and a constant 198 GDI objects.
+
+## Diploma (2026-12-03, Node host harness)
+
+Method, with one labelled manipulation: a Kleine opdracht was started and saved by the game itself (`validation/diploma/MB4.INI-saved-kleine-opdracht`, section `[Test]`). In that file only `Short activity=1` was changed to `4` (Sprongen Maken, the last of the four activities). The order 5 = briefing, 0 = WANTED screen, 1 VV, 2 GR, 3 GZ, 4 SM was established by resuming each value. A bot (`validation/diploma/sm-bot.mjs`) then played Sprongen Maken through the normal input path. It reads the sum and the four exhaust labels from the game's own text calls and steers Blasternaut with the mouse.
+
+- 15 sums correct, Fase 1 → 3, score 3000. The ending followed ("Persoonlijk record voor Test"), then diploma dialog 146, "Opdracht voltooid!" (`diploma-screen-harness.png`). The code path is MB4 `1018:5b0f` → `1020:b622`.
+- *Afdrukken diploma* → ChooseFont → StartDoc/StartPage → StretchDIBits of the diploma → EndPage: one page printed (`diploma-print-1.png`).
+- Fixed: the diploma printed in the 20 static colours. The game selects a palette into the printer DC without realizing it, so the port mapped DIB colours to the statics; a Windows printer is an RGB device. The port now maps printer DIBs to the full 256-colour page palette.
+- Not covered: the diploma in the browser page (same host code, real fonts) and on real Windows. The first three activities of a full mission were not played in one run.
+
+## Pixel comparison with Windows 3.1 (2026-12-03)
+
+Reference: the original disc run in DOSBox (S3, 640×480×256) under real Windows 3.1 (`validation/win31-reference/dosbox-ref.conf`), captured with X11. Port frames are raw 640×480 frames (`tools/frame-dump.mjs`). Colours are compared at the 6-bit DAC precision (`(v>>2)<<2`).
+
+| Screen | Differing pixels | What remains |
+|---|---|---|
+| Sign-in dialog (`win31-signin.png` / `port-signin.png`) | 1734 (0.56 %), was 10722 | glyph shapes (Liberation vs raster fonts), text caret, mouse pointer |
+| Vuilnis Vernietigen (`win31-vv.png` / `port-vv.png`) | 1873 (0.61 %), was 4913 | glyph shapes only |
+| Onderwerp menu open (`win31-menu-onderwerp.png` / `port-menu-onderwerp.png`) | 4061 (1.32 %) whole frame | glyph shapes only; geometry matches |
+
+Port fixes from this comparison (Windows 3.1 rules measured on the reference):
+
+- Maximized captioned window: caption stays visible; the window is (−1,−1)…(643,483) (`user16.js` `minMaxInfo`).
+- Frame and caption: modal frame = 1 px outline + 4 px band in the caption colour, 20-row caption with system-menu box (`drawNC`, `frameInset`).
+- Dialog font: `DS_SETFONT` text is bold; base unit from the 52-letter extent; MulDiv rounding (`controls16.js`).
+- Negative LOGFONT height = character height (MS Sans Serif −13 → 16-px cell, status bar) (`text16.js`).
+- `InvalidateRect` on a window without `WS_CLIPCHILDREN` also invalidates its children (status bar panes were black).
+- System colours from the reference WIN.INI (`SYSCOLORS`).
+- Popup menus: item height 18, popup top on the menu-bar line, check mark position, width (`menus16.js`).
+- The text caret is clipped by windows above it (it was drawn over an open menu).
+- Static colours from the reference display driver (below).
+
+Palette slot (fixed): on Windows 3.1 the last entry of the game's 256-colour palette (logical 239, RGB 12,6,17) showed as the nearest other entry (206, RGB 24,12,24), so the ring outline and other sprite edges differed. Cause, from the reference driver `S3VSND.DRV` (static table at file offset 0x29164): its static sky blue (entry 9) is (164,200,240), not Microsoft's (166,202,240). The game's logical entry 9 is (166,202,240), so on Windows it does not collapse onto the static and takes a free slot; with 236 slots needed, entry 239 is left over and maps to the nearest colour. The two blues are equal at 6-bit DAC precision, so screenshots cannot show it. The port now uses the driver's static table; entry 239 maps to the same slot as 206, and all ring-outline differences are gone (no other colour differences remain on the three screens).
+
+## Original behaviour kept (confirmed from code)
+
+- Y2K: the year is shown as 19 + two digits, e.g. 1926 for 2026 (`MB4` `1000:16f2`).
+- MB4RECS: a long date overlaps the next column (same drawing calls as the original; not compared with real Windows).
+
+## Not verified
+
+- A full mission played from start to diploma in one run, and the diploma in the browser page and on real Windows (see Diploma).
+- Grote opdracht.
+- Pixel comparison of other screens (Getallen Recyclen, Grotten Zoeken, Sprongen Maken, message boxes, Sommenmaker, Uitslagen).
+- Mapping of every sound cue to its in-game event.
+- Real phones/tablets and real GPUs (only emulated touch and SwiftShader).
+- Clicks during the shooting phase go to the game, not the menu bar: consistent with mouse capture in the original, not proven.

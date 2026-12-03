@@ -1,0 +1,15 @@
+{
+ "module": "MB4DLL2",
+ "sha256": "59c550783bd01d0b4b4e474ab9e88659f4a5ee6e83daf87db2c209d3644d3bf3",
+ "flags": "8301",
+ "autodata": 2,
+ "heap": 1000,
+ "stack": 0,
+ "cs_ip": "1:0054",
+ "ss_sp": "0:0000",
+ "expected_windows": "3.0a",
+ "modrefs": [
+  "KERNEL"
+ ],
+ "alignment_shift": 8
+}

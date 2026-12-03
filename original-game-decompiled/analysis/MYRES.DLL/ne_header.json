@@ -1,0 +1,15 @@
+{
+ "module": "MYRES",
+ "sha256": "405cdd615a9ae59f6f440f7f4eada1581334fa4553468e8468b25492db36a27e",
+ "flags": "8301",
+ "autodata": 2,
+ "heap": 1024,
+ "stack": 0,
+ "cs_ip": "1:0550",
+ "ss_sp": "0:0000",
+ "expected_windows": "3.00",
+ "modrefs": [
+  "KERNEL"
+ ],
+ "alignment_shift": 4
+}

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "game__MB4.EXE",
+  "primary_location": "original/disc-packard-bell/files/MB4.EXE",
+  "group": "game",
+  "role": "Zoeken naar Robot Spot game program (Win16 NE, Davidson Math Blaster Episode I engine)",
+  "size": 2707712,
+  "sha256": "96ec8ac9df14e6ed079a95af8b5843224eb63b68a49cf28365e9f1f3534d1e3d"
+ },
+ {
+  "id": "editor__MB4EDIT.EXE",
+  "primary_location": "original/disc-packard-bell/files/MB4EDIT.EXE",
+  "group": "game",
+  "role": "Sommenmaker exercise editor (.MBD files)",
+  "size": 166976,
+  "sha256": "bed5be0310eeabe7796cdd995e97f6566d7c52c6b69004a9f200095f717bbe9d"
+ },
+ {
+  "id": "records__MB4RECS.EXE",
+  "primary_location": "original/disc-packard-bell/files/MB4RECS.EXE",
+  "group": "game",
+  "role": "Results program (uitslagen / student records)",
+  "size": 126992,
+  "sha256": "d431ba24ed79625978542e421a681fd8fab5459b76635fb9a8d126c8165dddc3"
+ },
+ {
+  "id": "resdll__MB4DLL.DLL",
+  "primary_location": "original/disc-packard-bell/files/MB4DLL.DLL",
+  "group": "resource",
+  "role": "Bitmap resource bank 1",
+  "size": 1927936,
+  "sha256": "63416a33dddf65d31650b301938214aa586540bf3006cf5ee3cdadf88c6b3f49"
+ },
+ {
+  "id": "resdll__MB4DLL2.DLL",
+  "primary_location": "original/disc-packard-bell/files/MB4DLL2.DLL",
+  "group": "resource",
+  "role": "Bitmap resource bank 2",
+  "size": 1443584,
+  "sha256": "59c550783bd01d0b4b4e474ab9e88659f4a5ee6e83daf87db2c209d3644d3bf3"
+ },
+ {
+  "id": "resdll__MB4DLL3.DLL",
+  "primary_location": "original/disc-packard-bell/files/MB4DLL3.DLL",
+  "group": "resource",
+  "role": "Bitmap resource bank 3",
+  "size": 498432,
+  "sha256": "2718849dfa8c97483a503e49b68b4be3356c92ad9ddf63bac23686041332c18a"
+ },
+ {
+  "id": "resdll__MB4DLL4.DLL",
+  "primary_location": "original/disc-packard-bell/files/MB4DLL4.DLL",
+  "group": "resource",
+  "role": "Bitmap resource bank 4",
+  "size": 2493440,
+  "sha256": "6f36e5e4fdec2183fcdf44b52fa6d5d9837de89f3965c7204ce019932bdc3780"
+ },
+ {
+  "id": "resdll__MYRES.DLL",
+  "primary_location": "original/disc-packard-bell/files/MYRES.DLL",
+  "group": "resource",
+  "role": "Small dialog/icon resource DLL",
+  "size": 3776,
+  "sha256": "405cdd615a9ae59f6f440f7f4eada1581334fa4553468e8468b25492db36a27e"
+ },
+ {
+  "id": "lib__WANIM.DLL",
+  "primary_location": "original/disc-packard-bell/files/WANIM.DLL",
+  "group": "game",
+  "role": "WANIM animation/sprite helper library imported by MB4.EXE",
+  "size": 10912,
+  "sha256": "fd9d66bc88a60ec56262fe5e0fe52a7a595700d843bb04eebbf7c6fc68ba6089"
+ },
+ {
+  "id": "installer__INSTAL.EXE",
+  "primary_location": "original/disc-packard-bell/files/INSTAL.EXE",
+  "group": "installer",
+  "role": "InstallShield 2 setup (IS20SET) driven by INSTALL.INS",
+  "size": 276480,
+  "sha256": "213af67ccbc805bc50241916f55d761d2dda7c7725c342d15b6ac9603a5b6de6"
+ },
+ {
+  "id": "demo__MB4.EXE",
+  "primary_location": "original/demo-bruna/MB4/MB4.EXE",
+  "group": "game",
+  "role": "Demo build of MB4.EXE (A.W. Bruna Demo CD-ROM, Feb 1997): comparison target only",
+  "size": 2700032,
+  "sha256": "9a5221fc4d0d9c4b8b2ff293475b15cdff8f1933fa790ca52fa1198776341861"
+ },
+ {
+  "id": "launcher__RUNEXIT.EXE",
+  "primary_location": "original/ready-to-play/D/RUNEXIT.EXE",
+  "group": "launcher",
+  "role": "Repackager-added launcher: runs a program and exits Windows when it ends (2013 file date)",
+  "size": 144696,
+  "sha256": "11f8c27ff646d4eb723f5b54ce1f9adf1af9a426cb0679cf278934befa9882c8"
+ }
+]

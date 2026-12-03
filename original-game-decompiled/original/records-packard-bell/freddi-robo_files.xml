@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<files>
+  <file name="1.jpg" source="original">
+    <mtime>1655070459</mtime>
+    <size>1073892</size>
+    <md5>200c833a15c2f7a4f6c81f8b673156a3</md5>
+    <crc32>e4cf3002</crc32>
+    <sha1>94ce6f45cb59b4927fdb757bc4c88d99ad617743</sha1>
+    <format>JPEG</format>
+    <rotation>0</rotation>
+  </file>
+  <file name="1_thumb.jpg" source="derivative">
+    <format>JPEG Thumb</format>
+    <original>1.jpg</original>
+    <mtime>1655073203</mtime>
+    <size>17399</size>
+    <md5>75a3c493765bd6332ff42b4b0cbc7bf1</md5>
+    <crc32>5c66b844</crc32>
+    <sha1>bb8fd0f123ee2a2544dcf2e0832a940a10dca1a7</sha1>
+  </file>
+  <file name="FREDDI_ROBO.bin" source="original">
+    <mtime>1655072848</mtime>
+    <size>464221296</size>
+    <md5>755e699ede341feebf4659d65bded6dd</md5>
+    <crc32>208153e0</crc32>
+    <sha1>8cb52c3b3d3346e8d9bf325d205464de92ca549e</sha1>
+    <format>Unknown</format>
+  </file>
+  <file name="FREDDI_ROBO.cue" source="original">
+    <mtime>1655072849</mtime>
+    <size>100</size>
+    <md5>cd7366db23cefb8f08370e25df50d86f</md5>
+    <crc32>f1c43339</crc32>
+    <sha1>f2e645d427898438fe8f5eb092e1a761c66570e9</sha1>
+    <format>Cue Sheet</format>
+    <viruscheck>1655073189</viruscheck>
+  </file>
+  <file name="FREDDI_ROBO_logs.zip" source="original">
+    <mtime>1655072854</mtime>
+    <size>7501825</size>
+    <md5>0e482a8c3515c52f5663eef437841817</md5>
+    <crc32>a236cbae</crc32>
+    <sha1>76adb3307f66f218b3a3d30ea454a5748ef83878</sha1>
+    <format>ZIP</format>
+    <viruscheck>1655073189</viruscheck>
+    <filecount>18</filecount>
+  </file>
+  <file name="__ia_thumb.jpg" source="original">
+    <mtime>1655070490</mtime>
+    <size>11941</size>
+    <md5>16a45086133ff3e0d3790936fd2af24a</md5>
+    <crc32>a4918f8e</crc32>
+    <sha1>7133771fbc696413291c1420b2a2caea046e486d</sha1>
+    <format>Item Tile</format>
+    <rotation>0</rotation>
+  </file>
+  <file name="freddi-robo_archive.torrent" source="metadata">
+    <btih>79114deced0881d3826249f5fe253d7bf38800a1</btih>
+    <mtime>1659996023</mtime>
+    <size>20473</size>
+    <md5>e206397dd8755a5485adf30048edf3d3</md5>
+    <crc32>6221fb34</crc32>
+    <sha1>99a80c678b70e533d7dde78c01ff9ecb4e4445c2</sha1>
+    <format>Archive BitTorrent</format>
+  </file>
+  <file name="freddi-robo_files.xml" source="original">
+    <format>Metadata</format>
+    <md5>9add7fc704f3c22d6df231bdda596234</md5>
+    <summation>md5</summation>
+  </file>
+  <file name="freddi-robo_meta.sqlite" source="original">
+    <mtime>1655072859</mtime>
+    <size>28672</size>
+    <md5>f5be30dc8eac48d443a9d8c6475b678a</md5>
+    <crc32>04026ffc</crc32>
+    <sha1>26e8275f762fa6a5d1192bc50f93e5156602bc5a</sha1>
+    <format>Metadata</format>
+  </file>
+  <file name="freddi-robo_meta.xml" source="original">
+    <mtime>1659996020</mtime>
+    <size>1090</size>
+    <md5>9ce5d00afd735061a5869c702927096c</md5>
+    <crc32>b99606e1</crc32>
+    <sha1>2a48b65f5f47d0c809e42c2d97a78c1e8fdd4476</sha1>
+    <format>Metadata</format>
+  </file>
+</files>

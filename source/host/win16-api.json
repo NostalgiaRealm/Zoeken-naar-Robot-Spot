@@ -1,0 +1,4390 @@
+{
+ "source": "Wine 16-bit .spec files (tools/win16-specs)",
+ "api": {
+  "USER.232": {
+   "name": "SetWindowPos",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 14
+  },
+  "USER.234": {
+   "name": "UnhookWindowsHook",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "s_word",
+    "segptr"
+   ],
+   "argBytes": 6
+  },
+  "USER.106": {
+   "name": "GetKeyState",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.235": {
+   "name": "DefHookProc",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "s_word",
+    "word",
+    "long",
+    "ptr"
+   ],
+   "argBytes": 12
+  },
+  "USER.107": {
+   "name": "DefWindowProc",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "long"
+   ],
+   "argBytes": 10
+  },
+  "USER.236": {
+   "name": "GetCapture",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [],
+   "argBytes": 0
+  },
+  "USER.108": {
+   "name": "GetMessage",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr",
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 10
+  },
+  "USER.109": {
+   "name": "PeekMessage",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr",
+    "word",
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 12
+  },
+  "USER.110": {
+   "name": "PostMessage",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "long"
+   ],
+   "argBytes": 10
+  },
+  "USER.111": {
+   "name": "SendMessage",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "long"
+   ],
+   "argBytes": 10
+  },
+  "USER.113": {
+   "name": "TranslateMessage",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr"
+   ],
+   "argBytes": 4
+  },
+  "KERNEL.129": {
+   "name": "WritePrivateProfileString",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str",
+    "str",
+    "str",
+    "str"
+   ],
+   "argBytes": 16
+  },
+  "USER.114": {
+   "name": "DispatchMessage",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "ptr"
+   ],
+   "argBytes": 4
+  },
+  "KERNEL.3": {
+   "name": "GetVersion",
+   "conv": "pascal",
+   "flags": [],
+   "args": [],
+   "argBytes": 0
+  },
+  "USER.244": {
+   "name": "EqualRect",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr",
+    "ptr"
+   ],
+   "argBytes": 8
+  },
+  "USER.118": {
+   "name": "RegisterWindowMessage",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str"
+   ],
+   "argBytes": 4
+  },
+  "USER.119": {
+   "name": "GetMessagePos",
+   "conv": "pascal",
+   "flags": [],
+   "args": [],
+   "argBytes": 0
+  },
+  "USER.120": {
+   "name": "GetMessageTime",
+   "conv": "pascal",
+   "flags": [],
+   "args": [],
+   "argBytes": 0
+  },
+  "GDI.128": {
+   "name": "MulDiv",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "s_word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 6
+  },
+  "GDI.1": {
+   "name": "SetBkColor",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "long"
+   ],
+   "argBytes": 6
+  },
+  "USER.121": {
+   "name": "SetWindowsHook",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "s_word",
+    "segptr"
+   ],
+   "argBytes": 6
+  },
+  "GDI.2": {
+   "name": "SetBkMode",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "USER.122": {
+   "name": "CallWindowProc",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "segptr",
+    "word",
+    "word",
+    "word",
+    "long"
+   ],
+   "argBytes": 14
+  },
+  "USER.124": {
+   "name": "UpdateWindow",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.125": {
+   "name": "InvalidateRect",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr",
+    "word"
+   ],
+   "argBytes": 8
+  },
+  "USER.127": {
+   "name": "ValidateRect",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr"
+   ],
+   "argBytes": 6
+  },
+  "GDI.9": {
+   "name": "SetTextColor",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "long"
+   ],
+   "argBytes": 6
+  },
+  "KERNEL.17": {
+   "name": "GlobalFree",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "KERNEL.18": {
+   "name": "GlobalLock",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.259": {
+   "name": "BeginDeferWindowPos",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "s_word"
+   ],
+   "argBytes": 2
+  },
+  "KERNEL.19": {
+   "name": "GlobalUnlock",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.260": {
+   "name": "DeferWindowPos",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "word"
+   ],
+   "argBytes": 16
+  },
+  "USER.261": {
+   "name": "EndDeferWindowPos",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.6": {
+   "name": "PostQuitMessage",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.134": {
+   "name": "SetWindowWord",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "word"
+   ],
+   "argBytes": 6
+  },
+  "USER.262": {
+   "name": "GetWindow",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "USER.263": {
+   "name": "GetMenuItemCount",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.135": {
+   "name": "GetWindowLong",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "s_word"
+   ],
+   "argBytes": 4
+  },
+  "USER.136": {
+   "name": "SetWindowLong",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "s_word",
+    "long"
+   ],
+   "argBytes": 8
+  },
+  "USER.264": {
+   "name": "GetMenuItemID",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "USER.266": {
+   "name": "SetMessageQueue",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.267": {
+   "name": "ShowScrollBar",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 6
+  },
+  "USER.268": {
+   "name": "GlobalAddAtom",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str"
+   ],
+   "argBytes": 4
+  },
+  "USER.269": {
+   "name": "GlobalDeleteAtom",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.271": {
+   "name": "GlobalGetAtomName",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr",
+    "s_word"
+   ],
+   "argBytes": 8
+  },
+  "USER.19": {
+   "name": "ReleaseCapture",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [],
+   "argBytes": 0
+  },
+  "KERNEL.36": {
+   "name": "GetCurrentTask",
+   "conv": "pascal",
+   "flags": [],
+   "args": [],
+   "argBytes": 0
+  },
+  "USER.404": {
+   "name": "GetClassInfo",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "segstr",
+    "ptr"
+   ],
+   "argBytes": 10
+  },
+  "KEYBOARD.5": {
+   "name": "AnsiToOem",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str",
+    "ptr"
+   ],
+   "argBytes": 8
+  },
+  "USER.277": {
+   "name": "GetDlgCtrlID",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.150": {
+   "name": "LoadMenu",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "str"
+   ],
+   "argBytes": 6
+  },
+  "USER.22": {
+   "name": "SetFocus",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.23": {
+   "name": "GetFocus",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [],
+   "argBytes": 0
+  },
+  "USER.152": {
+   "name": "DestroyMenu",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.33": {
+   "name": "TextOut",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "s_word",
+    "str",
+    "word"
+   ],
+   "argBytes": 12
+  },
+  "USER.154": {
+   "name": "CheckMenuItem",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 6
+  },
+  "USER.155": {
+   "name": "EnableMenuItem",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 6
+  },
+  "USER.157": {
+   "name": "GetMenu",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.29": {
+   "name": "ScreenToClient",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr"
+   ],
+   "argBytes": 6
+  },
+  "USER.158": {
+   "name": "SetMenu",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "GDI.38": {
+   "name": "Escape",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "segptr",
+    "ptr"
+   ],
+   "argBytes": 14
+  },
+  "USER.414": {
+   "name": "ModifyMenu",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "word",
+    "segptr"
+   ],
+   "argBytes": 12
+  },
+  "KERNEL.47": {
+   "name": "GetModuleHandle",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "segstr"
+   ],
+   "argBytes": 4
+  },
+  "USER.159": {
+   "name": "GetSubMenu",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "USER.287": {
+   "name": "GetLastActivePopup",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.31": {
+   "name": "IsIconic",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.32": {
+   "name": "GetWindowRect",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr"
+   ],
+   "argBytes": 6
+  },
+  "USER.33": {
+   "name": "GetClientRect",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr"
+   ],
+   "argBytes": 6
+  },
+  "USER.417": {
+   "name": "GetMenuCheckMarkDimensions",
+   "conv": "pascal",
+   "flags": [],
+   "args": [],
+   "argBytes": 0
+  },
+  "KERNEL.49": {
+   "name": "GetModuleFileName",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr",
+    "s_word"
+   ],
+   "argBytes": 8
+  },
+  "USER.34": {
+   "name": "EnableWindow",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "USER.418": {
+   "name": "SetMenuItemBitmaps",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 10
+  },
+  "KERNEL.50": {
+   "name": "GetProcAddress",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "str"
+   ],
+   "argBytes": 6
+  },
+  "USER.291": {
+   "name": "SetWindowsHookEx",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "s_word",
+    "segptr",
+    "word",
+    "word"
+   ],
+   "argBytes": 10
+  },
+  "USER.35": {
+   "name": "IsWindowEnabled",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.420": {
+   "name": "_wsprintf",
+   "conv": "varargs",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr",
+    "str"
+   ],
+   "argBytes": 8
+  },
+  "USER.292": {
+   "name": "UnhookWindowsHookEx",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "segptr"
+   ],
+   "argBytes": 4
+  },
+  "USER.36": {
+   "name": "GetWindowText",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "segptr",
+    "word"
+   ],
+   "argBytes": 8
+  },
+  "GDI.45": {
+   "name": "SelectObject",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "USER.293": {
+   "name": "CallNextHookEx",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "segptr",
+    "s_word",
+    "word",
+    "long"
+   ],
+   "argBytes": 12
+  },
+  "USER.37": {
+   "name": "SetWindowText",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "segstr"
+   ],
+   "argBytes": 6
+  },
+  "KERNEL.55": {
+   "name": "Catch",
+   "conv": "pascal",
+   "flags": [
+    "-register"
+   ],
+   "args": [
+    "ptr"
+   ],
+   "argBytes": 4
+  },
+  "KERNEL.56": {
+   "name": "Throw",
+   "conv": "pascal",
+   "flags": [
+    "-register"
+   ],
+   "args": [
+    "ptr",
+    "word"
+   ],
+   "argBytes": 6
+  },
+  "GDI.48": {
+   "name": "CreateBitmap",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "word",
+    "ptr"
+   ],
+   "argBytes": 12
+  },
+  "COMMDLG.1": {
+   "name": "GetOpenFileName",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "segptr"
+   ],
+   "argBytes": 4
+  },
+  "USER.42": {
+   "name": "ShowWindow",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "COMMDLG.2": {
+   "name": "GetSaveFileName",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "segptr"
+   ],
+   "argBytes": 4
+  },
+  "USER.171": {
+   "name": "WinHelp",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "str",
+    "word",
+    "long"
+   ],
+   "argBytes": 12
+  },
+  "KERNEL.60": {
+   "name": "FindResource",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "str",
+    "str"
+   ],
+   "argBytes": 10
+  },
+  "KERNEL.61": {
+   "name": "LoadResource",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "USER.45": {
+   "name": "BringWindowToTop",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.53": {
+   "name": "CreateDC",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str",
+    "str",
+    "str",
+    "ptr"
+   ],
+   "argBytes": 16
+  },
+  "USER.173": {
+   "name": "LoadCursor",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "str"
+   ],
+   "argBytes": 6
+  },
+  "USER.46": {
+   "name": "GetParent",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "KERNEL.62": {
+   "name": "LockResource",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.174": {
+   "name": "LoadIcon",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "str"
+   ],
+   "argBytes": 6
+  },
+  "USER.430": {
+   "name": "lstrcmp",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str",
+    "str"
+   ],
+   "argBytes": 8
+  },
+  "KERNEL.63": {
+   "name": "FreeResource",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.175": {
+   "name": "LoadBitmap",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "str"
+   ],
+   "argBytes": 6
+  },
+  "USER.176": {
+   "name": "LoadString",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "ptr",
+    "s_word"
+   ],
+   "argBytes": 10
+  },
+  "USER.177": {
+   "name": "LoadAccelerators",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "str"
+   ],
+   "argBytes": 6
+  },
+  "USER.49": {
+   "name": "IsWindowVisible",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.57": {
+   "name": "CreateFontIndirect",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr"
+   ],
+   "argBytes": 4
+  },
+  "USER.178": {
+   "name": "TranslateAccelerator",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "ptr"
+   ],
+   "argBytes": 8
+  },
+  "USER.179": {
+   "name": "GetSystemMetrics",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "s_word"
+   ],
+   "argBytes": 2
+  },
+  "USER.180": {
+   "name": "GetSysColor",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.53": {
+   "name": "DestroyWindow",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "COMMDLG.15": {
+   "name": "ChooseFont",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr"
+   ],
+   "argBytes": 4
+  },
+  "USER.57": {
+   "name": "RegisterClass",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr"
+   ],
+   "argBytes": 4
+  },
+  "USER.185": {
+   "name": "GrayString",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "segptr",
+    "segptr",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 22
+  },
+  "GDI.66": {
+   "name": "CreateSolidBrush",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "long"
+   ],
+   "argBytes": 4
+  },
+  "USER.59": {
+   "name": "SetActiveWindow",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.60": {
+   "name": "GetActiveWindow",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [],
+   "argBytes": 0
+  },
+  "COMMDLG.20": {
+   "name": "PrintDlg",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr"
+   ],
+   "argBytes": 4
+  },
+  "GDI.69": {
+   "name": "DeleteObject",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "SHELL.5": {
+   "name": "RegSetValue",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "long",
+    "str",
+    "long",
+    "str",
+    "long"
+   ],
+   "argBytes": 20
+  },
+  "SHELL.6": {
+   "name": "RegQueryValue",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "long",
+    "str",
+    "ptr",
+    "ptr"
+   ],
+   "argBytes": 16
+  },
+  "KERNEL.207": {
+   "name": "IsDBCSLeadByte",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.66": {
+   "name": "GetDC",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "SHELL.11": {
+   "name": "DragQueryFile",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "ptr",
+    "s_word"
+   ],
+   "argBytes": 10
+  },
+  "COMMDLG.27": {
+   "name": "GetFileTitle",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str",
+    "ptr",
+    "word"
+   ],
+   "argBytes": 10
+  },
+  "USER.68": {
+   "name": "ReleaseDC",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "USER.452": {
+   "name": "CreateWindowEx",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "long",
+    "str",
+    "str",
+    "long",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "word",
+    "word",
+    "word",
+    "segptr"
+   ],
+   "argBytes": 34
+  },
+  "SHELL.12": {
+   "name": "DragFinish",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.196": {
+   "name": "TabbedTextOut",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "s_word",
+    "s_word",
+    "ptr",
+    "s_word",
+    "s_word",
+    "ptr",
+    "s_word"
+   ],
+   "argBytes": 20
+  },
+  "USER.69": {
+   "name": "SetCursor",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "KERNEL.88": {
+   "name": "lstrcpy",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "segptr",
+    "str"
+   ],
+   "argBytes": 8
+  },
+  "GDI.80": {
+   "name": "GetDeviceCaps",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word"
+   ],
+   "argBytes": 4
+  },
+  "KERNEL.89": {
+   "name": "lstrcat",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "segstr",
+    "str"
+   ],
+   "argBytes": 8
+  },
+  "USER.73": {
+   "name": "SetRectEmpty",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr"
+   ],
+   "argBytes": 4
+  },
+  "KERNEL.90": {
+   "name": "lstrlen",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str"
+   ],
+   "argBytes": 4
+  },
+  "USER.74": {
+   "name": "CopyRect",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr",
+    "ptr"
+   ],
+   "argBytes": 8
+  },
+  "GDI.82": {
+   "name": "GetObject",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "ptr"
+   ],
+   "argBytes": 8
+  },
+  "GDI.87": {
+   "name": "GetStockObject",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.346": {
+   "name": "SetTextAlign",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "GDI.91": {
+   "name": "GetTextExtent",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "ptr",
+    "s_word"
+   ],
+   "argBytes": 8
+  },
+  "USER.85": {
+   "name": "DrawText",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "str",
+    "s_word",
+    "ptr",
+    "word"
+   ],
+   "argBytes": 14
+  },
+  "KERNEL.102": {
+   "name": "DOS3Call",
+   "conv": "pascal",
+   "flags": [
+    "-register"
+   ],
+   "args": [],
+   "argBytes": 0
+  },
+  "GDI.351": {
+   "name": "ExtTextOut",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "s_word",
+    "word",
+    "ptr",
+    "str",
+    "word",
+    "ptr"
+   ],
+   "argBytes": 22
+  },
+  "USER.87": {
+   "name": "DialogBox",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "str",
+    "word",
+    "segptr"
+   ],
+   "argBytes": 12
+  },
+  "USER.472": {
+   "name": "AnsiNext",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "segptr"
+   ],
+   "argBytes": 4
+  },
+  "USER.88": {
+   "name": "EndDialog",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word"
+   ],
+   "argBytes": 4
+  },
+  "USER.89": {
+   "name": "CreateDialog",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "str",
+    "word",
+    "segptr"
+   ],
+   "argBytes": 12
+  },
+  "USER.90": {
+   "name": "IsDialogMessage",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr"
+   ],
+   "argBytes": 6
+  },
+  "USER.218": {
+   "name": "DialogBoxIndirect",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "segptr"
+   ],
+   "argBytes": 10
+  },
+  "USER.91": {
+   "name": "GetDlgItem",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "KERNEL.107": {
+   "name": "SetErrorMode",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.103": {
+   "name": "PtVisible",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 6
+  },
+  "GDI.104": {
+   "name": "RectVisibleOld",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr"
+   ],
+   "argBytes": 6
+  },
+  "USER.228": {
+   "name": "GetNextDlgTabItem",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 6
+  },
+  "USER.229": {
+   "name": "GetTopWindow",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.101": {
+   "name": "SendDlgItemMessage",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "word",
+    "long"
+   ],
+   "argBytes": 12
+  },
+  "USER.230": {
+   "name": "GetNextWindow",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "USER.102": {
+   "name": "AdjustWindowRect",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr",
+    "long",
+    "word"
+   ],
+   "argBytes": 10
+  },
+  "KERNEL.127": {
+   "name": "GetPrivateProfileInt",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str",
+    "str",
+    "s_word",
+    "str"
+   ],
+   "argBytes": 14
+  },
+  "USER.112": {
+   "name": "WaitMessage",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [],
+   "argBytes": 0
+  },
+  "KERNEL.128": {
+   "name": "GetPrivateProfileString",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str",
+    "str",
+    "str",
+    "ptr",
+    "word",
+    "str"
+   ],
+   "argBytes": 22
+  },
+  "GDI.377": {
+   "name": "StartDoc",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr"
+   ],
+   "argBytes": 6
+  },
+  "KERNEL.1": {
+   "name": "FatalExit",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.378": {
+   "name": "EndDoc",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.379": {
+   "name": "StartPage",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "KERNEL.131": {
+   "name": "GetDOSEnvironment",
+   "conv": "pascal",
+   "flags": [],
+   "args": [],
+   "argBytes": 0
+  },
+  "GDI.380": {
+   "name": "EndPage",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.381": {
+   "name": "SetAbortProc",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "segptr"
+   ],
+   "argBytes": 6
+  },
+  "KERNEL.137": {
+   "name": "FatalAppExit",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "str"
+   ],
+   "argBytes": 6
+  },
+  "GDI.3": {
+   "name": "SetMapMode",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "GDI.4": {
+   "name": "SetROP2",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "GDI.6": {
+   "name": "SetPolyFillMode",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "GDI.7": {
+   "name": "SetStretchBltMode",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "KERNEL.15": {
+   "name": "GlobalAlloc",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "long"
+   ],
+   "argBytes": 6
+  },
+  "KERNEL.16": {
+   "name": "GlobalReAlloc",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "long",
+    "word"
+   ],
+   "argBytes": 8
+  },
+  "USER.1": {
+   "name": "MessageBox",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "str",
+    "str",
+    "word"
+   ],
+   "argBytes": 12
+  },
+  "GDI.12": {
+   "name": "SetWindowExt",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 6
+  },
+  "KERNEL.20": {
+   "name": "GlobalSize",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.13": {
+   "name": "SetViewportOrg",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 6
+  },
+  "USER.5": {
+   "name": "InitApp",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.14": {
+   "name": "SetViewportExt",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 6
+  },
+  "KERNEL.23": {
+   "name": "LockSegment",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.16": {
+   "name": "ScaleWindowExt",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 10
+  },
+  "GDI.17": {
+   "name": "OffsetViewportOrg",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 6
+  },
+  "USER.265": {
+   "name": "ShowOwnedPopups",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "GDI.18": {
+   "name": "ScaleViewportExt",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 10
+  },
+  "GDI.19": {
+   "name": "LineTo",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 6
+  },
+  "GDI.20": {
+   "name": "MoveTo",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 6
+  },
+  "KERNEL.30": {
+   "name": "WaitEvent",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.17": {
+   "name": "GetCursorPos",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr"
+   ],
+   "argBytes": 4
+  },
+  "USER.18": {
+   "name": "SetCapture",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.29": {
+   "name": "PatBlt",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "long"
+   ],
+   "argBytes": 14
+  },
+  "GDI.30": {
+   "name": "SaveDC",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "KEYBOARD.6": {
+   "name": "OemToAnsi",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str",
+    "ptr"
+   ],
+   "argBytes": 8
+  },
+  "USER.282": {
+   "name": "SelectPalette",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 6
+  },
+  "USER.410": {
+   "name": "InsertMenu",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "word",
+    "segptr"
+   ],
+   "argBytes": 12
+  },
+  "USER.28": {
+   "name": "ClientToScreen",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr"
+   ],
+   "argBytes": 6
+  },
+  "USER.413": {
+   "name": "DeleteMenu",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 6
+  },
+  "USER.286": {
+   "name": "GetDesktopWindow",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [],
+   "argBytes": 0
+  },
+  "USER.30": {
+   "name": "WindowFromPoint",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "long"
+   ],
+   "argBytes": 4
+  },
+  "GDI.39": {
+   "name": "RestoreDC",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word"
+   ],
+   "argBytes": 4
+  },
+  "USER.421": {
+   "name": "wvsprintf",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr",
+    "str",
+    "ptr"
+   ],
+   "argBytes": 12
+  },
+  "USER.38": {
+   "name": "GetWindowTextLength",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.39": {
+   "name": "BeginPaint",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr"
+   ],
+   "argBytes": 6
+  },
+  "USER.40": {
+   "name": "EndPaint",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr"
+   ],
+   "argBytes": 6
+  },
+  "USER.431": {
+   "name": "AnsiUpper",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "segstr"
+   ],
+   "argBytes": 4
+  },
+  "KERNEL.74": {
+   "name": "OpenFile",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str",
+    "ptr",
+    "word"
+   ],
+   "argBytes": 10
+  },
+  "USER.58": {
+   "name": "GetClassName",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr",
+    "word"
+   ],
+   "argBytes": 8
+  },
+  "GDI.68": {
+   "name": "DeleteDC",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "COMMDLG.26": {
+   "name": "CommDlgExtendedError",
+   "conv": "pascal",
+   "flags": [],
+   "args": [],
+   "argBytes": 0
+  },
+  "GDI.77": {
+   "name": "GetClipBox",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr"
+   ],
+   "argBytes": 6
+  },
+  "KERNEL.91": {
+   "name": "InitTask",
+   "conv": "pascal",
+   "flags": [
+    "-register"
+   ],
+   "args": [],
+   "argBytes": 0
+  },
+  "USER.78": {
+   "name": "InflateRect",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 8
+  },
+  "GDI.93": {
+   "name": "GetTextMetrics",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr"
+   ],
+   "argBytes": 6
+  },
+  "USER.471": {
+   "name": "lstrcmpi",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str",
+    "str"
+   ],
+   "argBytes": 8
+  },
+  "USER.224": {
+   "name": "GetWindowTask",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.227": {
+   "name": "GetNextDlgGroupItem",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 6
+  },
+  "USER.104": {
+   "name": "MessageBeep",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.370": {
+   "name": "GetWindowPlacement",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr"
+   ],
+   "argBytes": 6
+  },
+  "KERNEL.25": {
+   "name": "GlobalCompact",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "long"
+   ],
+   "argBytes": 4
+  },
+  "SOUND.1": {
+   "name": "OpenSound",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [],
+   "argBytes": 0
+  },
+  "SOUND.2": {
+   "name": "CloseSound",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [],
+   "argBytes": 0
+  },
+  "SOUND.3": {
+   "name": "SetVoiceQueueSize",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "SOUND.4": {
+   "name": "SetVoiceNote",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 8
+  },
+  "SOUND.5": {
+   "name": "SetVoiceAccent",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 10
+  },
+  "USER.272": {
+   "name": "IsZoomed",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "SOUND.8": {
+   "name": "SetVoiceSound",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "long",
+    "word"
+   ],
+   "argBytes": 8
+  },
+  "SOUND.9": {
+   "name": "StartSound",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [],
+   "argBytes": 0
+  },
+  "KERNEL.166": {
+   "name": "WinExec",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str",
+    "word"
+   ],
+   "argBytes": 6
+  },
+  "SOUND.15": {
+   "name": "GetThresholdStatus",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [],
+   "argBytes": 0
+  },
+  "USER.283": {
+   "name": "RealizePalette",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.35": {
+   "name": "StretchBlt",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "long"
+   ],
+   "argBytes": 24
+  },
+  "KERNEL.45": {
+   "name": "LoadModule",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str",
+    "ptr"
+   ],
+   "argBytes": 8
+  },
+  "KERNEL.46": {
+   "name": "FreeModule",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.52": {
+   "name": "CreateCompatibleDC",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.56": {
+   "name": "CreateFont",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "str"
+   ],
+   "argBytes": 30
+  },
+  "GDI.442": {
+   "name": "CreateDIBitmap",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr",
+    "long",
+    "ptr",
+    "ptr",
+    "word"
+   ],
+   "argBytes": 20
+  },
+  "MMSYSTEM.2": {
+   "name": "sndPlaySound",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "ptr",
+    "word"
+   ],
+   "argBytes": 6
+  },
+  "USER.56": {
+   "name": "MoveWindow",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 12
+  },
+  "SHELL.9": {
+   "name": "DragAcceptFiles",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "MMSYSTEM.401": {
+   "name": "waveOutGetNumDevs",
+   "conv": "pascal",
+   "flags": [],
+   "args": [],
+   "argBytes": 0
+  },
+  "USER.72": {
+   "name": "SetRect",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 12
+  },
+  "GDI.360": {
+   "name": "CreatePalette",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr"
+   ],
+   "argBytes": 4
+  },
+  "USER.243": {
+   "name": "GetDialogBaseUnits",
+   "conv": "pascal",
+   "flags": [],
+   "args": [],
+   "argBytes": 0
+  },
+  "USER.10": {
+   "name": "SetTimer",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "segptr"
+   ],
+   "argBytes": 10
+  },
+  "GDI.24": {
+   "name": "Ellipse",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 10
+  },
+  "GDI.27": {
+   "name": "Rectangle",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 10
+  },
+  "GDI.34": {
+   "name": "BitBlt",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "word",
+    "s_word",
+    "s_word",
+    "long"
+   ],
+   "argBytes": 20
+  },
+  "GDI.36": {
+   "name": "Polygon",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr",
+    "word"
+   ],
+   "argBytes": 8
+  },
+  "GDI.439": {
+   "name": "StretchDIBits",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "ptr",
+    "ptr",
+    "word",
+    "long"
+   ],
+   "argBytes": 32
+  },
+  "USER.76": {
+   "name": "PtInRect",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr",
+    "long"
+   ],
+   "argBytes": 8
+  },
+  "USER.81": {
+   "name": "FillRect",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr",
+    "word"
+   ],
+   "argBytes": 8
+  },
+  "USER.12": {
+   "name": "KillTimer",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "USER.163": {
+   "name": "CreateCaret",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 8
+  },
+  "USER.164": {
+   "name": "DestroyCaret",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [],
+   "argBytes": 0
+  },
+  "USER.165": {
+   "name": "SetCaretPos",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "USER.166": {
+   "name": "HideCaret",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.167": {
+   "name": "ShowCaret",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "KERNEL.57": {
+   "name": "GetProfileInt",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str",
+    "str",
+    "s_word"
+   ],
+   "argBytes": 10
+  },
+  "KERNEL.58": {
+   "name": "GetProfileString",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "str",
+    "str",
+    "str",
+    "ptr",
+    "word"
+   ],
+   "argBytes": 18
+  },
+  "USER.48": {
+   "name": "IsChild",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "USER.92": {
+   "name": "SetDlgItemText",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "segstr"
+   ],
+   "argBytes": 8
+  },
+  "USER.93": {
+   "name": "GetDlgItemText",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "segptr",
+    "word"
+   ],
+   "argBytes": 10
+  },
+  "WIN87EM.1": {
+   "name": "__fpMath",
+   "conv": "pascal",
+   "flags": [
+    "-register"
+   ],
+   "args": [],
+   "argBytes": 0
+  },
+  "KERNEL.4": {
+   "name": "LocalInit",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 6
+  },
+  "KERNEL.5": {
+   "name": "LocalAlloc",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "KERNEL.6": {
+   "name": "LocalReAlloc",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 6
+  },
+  "KERNEL.7": {
+   "name": "LocalFree",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "KERNEL.8": {
+   "name": "LocalLock",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "KERNEL.9": {
+   "name": "LocalUnlock",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "KERNEL.10": {
+   "name": "LocalSize",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "KERNEL.24": {
+   "name": "UnlockSegment",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "KERNEL.48": {
+   "name": "GetModuleUsage",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.44": {
+   "name": "SelectClipRgn",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "GDI.172": {
+   "name": "SetRectRgn",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 10
+  },
+  "GDI.51": {
+   "name": "CreateCompatibleBitmap",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word"
+   ],
+   "argBytes": 6
+  },
+  "GDI.64": {
+   "name": "CreateRectRgn",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 8
+  },
+  "GDI.83": {
+   "name": "GetPixel",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 6
+  },
+  "USER.371": {
+   "name": "SetWindowPlacement",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr"
+   ],
+   "argBytes": 6
+  },
+  "USER.62": {
+   "name": "SetScrollPos",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "s_word",
+    "word"
+   ],
+   "argBytes": 8
+  },
+  "USER.63": {
+   "name": "GetScrollPos",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word"
+   ],
+   "argBytes": 4
+  },
+  "USER.64": {
+   "name": "SetScrollRange",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "s_word",
+    "s_word",
+    "word"
+   ],
+   "argBytes": 10
+  },
+  "USER.65": {
+   "name": "GetScrollRange",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "ptr",
+    "ptr"
+   ],
+   "argBytes": 12
+  },
+  "USER.61": {
+   "name": "ScrollWindow",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "s_word",
+    "ptr",
+    "ptr"
+   ],
+   "argBytes": 14
+  },
+  "USER.67": {
+   "name": "GetWindowDC",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.99": {
+   "name": "LPtoDP",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr",
+    "s_word"
+   ],
+   "argBytes": 8
+  },
+  "USER.77": {
+   "name": "OffsetRect",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "ptr",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 8
+  },
+  "GDI.11": {
+   "name": "SetWindowOrg",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 6
+  },
+  "GDI.22": {
+   "name": "IntersectClipRect",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "s_word",
+    "s_word",
+    "s_word"
+   ],
+   "argBytes": 10
+  },
+  "GDI.154": {
+   "name": "GetNearestColor",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "long"
+   ],
+   "argBytes": 6
+  },
+  "GDI.61": {
+   "name": "CreatePen",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "s_word",
+    "s_word",
+    "long"
+   ],
+   "argBytes": 8
+  },
+  "GDI.67": {
+   "name": "DPtoLP",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "ptr",
+    "s_word"
+   ],
+   "argBytes": 8
+  },
+  "GDI.75": {
+   "name": "GetBkColor",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.76": {
+   "name": "GetBkMode",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.197": {
+   "name": "GetTabbedTextExtent",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word",
+    "ptr",
+    "word",
+    "word",
+    "ptr"
+   ],
+   "argBytes": 14
+  },
+  "GDI.78": {
+   "name": "GetCurrentPosition",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "USER.458": {
+   "name": "DestroyCursor",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.84": {
+   "name": "GetPolyFillMode",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.85": {
+   "name": "GetROP2",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.88": {
+   "name": "GetStretchBltMode",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.345": {
+   "name": "GetTextAlign",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.90": {
+   "name": "GetTextColor",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.92": {
+   "name": "GetTextFace",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "s_word",
+    "ptr"
+   ],
+   "argBytes": 8
+  },
+  "GDI.94": {
+   "name": "GetViewportExt",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.350": {
+   "name": "GetCharWidth",
+   "conv": "pascal",
+   "flags": [
+    "-ret16"
+   ],
+   "args": [
+    "word",
+    "word",
+    "word",
+    "ptr"
+   ],
+   "argBytes": 10
+  },
+  "GDI.95": {
+   "name": "GetViewportOrg",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.96": {
+   "name": "GetWindowExt",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  },
+  "GDI.97": {
+   "name": "GetWindowOrg",
+   "conv": "pascal",
+   "flags": [],
+   "args": [
+    "word"
+   ],
+   "argBytes": 2
+  }
+ },
+ "programs": {
+  "mb4": [
+   "USER.232",
+   "USER.234",
+   "USER.106",
+   "USER.235",
+   "USER.107",
+   "USER.236",
+   "USER.108",
+   "USER.109",
+   "USER.110",
+   "USER.111",
+   "USER.113",
+   "KERNEL.129",
+   "USER.114",
+   "KERNEL.3",
+   "USER.244",
+   "USER.118",
+   "USER.119",
+   "USER.120",
+   "GDI.128",
+   "GDI.1",
+   "USER.121",
+   "GDI.2",
+   "USER.122",
+   "USER.124",
+   "USER.125",
+   "USER.127",
+   "GDI.9",
+   "KERNEL.17",
+   "KERNEL.18",
+   "USER.259",
+   "KERNEL.19",
+   "USER.260",
+   "USER.261",
+   "USER.6",
+   "USER.134",
+   "USER.262",
+   "USER.263",
+   "USER.135",
+   "USER.136",
+   "USER.264",
+   "USER.266",
+   "USER.267",
+   "USER.268",
+   "USER.269",
+   "USER.271",
+   "USER.19",
+   "KERNEL.36",
+   "USER.404",
+   "KEYBOARD.5",
+   "USER.277",
+   "USER.150",
+   "USER.22",
+   "USER.23",
+   "USER.152",
+   "GDI.33",
+   "USER.154",
+   "USER.155",
+   "USER.157",
+   "USER.29",
+   "USER.158",
+   "GDI.38",
+   "USER.414",
+   "KERNEL.47",
+   "USER.159",
+   "USER.287",
+   "USER.31",
+   "USER.32",
+   "USER.33",
+   "USER.417",
+   "KERNEL.49",
+   "USER.34",
+   "USER.418",
+   "KERNEL.50",
+   "USER.291",
+   "USER.35",
+   "USER.420",
+   "USER.292",
+   "USER.36",
+   "GDI.45",
+   "USER.293",
+   "USER.37",
+   "KERNEL.55",
+   "KERNEL.56",
+   "GDI.48",
+   "COMMDLG.1",
+   "USER.42",
+   "COMMDLG.2",
+   "USER.171",
+   "KERNEL.60",
+   "KERNEL.61",
+   "USER.45",
+   "GDI.53",
+   "USER.173",
+   "USER.46",
+   "KERNEL.62",
+   "USER.174",
+   "USER.430",
+   "KERNEL.63",
+   "USER.175",
+   "USER.176",
+   "USER.177",
+   "USER.49",
+   "GDI.57",
+   "USER.178",
+   "USER.179",
+   "USER.180",
+   "USER.53",
+   "COMMDLG.15",
+   "USER.57",
+   "USER.185",
+   "GDI.66",
+   "USER.59",
+   "USER.60",
+   "COMMDLG.20",
+   "GDI.69",
+   "SHELL.5",
+   "SHELL.6",
+   "KERNEL.207",
+   "USER.66",
+   "SHELL.11",
+   "COMMDLG.27",
+   "USER.68",
+   "USER.452",
+   "SHELL.12",
+   "USER.196",
+   "USER.69",
+   "KERNEL.88",
+   "GDI.80",
+   "KERNEL.89",
+   "USER.73",
+   "KERNEL.90",
+   "USER.74",
+   "GDI.82",
+   "GDI.87",
+   "GDI.346",
+   "GDI.91",
+   "USER.85",
+   "KERNEL.102",
+   "GDI.351",
+   "USER.87",
+   "USER.472",
+   "USER.88",
+   "USER.89",
+   "USER.90",
+   "USER.218",
+   "USER.91",
+   "KERNEL.107",
+   "GDI.103",
+   "GDI.104",
+   "USER.228",
+   "USER.229",
+   "USER.101",
+   "USER.230",
+   "USER.102",
+   "KERNEL.127",
+   "USER.112",
+   "KERNEL.128",
+   "GDI.377",
+   "KERNEL.1",
+   "GDI.378",
+   "GDI.379",
+   "KERNEL.131",
+   "GDI.380",
+   "GDI.381",
+   "KERNEL.137",
+   "GDI.3",
+   "GDI.4",
+   "GDI.6",
+   "GDI.7",
+   "KERNEL.15",
+   "KERNEL.16",
+   "USER.1",
+   "GDI.12",
+   "KERNEL.20",
+   "GDI.13",
+   "USER.5",
+   "GDI.14",
+   "KERNEL.23",
+   "GDI.16",
+   "GDI.17",
+   "USER.265",
+   "GDI.18",
+   "GDI.19",
+   "GDI.20",
+   "KERNEL.30",
+   "USER.17",
+   "USER.18",
+   "GDI.29",
+   "GDI.30",
+   "KEYBOARD.6",
+   "USER.282",
+   "USER.410",
+   "USER.28",
+   "USER.413",
+   "USER.286",
+   "USER.30",
+   "GDI.39",
+   "USER.421",
+   "USER.38",
+   "USER.39",
+   "USER.40",
+   "USER.431",
+   "KERNEL.74",
+   "USER.58",
+   "GDI.68",
+   "COMMDLG.26",
+   "GDI.77",
+   "KERNEL.91",
+   "USER.78",
+   "GDI.93",
+   "USER.471",
+   "USER.224",
+   "USER.227",
+   "USER.104",
+   "USER.370",
+   "KERNEL.25",
+   "SOUND.1",
+   "SOUND.2",
+   "SOUND.3",
+   "SOUND.4",
+   "SOUND.5",
+   "USER.272",
+   "SOUND.8",
+   "SOUND.9",
+   "KERNEL.166",
+   "SOUND.15",
+   "USER.283",
+   "GDI.35",
+   "KERNEL.45",
+   "KERNEL.46",
+   "GDI.52",
+   "GDI.56",
+   "GDI.442",
+   "MMSYSTEM.2",
+   "USER.56",
+   "SHELL.9",
+   "MMSYSTEM.401",
+   "USER.72",
+   "GDI.360",
+   "USER.243",
+   "USER.10",
+   "GDI.24",
+   "GDI.27",
+   "GDI.34",
+   "GDI.36",
+   "GDI.439",
+   "USER.76",
+   "USER.81",
+   "USER.12",
+   "USER.163",
+   "USER.164",
+   "USER.165",
+   "USER.166",
+   "USER.167",
+   "KERNEL.57",
+   "KERNEL.58",
+   "USER.48",
+   "USER.92",
+   "USER.93",
+   "WIN87EM.1",
+   "KERNEL.4",
+   "KERNEL.5",
+   "KERNEL.6",
+   "KERNEL.7",
+   "KERNEL.8",
+   "KERNEL.9",
+   "KERNEL.10",
+   "KERNEL.24",
+   "KERNEL.48",
+   "GDI.44",
+   "GDI.172",
+   "GDI.51",
+   "GDI.64",
+   "GDI.83"
+  ],
+  "mb4edit": [
+   "USER.232",
+   "USER.234",
+   "USER.106",
+   "USER.235",
+   "USER.107",
+   "USER.236",
+   "USER.108",
+   "USER.109",
+   "USER.110",
+   "USER.111",
+   "KERNEL.127",
+   "USER.112",
+   "KERNEL.128",
+   "USER.113",
+   "KERNEL.129",
+   "USER.370",
+   "USER.114",
+   "USER.371",
+   "KERNEL.3",
+   "USER.244",
+   "USER.118",
+   "USER.119",
+   "USER.120",
+   "GDI.128",
+   "USER.121",
+   "GDI.1",
+   "USER.122",
+   "GDI.2",
+   "USER.124",
+   "USER.125",
+   "USER.127",
+   "GDI.9",
+   "KERNEL.17",
+   "USER.1",
+   "KERNEL.18",
+   "USER.259",
+   "KERNEL.19",
+   "USER.260",
+   "USER.261",
+   "USER.6",
+   "USER.134",
+   "USER.262",
+   "USER.263",
+   "USER.135",
+   "USER.136",
+   "USER.264",
+   "USER.265",
+   "USER.266",
+   "USER.267",
+   "USER.268",
+   "KEYBOARD.5",
+   "USER.269",
+   "USER.271",
+   "USER.17",
+   "COMMDLG.1",
+   "USER.18",
+   "COMMDLG.2",
+   "USER.19",
+   "KERNEL.36",
+   "USER.404",
+   "USER.277",
+   "GDI.29",
+   "USER.22",
+   "USER.150",
+   "USER.23",
+   "USER.152",
+   "GDI.33",
+   "USER.154",
+   "USER.410",
+   "USER.155",
+   "USER.28",
+   "USER.157",
+   "USER.29",
+   "USER.413",
+   "SHELL.5",
+   "USER.158",
+   "USER.286",
+   "USER.30",
+   "GDI.38",
+   "USER.414",
+   "SHELL.6",
+   "KERNEL.47",
+   "USER.159",
+   "USER.287",
+   "USER.31",
+   "COMMDLG.15",
+   "USER.32",
+   "USER.33",
+   "USER.417",
+   "KERNEL.49",
+   "USER.34",
+   "USER.418",
+   "KERNEL.50",
+   "USER.291",
+   "SHELL.11",
+   "USER.35",
+   "USER.292",
+   "USER.420",
+   "SHELL.12",
+   "USER.36",
+   "COMMDLG.20",
+   "USER.293",
+   "USER.37",
+   "GDI.45",
+   "USER.421",
+   "USER.38",
+   "KERNEL.55",
+   "KERNEL.56",
+   "GDI.48",
+   "USER.42",
+   "USER.171",
+   "COMMDLG.27",
+   "KERNEL.60",
+   "KERNEL.61",
+   "USER.45",
+   "USER.173",
+   "GDI.53",
+   "USER.46",
+   "KERNEL.62",
+   "USER.174",
+   "USER.430",
+   "KERNEL.63",
+   "USER.175",
+   "USER.176",
+   "USER.177",
+   "USER.49",
+   "GDI.57",
+   "USER.178",
+   "USER.179",
+   "USER.180",
+   "USER.53",
+   "USER.57",
+   "USER.185",
+   "GDI.66",
+   "USER.59",
+   "USER.60",
+   "GDI.69",
+   "USER.62",
+   "USER.63",
+   "KERNEL.207",
+   "USER.64",
+   "USER.65",
+   "USER.66",
+   "USER.68",
+   "USER.452",
+   "USER.196",
+   "USER.69",
+   "KERNEL.88",
+   "GDI.80",
+   "USER.73",
+   "KERNEL.89",
+   "KERNEL.90",
+   "USER.74",
+   "GDI.82",
+   "USER.78",
+   "GDI.87",
+   "GDI.346",
+   "GDI.91",
+   "GDI.93",
+   "USER.85",
+   "KERNEL.102",
+   "GDI.351",
+   "USER.87",
+   "USER.472",
+   "USER.88",
+   "USER.89",
+   "USER.90",
+   "USER.218",
+   "USER.91",
+   "KERNEL.107",
+   "GDI.103",
+   "USER.224",
+   "GDI.104",
+   "USER.227",
+   "USER.228",
+   "USER.229",
+   "USER.101",
+   "USER.230",
+   "USER.102",
+   "GDI.377",
+   "KERNEL.1",
+   "GDI.378",
+   "GDI.379",
+   "KERNEL.131",
+   "GDI.380",
+   "GDI.381",
+   "KERNEL.137",
+   "GDI.3",
+   "GDI.6",
+   "GDI.7",
+   "KERNEL.15",
+   "KERNEL.16",
+   "GDI.12",
+   "KERNEL.20",
+   "GDI.13",
+   "USER.5",
+   "GDI.14",
+   "KERNEL.23",
+   "GDI.16",
+   "GDI.17",
+   "GDI.18",
+   "KEYBOARD.6",
+   "KERNEL.30",
+   "GDI.30",
+   "USER.282",
+   "GDI.39",
+   "USER.39",
+   "USER.40",
+   "COMMDLG.26",
+   "USER.431",
+   "KERNEL.74",
+   "USER.58",
+   "GDI.68",
+   "USER.61",
+   "USER.67",
+   "GDI.77",
+   "KERNEL.91",
+   "USER.471",
+   "GDI.99",
+   "GDI.27",
+   "USER.283",
+   "GDI.35",
+   "GDI.36",
+   "KERNEL.45",
+   "KERNEL.46",
+   "GDI.52",
+   "GDI.56",
+   "USER.48",
+   "GDI.442",
+   "USER.56",
+   "USER.77",
+   "USER.92",
+   "GDI.360"
+  ],
+  "mb4recs": [
+   "USER.232",
+   "USER.234",
+   "USER.106",
+   "USER.235",
+   "USER.107",
+   "USER.236",
+   "USER.108",
+   "USER.109",
+   "USER.110",
+   "USER.111",
+   "KERNEL.128",
+   "USER.113",
+   "KERNEL.129",
+   "USER.114",
+   "KERNEL.3",
+   "USER.244",
+   "USER.118",
+   "USER.119",
+   "USER.120",
+   "GDI.128",
+   "USER.121",
+   "GDI.1",
+   "USER.122",
+   "GDI.2",
+   "USER.124",
+   "USER.125",
+   "USER.127",
+   "GDI.9",
+   "KERNEL.17",
+   "USER.1",
+   "KERNEL.18",
+   "USER.259",
+   "KERNEL.19",
+   "USER.260",
+   "USER.261",
+   "USER.6",
+   "USER.134",
+   "USER.262",
+   "USER.263",
+   "USER.135",
+   "USER.136",
+   "USER.264",
+   "USER.265",
+   "USER.266",
+   "USER.267",
+   "USER.268",
+   "KEYBOARD.5",
+   "USER.269",
+   "USER.271",
+   "COMMDLG.1",
+   "COMMDLG.2",
+   "USER.19",
+   "KERNEL.36",
+   "USER.404",
+   "USER.277",
+   "GDI.29",
+   "USER.150",
+   "USER.22",
+   "USER.23",
+   "USER.152",
+   "GDI.33",
+   "USER.154",
+   "USER.410",
+   "USER.155",
+   "USER.157",
+   "USER.29",
+   "USER.413",
+   "SHELL.5",
+   "USER.158",
+   "GDI.38",
+   "USER.414",
+   "SHELL.6",
+   "KERNEL.47",
+   "USER.159",
+   "USER.287",
+   "USER.31",
+   "COMMDLG.15",
+   "USER.32",
+   "USER.33",
+   "USER.417",
+   "KERNEL.49",
+   "USER.34",
+   "USER.418",
+   "KERNEL.50",
+   "USER.291",
+   "SHELL.11",
+   "USER.35",
+   "USER.292",
+   "USER.420",
+   "SHELL.12",
+   "USER.36",
+   "COMMDLG.20",
+   "USER.293",
+   "USER.37",
+   "GDI.45",
+   "KERNEL.55",
+   "KERNEL.56",
+   "GDI.48",
+   "USER.42",
+   "USER.171",
+   "COMMDLG.27",
+   "KERNEL.60",
+   "KERNEL.61",
+   "USER.45",
+   "GDI.53",
+   "USER.173",
+   "USER.46",
+   "KERNEL.62",
+   "USER.174",
+   "USER.430",
+   "KERNEL.63",
+   "USER.175",
+   "USER.176",
+   "USER.177",
+   "USER.49",
+   "GDI.57",
+   "USER.178",
+   "USER.179",
+   "USER.180",
+   "USER.53",
+   "USER.57",
+   "USER.185",
+   "GDI.66",
+   "USER.59",
+   "USER.60",
+   "GDI.69",
+   "USER.62",
+   "USER.63",
+   "KERNEL.207",
+   "USER.64",
+   "USER.65",
+   "USER.66",
+   "USER.452",
+   "USER.196",
+   "USER.68",
+   "USER.69",
+   "KERNEL.88",
+   "GDI.80",
+   "USER.73",
+   "KERNEL.89",
+   "KERNEL.90",
+   "USER.74",
+   "GDI.82",
+   "USER.78",
+   "GDI.87",
+   "GDI.346",
+   "GDI.91",
+   "GDI.93",
+   "USER.85",
+   "KERNEL.102",
+   "GDI.351",
+   "USER.87",
+   "USER.472",
+   "USER.88",
+   "USER.89",
+   "USER.90",
+   "USER.218",
+   "USER.91",
+   "KERNEL.107",
+   "GDI.103",
+   "GDI.104",
+   "USER.228",
+   "USER.229",
+   "USER.101",
+   "USER.230",
+   "USER.102",
+   "GDI.377",
+   "KERNEL.1",
+   "GDI.378",
+   "USER.371",
+   "GDI.379",
+   "KERNEL.131",
+   "GDI.380",
+   "GDI.381",
+   "KERNEL.137",
+   "GDI.3",
+   "GDI.4",
+   "GDI.6",
+   "GDI.7",
+   "KERNEL.15",
+   "KERNEL.16",
+   "GDI.11",
+   "GDI.12",
+   "KERNEL.20",
+   "GDI.13",
+   "USER.5",
+   "GDI.14",
+   "KERNEL.23",
+   "GDI.16",
+   "GDI.17",
+   "GDI.18",
+   "GDI.19",
+   "GDI.20",
+   "GDI.22",
+   "KEYBOARD.6",
+   "KERNEL.30",
+   "USER.17",
+   "GDI.154",
+   "GDI.27",
+   "GDI.30",
+   "GDI.36",
+   "USER.286",
+   "GDI.39",
+   "SHELL.9",
+   "USER.39",
+   "USER.40",
+   "COMMDLG.26",
+   "USER.431",
+   "USER.48",
+   "GDI.61",
+   "USER.56",
+   "KERNEL.74",
+   "USER.58",
+   "GDI.67",
+   "GDI.68",
+   "USER.61",
+   "GDI.75",
+   "USER.67",
+   "GDI.76",
+   "USER.197",
+   "GDI.77",
+   "GDI.78",
+   "USER.72",
+   "USER.458",
+   "KERNEL.91",
+   "GDI.84",
+   "USER.76",
+   "GDI.85",
+   "USER.77",
+   "GDI.88",
+   "GDI.345",
+   "USER.81",
+   "GDI.90",
+   "GDI.92",
+   "GDI.94",
+   "GDI.350",
+   "GDI.95",
+   "USER.471",
+   "GDI.96",
+   "GDI.97",
+   "GDI.99",
+   "USER.92"
+  ]
+ }
+}

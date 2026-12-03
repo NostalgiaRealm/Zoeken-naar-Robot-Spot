@@ -1,0 +1,54 @@
+
+/* ==== FUN_1008_6548 @ 1008:6548 ==== 
+ * signature: undefined __stdcall16far FUN_1008_6548(undefined2 param_1, undefined2 param_2, int param_3, undefined4 * param_4, int param_5, undefined4 * param_6, undefined2 param_7)
+ * body: 1008:6548-1008:6653
+ */
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __stdcall16far
+FUN_1008_6548(undefined2 param_1,undefined2 param_2,int param_3,undefined4 *param_4,int param_5,
+             undefined4 *param_6,undefined2 param_7)
+
+{
+  undefined2 *puVar1;
+  int iVar2;
+  int iVar3;
+  long lVar4;
+  undefined4 *puVar5;
+  undefined4 local_6;
+  
+  local_6 = (undefined4 *)0x0;
+  lVar4 = FUN_1000_89f0((undefined4 *)CONCAT22(param_7,param_6));
+  if (lVar4 == 0) {
+    puVar5 = (undefined4 *)FUN_1000_24a6(1,0xe900,*(undefined2 *)(param_6 + 5));
+    iVar3 = (int)((ulong)puVar5 >> 0x10);
+    if ((puVar5 != (undefined4 *)0x0) &&
+       (iVar2 = FUN_1000_065a((undefined4 *)puVar5,iVar3,0x1cc,0x1010), iVar2 != 0)) {
+      FUN_1000_8a02((undefined4 *)CONCAT22(param_7,param_6),0,(undefined4 *)puVar5,iVar3);
+      local_6 = puVar5;
+    }
+  }
+  if (param_3 != 0) {
+    FUN_1000_252e(1,1,0,0,0,0x364,*(undefined2 *)(param_6 + 5));
+    if (local_6._2_2_ != 0 || (undefined4 *)local_6 != (undefined4 *)0x0) {
+      puVar1 = (undefined2 *)((int)*local_6 + 0xb0);
+      (*(code *)*puVar1)(0x1000,(undefined4 *)local_6,local_6._2_2_,param_6,param_7);
+    }
+    puVar1 = (undefined2 *)((int)*param_6 + 0x7c);
+    (*(code *)*puVar1)();
+    if (local_6._2_2_ != 0 || (undefined4 *)local_6 != (undefined4 *)0x0) {
+      puVar1 = (undefined2 *)((int)*local_6 + 0x90);
+      (*(code *)*puVar1)(0x1000,(undefined4 *)local_6,local_6._2_2_,(undefined4 *)local_6,
+                         local_6._2_2_,(undefined4 *)local_6,local_6._2_2_);
+    }
+  }
+  if (param_5 != 0 || param_4 != (undefined4 *)0x0) {
+    FUN_1008_54fe((undefined4 *)CONCAT22(param_5,param_4));
+  }
+  puVar1 = (undefined2 *)((int)*param_6 + 0x8c);
+  (*(code *)*puVar1)();
+  return;
+}
+
+

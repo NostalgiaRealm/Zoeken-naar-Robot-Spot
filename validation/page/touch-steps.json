@@ -1,0 +1,6 @@
+[{"wait":9000},{"tap":[318,243]},{"type":"Touch"},{"key":"Enter"},{"wait":5000},{"key":"Escape"},{"wait":4000},
+ {"eval":"(__zrs.texts||[]).filter(t=>/=/.test(t)).slice(-1)[0]"},{"eval":"!document.querySelector('#keypad').hidden"},{"shot":"touch-landscape"},
+ {"tapSel":"#keypad [data-key='9']"},{"tapSel":"#keypad [data-key='enter']"},{"wait":2500},
+ {"eval":"(__zrs.texts||[]).slice(-6).join(' | ')"},
+ {"size":[360,800]},{"wait":2500},{"eval":"JSON.stringify(__zrs.stageCss)+' buffer '+JSON.stringify(__zrs.buffer)"},{"eval":"(__zrs.texts||[]).filter(t=>/=/.test(t)).slice(-1)[0]"},{"shot":"touch-portrait"},
+ {"size":[800,360]},{"wait":2000},{"eval":"JSON.stringify(__zrs.stageCss)"},{"shot":"touch-landscape2"}]

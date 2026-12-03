@@ -1,0 +1,5 @@
+seg,function,site,instruction
+1,012c,013d,lcall [0x6e]
+1,01de,01e8,call cx
+1,01ed,01fb,lcall [di]
+1,0458,049a,call word ptr [0x6a]

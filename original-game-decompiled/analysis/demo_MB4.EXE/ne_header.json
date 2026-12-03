@@ -1,0 +1,24 @@
+{
+ "module": "MB4",
+ "sha256": "9a5221fc4d0d9c4b8b2ff293475b15cdff8f1933fa790ca52fa1198776341861",
+ "flags": "030a",
+ "autodata": 10,
+ "heap": 1024,
+ "stack": 10240,
+ "cs_ip": "2:64c2",
+ "ss_sp": "10:0000",
+ "expected_windows": "3.0a",
+ "modrefs": [
+  "KERNEL",
+  "GDI",
+  "USER",
+  "SOUND",
+  "KEYBOARD",
+  "WIN87EM",
+  "WANIM",
+  "COMMDLG",
+  "MMSYSTEM",
+  "SHELL"
+ ],
+ "alignment_shift": 8
+}

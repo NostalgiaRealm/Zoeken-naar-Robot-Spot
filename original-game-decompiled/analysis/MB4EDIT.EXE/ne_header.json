@@ -1,0 +1,20 @@
+{
+ "module": "EDITOR",
+ "sha256": "bed5be0310eeabe7796cdd995e97f6566d7c52c6b69004a9f200095f717bbe9d",
+ "flags": "030a",
+ "autodata": 4,
+ "heap": 5000,
+ "stack": 10240,
+ "cs_ip": "2:458a",
+ "ss_sp": "4:0000",
+ "expected_windows": "3.0a",
+ "modrefs": [
+  "KERNEL",
+  "GDI",
+  "USER",
+  "KEYBOARD",
+  "COMMDLG",
+  "SHELL"
+ ],
+ "alignment_shift": 4
+}

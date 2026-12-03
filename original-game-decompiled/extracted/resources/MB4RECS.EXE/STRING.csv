@@ -1,0 +1,98 @@
+id,text
+2,"Uitslagen Zoeken naar robot Spot
+
+Uitslagenbestand
+Uitslagenbestanden (*.rec)
+.rec"
+32768,Selecteer een leerling
+32769,Selecteer optelsommen
+32770,Selecteer aftreksommen
+32771,Selecteer getalpatronen
+32772,Selecteer schattingssommen
+32773,Selecteer vermenigvuldigingssommen
+32774,Selecteer deelsommen
+32775,Selecteer breuken
+32776,Selecteer sommen herzien
+32777,Selecteer niveau 1 (gemakkelijk)
+32778,Selecteer niveau 2
+32779,Selecteer niveau 3
+32780,Selecteer niveau 4
+32781,Selecteer niveau 5
+32782,Selecteer niveau 6 (moeilijk)
+32783,Verander het lettertype
+40044,Optellen
+40045,Aftrekken
+40046,Getalpatronen
+40047,Schatten
+40048,Vermenigvuldigen
+40049,Delen
+40050,"Breuken, decimalen en procenten"
+40051,Sommen herzien
+40052,Breuken
+40053,Niveau 1
+40054,Niveau 2
+40055,Niveau 3
+40056,Niveau 4
+40057,Niveau 5
+40058,Niveau 6
+41000,Aantal goed: %d
+41001,Totaal: %d
+41002,Score: %s
+41003,Cannot get printer device context.
+41004,Kan standaard printerinstellingen niet opvragen.
+41005,Er zijn geen uitslagen om te bekijken.
+41006,Er zijn geen leerlingen om te bekijken.
+41007,Alle uitslagen voor %s verwijderen?
+57344,Uitslagen Zoeken naar robot Spot
+57345, 
+57605,Verander de printerinstellingen
+57606,Stel de printer en printeropties in
+57607,Druk het huidige document af
+57608,Toon de volledige pagina's
+57664,"Toon programmainformatie, versienummer en copyright"
+57665,Keer terug naar Zoeken naar robot Spot
+57666,Lijst van helponderwerpen
+57667,Help gebruiken
+57668,"Hulp voor knoppen, menu's en vensters"
+57669,Help voor huidige opdracht of commando
+61440,Bestand openen
+61441,Opslaan als
+61442,Alle bestanden (*.*)
+61443,Naamloos
+61504,op %1
+61505,&1 Pagina
+61506,&2 Pagina's
+61507,Pagina %u
+61508,"Pagina %u
+Pagina's %u-%u
+"
+61696,Ongeldige bestandsnaam.
+61697,Bestand niet kunnen openen.
+61698,Bestand niet kunnen opslaan.
+61699,Veranderingen in %1 bewaren?
+61700,Nieuw bestand niet kunnen aanmaken.
+61701,Bestand is te groot om te openen.
+61702,Afdrukken kan niet worden uitgevoerd.
+61703,Help kan niet worden opgestart.
+61704,Internal application error.
+61705,Command failed.
+61706,Onvoldoende geheugen voor deze operatie.
+61707,"VBX control called a VB 2.0 API
+Unpredictable actions may occur."
+61712,Voer een getal in.
+61713,Voer een getal in.
+61714,Voer een getal in tussen de %1 en %2.
+61715,Voer een getal in tussen de %1 en %2.
+61716,Niet meer dan %1 karakters invoeren.
+61717,Selecteer een knop.
+61728,Onbekend bestandsformaat.
+61729,"%1
+Bestand kan niet worden gevonden.
+Controleer opgegeven pad en bestandsnaam."
+61730,Schijf is vol.
+61731,"Kan niet van %1 lezen, het is reeds in gebruik."
+61732,"Kan niet naar %1 schrijven, het is schrijf-beveiligd of reeds in gebruik."
+61733,Onverwachte fout tijdens het lezen van %1.
+61734,Onverwachte fout tijdens het schrijven van %1.
+61836,Unable to read write-only property.
+61837,Unable to write read-only property.

@@ -1,0 +1,51 @@
+Port the complete Dutch game Zoeken naar Robot Spot (1996) to desktop and mobile browsers. Recompile its original native x86 code to WebAssembly during the build and run the compiled game logic live in the browser as the player interacts. This is the preferred approach for my game ports. Use A2 Racer 4 and Autobahn Raser III as references for the build and execution model.
+
+Work in /home/rick/Documents/Rebuilds/Zoeken naar Robot Spot/. Once the port is finished, publish it at https://games.nostalgiarealm.com/zoekennaarrobotspot/ using the existing ports’ hosting procedure.
+
+1. Establish the original game and reference environment
+
+Use the supplied directory /mnt/Storage/Cloud/YouTube/Games/Zoeken naar Robot Spot (1996, PC)/. It contains “Zoeken naar Robot Spot (1996, PC) - Ready to play.7z” and “Zoeken naar Robot Spot (1996, PC) - Archive records.7z”. Hash both archives, read the provenance records, preserve the inputs, and extract working copies into the project. Identify which files the recorded checksums cover.
+
+The ready-to-play archive contains a DOSBox setup with C and D drive trees. The supplied configuration starts Windows with D:\RUNEXIT.exe MB4.EXE. Trace the launch from the batch file to the actual game and its auxiliary programs. Use a disposable working copy of that setup as the reference for original behavior. The Dutch D/LEESMIJ.TXT documents the Sommenmaker exercise editor, its .MBD files, results, printable diploma, and the Overgangen option for story and activity transitions. Use it together with the original help, configuration and game code to establish the feature inventory.
+
+2. Fully decompile the game before implementing the port
+
+Collect the complete decompilation in /home/rick/Documents/Rebuilds/Zoeken naar Robot Spot/original-game-decompiled/. Finish this phase before writing the browser host or producing a WebAssembly prototype. Keep original files, decompiler output, maintained port source and generated release files in their own directories.
+
+Start with D/MB4.EXE, D/MB4EDIT.EXE, D/MB4RECS.EXE, D/MB4DLL.DLL through D/MB4DLL4.DLL, D/MYRES.DLL and D/WANIM.DLL. Account for D/INSTAL.EXE, D/RUNEXIT.EXE and other discovered code, and identify the role and provenance of each. Inventory the bundled Windows, drivers and DOSBox files so the game’s dependencies are clear. Limit the decompilation target to the title, its tools and title-specific dependencies. Keep the environment available for comparisons.
+
+For each game module, export the full discovered function set, disassembly, readable pseudocode, segment and entry-point maps, imports, exports, fixups, strings and resources. Preserve original paths and SHA-256 identities. Analyze executable segments in resource DLLs where present. Index bitmap, sound, cursor, dialog, help and exercise data by owning module and resource type/ID or file offset. Recover any authored scripts or data-driven rules in a readable form.
+
+Provide a README, an LLM_GUIDE and a coverage report inside original-game-decompiled/. Explain what each executable and directory does, how to find a function or resource, how to reproduce the analysis, and what remains unresolved. Reconcile inputs with exports and investigate missing coverage. Label generated pseudocode and retain segment:offset addresses so later work can return to the original instructions.
+
+3. Translate the Win16 program during the build
+
+D/MB4.EXE is a 16-bit x86 Windows New Executable (NE). A2’s compiler targets 32-bit PE. Reuse compatible instruction translation, WebAssembly emission, browser input, audio and hosting code where verified. Implement the Win16 pieces that Robot Spot actually exercises. Read the current recompiler and project guides under /home/rick/Documents/Rebuilds/A2 Racer 4/, /home/rick/Documents/Rebuilds/Autobahn Raser III/ and /home/rick/Documents/Rebuilds/Maisy's Playhouse (1999)/. Maisy is a reference for cross-module calls, Windows callbacks and multimedia. Check each reused component against Robot Spot’s binary interfaces.
+
+Build a repeatable translation command that consumes the original NE modules and their analysis maps and emits Wasm with a source-address map. Handle the segment tables, relocations, near/far calls and returns, 16-bit register and stack semantics, far pointers, inter-module entry points, ordinal imports, and callbacks used by the game. Map the required Win16 drawing, input, timers, messages, file access, and multimedia services to browser equivalents. Preserve resource lookup by module, type and ID. Identify the lowest practical boundary for each host replacement and document the original address or import it serves.
+
+On an ordinary visit the browser loads the prepared Wasm. User input must reach translated routines that update live game state. Establish this on one representative arithmetic activity by tracing a player answer through the original evaluation routine to the resulting feedback, audio or score. Carry that implementation through the rest of the title. If a translation gap appears, isolate the operation, fix it or bridge the specific service, and retain the translated code around it. Document any remaining blocker with the module and address.
+
+4. Preserve the Dutch game and its tools
+
+Implement the full set of activities, their original exercise generation and answer rules, difficulty progression, story, instructions, sound, graphics, interface, results and persistence as found in the supplied edition. Preserve Dutch spelling, speech, numeric input behavior and feedback for both correct and incorrect answers. Reproduce the original transitions and the player’s option to turn them off.
+
+Trace how the game, Sommenmaker and results program share files and settings. Preserve creating, saving, reopening and playing custom .MBD exercise sets, including the original expectations for writable MBWINCD storage. Map that storage to browser persistence and provide file import/export where the original workflow exchanges files. Support printing the complete diploma through the browser.
+
+Preserve each bitmap’s palette, transparency, draw order and logical coordinates. A static inventory found 86 WAVE entries in MB4.EXE and 1,836 bitmap entries across the four MB4DLL banks. Reconcile these entries with the original resource tables. Map reachable sound cues to the action and conditions that select them. Check for swapped clips, missing feedback, interrupted speech, incorrect loop or completion timing, and dropped sounds on scene changes. Use original call sites and resources as the expected result.
+
+5. Controls, performance and bounded gameplay checks
+
+Support keyboard and pointer input on desktop and equivalent touch actions on phones and tablets. Make number entry and interaction usable with a touch keyboard. Preserve original stage proportions and hit coordinates in portrait and landscape, including orientation changes. Handle focus loss, audio activation and resume without losing the exercise state. Preserve the original animation and audio timing at different browser frame rates. Support Auto/native resolution, explicit presets and 25%–200% render scale while keeping text and controls legible.
+
+Implement all discovered content. Limit runtime comparison and optimization to one representative activity, including navigation into and out of it. Use the same short input sequence in the original and the port, covering answer entry, correct and incorrect feedback, score updates and sound where that activity supports them. Validate other content and audio mappings through the inventories. Record which behavior was observed in play.
+
+Aim for sustained 30 FPS or better during active interaction at 800×360 CSS pixels, DPR 2, 8× CPU throttle, Auto/native resolution and 100% render scale. The full viewport buffer should be 1600×720 with the authored stage fitted inside it. Measure the same warmed-up sequence, record actual dimensions and frame times, and continue optimizing until the target is met while preserving visuals, audio and game speed. Skip exhaustive device and activity playthroughs and a separate final critic.
+
+6. Deliver and host
+
+Document exact extraction, decompilation, recompilation, build and launch commands in the README. Keep a project LLM guide, a content and feature inventory, a short validation record, and hosting instructions. Identify generated files, original binary identities, reused components, intentional platform adaptations, and remaining gaps. Work through milestones without routine approval pauses.
+
+After the port and focused checks are complete, publish the runnable build and required assets under /zoekennaarrobotspot/ on games.nostalgiarealm.com. Follow the established deployment procedure in /home/rick/Documents/Rebuilds/Autobahn Raser III/docs/hosting.md or /home/rick/Documents/Rebuilds/A2 Racer 4/docs/hosting.md. Scope URLs, persistence keys, caches, and deployment changes to this game. Keep archive records, the Windows/DOSBox environment, and decompilation databases local.
+
+Open the public HTTPS URL, reload it, and play the same representative activity. Confirm that the published Wasm and assets load, input reaches the game, and the expected Dutch feedback plays. Report the URL, translated modules, location of the complete decompilation, measured performance and any unverified behavior. Report a deployment blocker explicitly if the build cannot be published.

@@ -1,0 +1,24 @@
+
+/* ==== FUN_1000_77d8 @ 1000:77d8 ==== 
+ * signature: undefined __stdcall16far FUN_1000_77d8(int param_1)
+ * body: 1000:77d8-1000:782f
+ */
+
+void __stdcall16far FUN_1000_77d8(int param_1)
+
+{
+  FUN_1000_78e0(*(int *)(param_1 + 0xe));
+  FUN_1000_78e0(*(int *)(param_1 + 0x10));
+  FUN_1000_78e0(*(int *)(param_1 + 0x14));
+  FUN_1000_78e0(*(int *)(param_1 + 0x16));
+  FUN_1000_78e0(*(int *)(param_1 + 0x12));
+  FUN_1000_78e0(DAT_1018_0522);
+  FUN_1000_78e0(*(int *)(param_1 + 0x32));
+  FUN_1000_78e0(*(int *)(param_1 + 0x34));
+  if (*(int *)(param_1 + 0x38) != 0 || *(int *)(param_1 + 0x36) != 0) {
+    (*(code *)*(undefined2 *)(param_1 + 0x36))(0x1000);
+  }
+  return;
+}
+
+

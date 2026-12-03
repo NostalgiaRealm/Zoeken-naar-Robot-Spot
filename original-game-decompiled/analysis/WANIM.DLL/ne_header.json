@@ -1,0 +1,17 @@
+{
+ "module": "WANIM",
+ "sha256": "fd9d66bc88a60ec56262fe5e0fe52a7a595700d843bb04eebbf7c6fc68ba6089",
+ "flags": "8301",
+ "autodata": 2,
+ "heap": 8192,
+ "stack": 0,
+ "cs_ip": "1:0054",
+ "ss_sp": "0:0000",
+ "expected_windows": "3.0a",
+ "modrefs": [
+  "KERNEL",
+  "GDI",
+  "USER"
+ ],
+ "alignment_shift": 4
+}

@@ -1,0 +1,418 @@
+// Page of the port: runs the recompiled programs (each in its own worker, see source/worker.js), shows the active
+// one's 640x480 screen, sends it keyboard, mouse and touch input, plays its sounds, prints its pages through the
+// browser and keeps drive C: in IndexedDB. The Program Manager group of the original installation (Zoeken naar
+// robot Spot, Sommenmaker, Lees mij) becomes the page menu.
+import { createChannel, RingWriter, CTL, W, H, SLOT } from './channel.js';
+import { Renderer, Renderer2D } from './page/renderer.js';
+import { Audio } from './page/audio.js';
+import { Drive } from './page/storage.js';
+import { makeZip, readZip } from './page/zip.js';
+import { translateKey, charEvents, keyEvents } from './page/keys.js';
+import { dosNow } from './host/vfs16.js';
+
+const $ = s => document.querySelector(s);
+const BASE = new URL('.', location.href).href;
+const params = new URLSearchParams(location.search);
+const SETTINGS_KEY = 'zoekennaarrobotspot.settings';
+const PROGRAMS = { 'MB4.EXE': { id: 'mb4', title: 'Zoeken naar robot Spot' }, 'MB4EDIT.EXE': { id: 'mb4edit', title: 'Sommenmaker' }, 'MB4RECS.EXE': { id: 'mb4recs', title: 'Resultaten' } };
+const RESOLUTIONS = { auto: 0, '640x480': 480, '960x720': 720, '1280x960': 960, '1920x1440': 1440 };
+
+const settings = Object.assign({ resolution: 'auto', renderScale: 100, pauseOnBlur: true, keypad: 'auto', muted: false },
+  JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'));
+const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+
+const canvas = $('#screen');
+const audio = new Audio();
+const drive = new Drive();
+let renderer = null, active = null;
+const runners = [];
+const stats = window.__zrs = { frames: 0, workerFrames: 0, runners, settings, lastFrameAt: 0 };
+
+// ---------------- programs ----------------
+class Runner {
+  constructor(file, cmdline = '', parent = null) {
+    this.file = file; this.info = PROGRAMS[file]; this.parent = parent; this.cmdline = cmdline;
+    this.ch = createChannel(); this.ctl = new Int32Array(this.ch.ctl); this.frame = new Uint8Array(this.ch.frame);
+    this.ring = new RingWriter(this.ch); this.seq = 0; this.cursor = 'default'; this.exited = false;
+    this.worker = new Worker(new URL('worker.js', import.meta.url), { type: 'module', name: this.info.id });
+    this.worker.onmessage = e => this.onMessage(e.data);
+    this.worker.onerror = e => fatal(`${this.info.title}: ${e.message || 'fout in de worker'}`);
+    this.worker.postMessage({ type: 'start', program: this.info.id, base: BASE, channel: this.ch, files: drive.entries().concat(dirEntries()),
+      audio: audio.available, cmdline, debug: params.get('debug') === 'log', debugText: params.get('debug') === 'text' });
+    runners.push(this);
+  }
+  setPaused(p) { Atomics.store(this.ctl, CTL.PAUSED, p ? 1 : 0); Atomics.notify(this.ctl, CTL.PAUSED); }
+  input(ev) { this.ring.event(ev); }
+  onMessage(msg) {
+    switch (msg.type) {
+      case 'started': if (this === active) $('#loading').hidden = true; break;
+      case 'file':
+        drive.set(msg.path, msg.entry);
+        for (const r of runners) if (r !== this && !r.exited) r.ring.file(msg.path, msg.entry);
+        break;
+      case 'audio':
+        stats.audio = (stats.audio || 0) + 1;
+        if (this !== active) break;
+        if (msg.op === 'play') audio.play(msg.bytes, msg.loop); else if (msg.op === 'stop') audio.stop();
+        else if (msg.op === 'tones') audio.playTones(msg.list); else audio.stopTones();
+        break;
+      case 'beep': if (this === active) audio.beep(); break;
+      case 'text': (stats.texts ||= []).push(msg.text); if (stats.texts.length > 40) stats.texts.shift(); break;
+      case 'trace': (stats.trace ||= []).push(...msg.lines); if (stats.trace.length > 20000) stats.trace.splice(0, 10000); break;
+      case 'cursor': this.cursor = msg.cursor; if (this === active) applyCursor(); break;
+      case 'print': showPrint(msg.doc); break;
+      case 'help': showHelp(msg.file, msg.cmd, msg.data); break;
+      case 'winexec': launch(msg.path.slice(3).toUpperCase(), msg.cmd.trim().split(/\s+/).slice(1).join(' '), this); break;
+      case 'exit': this.onExit(msg.code); break;
+      case 'error': fatal(`${this.info.title} is gestopt: ${msg.message}`, msg.stack); this.onExit(-1); break;
+    }
+  }
+  onExit() {
+    if (this.exited) return;
+    this.exited = true; this.worker.terminate();
+    runners.splice(runners.indexOf(this), 1);
+    if (this === active) {
+      audio.stop(); audio.stopTones();
+      const back = (this.parent && !this.parent.exited) ? this.parent : runners[runners.length - 1];
+      if (back) activate(back);
+      else { active = null; showEnded(this); }
+    }
+  }
+}
+function dirEntries() { return [...drive.files].filter(([, v]) => v && v.dir); }
+
+function activate(r) {
+  if (active && active !== r && !active.exited) active.setPaused(true);
+  active = r; r.setPaused(isHidden()); r.seq = -1;
+  r.ring.command({ cmd: 'redraw' });
+  document.title = r.info.title;
+  $('#ended').hidden = true;
+  applyCursor(); updateMenu();
+}
+
+/** WinExec from a program, or a menu item: one copy of each program, as the programs expect */
+function launch(file, cmdline = '', parent = active) {
+  if (!PROGRAMS[file]) return;
+  const running = runners.find(r => r.file === file);
+  if (running) { activate(running); return; }
+  const r = new Runner(file, cmdline, parent);
+  activate(r);
+}
+
+// ---------------- frames ----------------
+function frameLoop(t) {
+  requestAnimationFrame(frameLoop);
+  const w0 = performance.now();
+  try { frameWork(t); } finally { const d = performance.now() - w0; if (stats.work) { stats.work.push(d); if (stats.work.length > 20000) stats.work.shift(); } }
+}
+function frameWork(t) {
+  for (const r of runners) r.ring.flush();
+  if (!active || !renderer) return;
+  const seq = Atomics.load(active.ctl, CTL.FRAME_SEQ);
+  if (seq !== active.seq) {
+    active.seq = seq;
+    renderer.upload(active.frame.subarray((seq & 1) * SLOT, (seq & 1) * SLOT + SLOT));
+    stats.workerFrames++;
+  }
+  if (renderer.gl || renderer.dirtyDraw !== active.seq || renderer.lastBuf !== canvas.width * 1e5 + canvas.height) { renderer.draw(); renderer.dirtyDraw = active.seq; renderer.lastBuf = canvas.width * 1e5 + canvas.height; }
+  stats.frames++; stats.lastFrameAt = t;
+}
+
+function layout() {
+  if (!renderer) return;
+  const css = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const scale = Math.max(25, Math.min(200, settings.renderScale)) / 100;
+  let bw, bh;
+  const target = RESOLUTIONS[settings.resolution] || 0;
+  if (!target) { bw = css.width * dpr * scale; bh = css.height * dpr * scale; }
+  else {   // a fixed stage resolution: the buffer grows with the viewport so that the 4:3 stage gets `target` lines
+    const stageCssH = Math.min(css.height, css.width * 3 / 4);
+    const k = target / stageCssH * scale; bw = css.width * k; bh = css.height * k;
+  }
+  renderer.resize(Math.round(bw), Math.round(bh));
+  const s = renderer.stage, kx = css.width / canvas.width, ky = css.height / canvas.height;
+  stats.stageCss = { x: s.x * kx, y: s.y * ky, w: s.w * kx, h: s.h * ky };
+  stats.buffer = [canvas.width, canvas.height];
+  placeKeypad();
+  applyCursor();
+}
+
+// ---------------- input ----------------
+function toStage(e) {
+  const r = canvas.getBoundingClientRect(), s = stats.stageCss;
+  return { x: Math.floor((e.clientX - r.left - s.x) * W / s.w), y: Math.floor((e.clientY - r.top - s.y) * H / s.h) };
+}
+let lastPt = { x: -1, y: -1 };
+function pointer(type, e) {
+  if (!active) return;
+  const p = toStage(e);
+  if (type === 'move' && p.x === lastPt.x && p.y === lastPt.y) return;
+  lastPt = p;
+  const button = e.button === 2 ? 2 : 0;
+  if (type !== 'move') active.input({ type: 'move', x: p.x, y: p.y });
+  active.input({ type, x: p.x, y: p.y, button });
+}
+canvas.addEventListener('pointerdown', e => {
+  audio.unlock(); canvas.focus();
+  if (e.pointerType === 'touch') touchUsed();
+  canvas.setPointerCapture(e.pointerId); pointer('down', e); e.preventDefault();
+});
+canvas.addEventListener('pointermove', e => { for (const c of e.getCoalescedEvents?.() || [e]) pointer('move', c); });
+canvas.addEventListener('pointerup', e => { pointer('up', e); e.preventDefault(); });
+canvas.addEventListener('pointercancel', e => pointer('up', e));
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('dblclick', e => e.preventDefault());
+
+const PASS = new Set(['F11', 'F12']);
+function keyHandler(type, e) {
+  if (!active || e.target.closest?.('#panel, dialog, .overlay') || PASS.has(e.code)) return;
+  if (e.target === $('#textin')) return;
+  const k = translateKey(e); if (!k) return;
+  audio.unlock();
+  active.input({ type, vk: k.vk, scan: k.scan, ch: type === 'keydown' ? k.ch : 0, repeat: e.repeat });
+  e.preventDefault();
+}
+window.addEventListener('keydown', e => keyHandler('keydown', e));
+window.addEventListener('keyup', e => keyHandler('keyup', e));
+
+// system keyboard of phones and tablets: a hidden text field, its input sent as characters
+const textin = $('#textin');
+textin.addEventListener('input', () => {
+  const v = textin.value; textin.value = '';
+  for (const c of v) for (const ev of charEvents(c)) active?.input(ev);
+});
+textin.addEventListener('keydown', e => {
+  const map = { Backspace: 8, Enter: 13, Escape: 27, Tab: 9 };
+  if (map[e.key]) { for (const ev of keyEvents(map[e.key])) active?.input(ev); e.preventDefault(); }
+});
+
+// on-screen keypad for number entry on touch screens
+const keypad = $('#keypad');
+let touchSeen = matchMedia('(pointer: coarse)').matches;
+function touchUsed() { if (!touchSeen) { touchSeen = true; placeKeypad(); } }
+keypad.addEventListener('pointerdown', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  e.preventDefault(); audio.unlock();
+  const k = b.dataset.key;
+  if (k === 'abc') { textin.focus(); return; }
+  if (k === 'hide') { settings.keypad = 'off'; saveSettings(); placeKeypad(); return; }
+  const evs = k === 'bs' ? keyEvents(8) : k === 'enter' ? keyEvents(13) : charEvents(k);
+  for (const ev of evs) active?.input(ev);
+});
+function placeKeypad() {
+  const show = settings.keypad === 'on' || (settings.keypad === 'auto' && touchSeen);
+  keypad.hidden = !show;
+  $('#kp-toggle').checked = show;
+  if (!show || !stats.stageCss) return;
+  const s = stats.stageCss, r = canvas.getBoundingClientRect();
+  const side = r.width - (s.x + s.w);
+  keypad.classList.toggle('side', side >= 120);
+}
+
+// ---------------- pause on focus loss and hidden page ----------------
+const isHidden = () => document.hidden || (settings.pauseOnBlur && !document.hasFocus() && !params.has('keeprunning'));
+function syncPause() {
+  const p = document.hidden || (settings.pauseOnBlur && !params.has('keeprunning') && !document.hasFocus() && !panelOpen());
+  if (active) active.setPaused(p);
+  if (p) audio.pause(); else audio.resume();
+  $('#paused').hidden = !p || document.hidden;
+}
+const panelOpen = () => !$('#panel').hidden;
+document.addEventListener('visibilitychange', syncPause);
+window.addEventListener('blur', syncPause);
+window.addEventListener('focus', syncPause);
+window.addEventListener('pagehide', () => active?.setPaused(true));
+$('#paused').addEventListener('pointerdown', () => { window.focus(); canvas.focus(); setTimeout(syncPause, 0); });
+
+// ---------------- cursor ----------------
+const cursorCache = new Map();
+function applyCursor() {
+  if (!active) { canvas.style.cursor = 'default'; return; }
+  const c = active.cursor;
+  if (typeof c === 'string') { canvas.style.cursor = c; return; }
+  const k = Math.max(1, Math.min(Math.floor(128 / Math.max(c.w, c.h)), Math.round((stats.stageCss?.w || W) / W)));
+  const key = c.id + ':' + k;
+  let css = cursorCache.get(key);
+  if (!css) {
+    const cv = document.createElement('canvas'); cv.width = c.w * k; cv.height = c.h * k;
+    const g = cv.getContext('2d'), img = new ImageData(new Uint8ClampedArray(c.rgba), c.w, c.h);
+    const tmp = document.createElement('canvas'); tmp.width = c.w; tmp.height = c.h; tmp.getContext('2d').putImageData(img, 0, 0);
+    g.imageSmoothingEnabled = false; g.drawImage(tmp, 0, 0, c.w * k, c.h * k);
+    css = `url(${cv.toDataURL()}) ${c.hot[0] * k} ${c.hot[1] * k}, default`; cursorCache.set(key, css);
+  }
+  canvas.style.cursor = css;
+}
+
+// ---------------- printing ----------------
+function showPrint(doc) {
+  const box = $('#print-pages'); box.replaceChildren();
+  for (const p of doc.pages) {
+    const cv = document.createElement('canvas'); cv.width = p.w; cv.height = p.h;
+    cv.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(p.rgba), p.w, p.h), 0, 0);
+    const img = document.createElement('img'); img.src = cv.toDataURL('image/png'); img.alt = doc.name || 'Afdruk';
+    box.append(img);
+  }
+  $('#print-title').textContent = doc.name ? `Afdruk: ${doc.name}` : 'Afdruk';
+  $('#print').hidden = false;
+  if (active) active.setPaused(true);
+}
+$('#print-go').onclick = () => window.print();
+$('#print-save').onclick = () => {
+  [...$('#print-pages').querySelectorAll('img')].forEach((img, i) => download(dataUrlToBlob(img.src), `afdruk-${i + 1}.png`));
+};
+$('#print-close').onclick = () => { $('#print').hidden = true; syncPause(); canvas.focus(); };
+
+// WinHelp: the topics of the original .HLP (text only, converted at build time by winhelp_to_text.py --json).
+// HELP_CONTEXT opens the mapped topic; HELP_INDEX, HELP_CONTENTS, HELP_HELPONHELP and unknown contexts show the topic
+// list; HELP_QUIT (sent by MFC when a program closes) closes the viewer.
+const helpCache = new Map();
+let helpDoc = null;
+async function showHelp(file, cmd, data) {
+  const HELP_QUIT = 2, HELP_CONTEXT = 1, HELP_CONTEXTPOPUP = 8;
+  if (cmd === HELP_QUIT) { $('#help').hidden = true; return; }
+  const name = (file || '').replace(/^.*[\\/:]/, '').toUpperCase().replace(/\.HLP$/, '');
+  if (!name) return;
+  let doc = helpCache.get(name);
+  if (!doc) {
+    try { doc = await (await fetch(new URL(`game/help/${name}.json`, BASE))).json(); } catch { doc = null; }
+    helpCache.set(name, doc);
+  }
+  if (!doc) { $('#help-title').textContent = 'Help'; $('#help-index').replaceChildren(); $('#help-text').textContent = `Het Help-bestand ${name}.HLP is niet gevonden.`; $('#help').hidden = false; return; }
+  helpDoc = doc;
+  $('#help-title').textContent = doc.title || name;
+  const nav = $('#help-index'); nav.replaceChildren();
+  doc.topics.forEach((t, i) => { if (!t.title) return; const b = document.createElement('button'); b.textContent = t.title; b.dataset.i = i; b.onclick = () => helpTopic(i); nav.append(b); });
+  const ctx = (cmd === HELP_CONTEXT || cmd === HELP_CONTEXTPOPUP) ? doc.contexts[String(data >>> 0)] : undefined;
+  helpTopic(ctx ?? 0);
+  $('#help').hidden = false;
+}
+function helpTopic(i) {
+  const t = helpDoc.topics[i]; if (!t) return;
+  const art = $('#help-text'); art.replaceChildren();
+  const h = document.createElement('h3'); h.textContent = t.title; art.append(h);
+  art.append(document.createTextNode(t.text || (i === 0 ? 'Kies een onderwerp uit de lijst.' : '')));
+  art.scrollTop = 0;
+  for (const b of $('#help-index').children) b.classList.toggle('current', +b.dataset.i === i);
+  $('#help-index').querySelector('.current')?.scrollIntoView({ block: 'nearest' });
+}
+$('#help-contents').onclick = () => helpTopic(0);
+$('#help-close').onclick = () => { $('#help').hidden = true; canvas.focus(); };
+
+// ---------------- menu panel ----------------
+function updateMenu() {
+  for (const b of document.querySelectorAll('[data-launch]')) b.classList.toggle('current', active?.file === b.dataset.launch);
+}
+$('#menu-btn').onclick = () => { $('#panel').hidden = !$('#panel').hidden; syncPause(); };
+$('#panel-close').onclick = () => { $('#panel').hidden = true; canvas.focus(); syncPause(); };
+for (const b of document.querySelectorAll('[data-launch]')) b.onclick = () => { $('#panel').hidden = true; audio.unlock(); launch(b.dataset.launch, '', null); syncPause(); canvas.focus(); };
+$('#readme-btn').onclick = async () => {
+  const t = new TextDecoder('windows-1252').decode(await (await fetch(new URL('game/d/LEESMIJ.TXT', BASE))).arrayBuffer());
+  $('#readme-text').textContent = t; $('#readme').hidden = false;
+};
+$('#readme-close').onclick = () => { $('#readme').hidden = true; };
+$('#fs-btn').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {}); };
+
+const resSel = $('#res'), scaleIn = $('#scale'), scaleOut = $('#scale-out');
+resSel.value = settings.resolution; scaleIn.value = settings.renderScale; scaleOut.textContent = settings.renderScale + '%';
+resSel.onchange = () => { settings.resolution = resSel.value; saveSettings(); layout(); };
+scaleIn.oninput = () => { settings.renderScale = +scaleIn.value; scaleOut.textContent = scaleIn.value + '%'; saveSettings(); layout(); };
+$('#blur-pause').checked = settings.pauseOnBlur;
+$('#blur-pause').onchange = e => { settings.pauseOnBlur = e.target.checked; saveSettings(); };
+$('#kp-toggle').onchange = e => { settings.keypad = e.target.checked ? 'on' : 'off'; saveSettings(); placeKeypad(); };
+$('#mute').checked = settings.muted; audio.setMuted(settings.muted);
+$('#mute').onchange = e => { settings.muted = e.target.checked; audio.setMuted(settings.muted); saveSettings(); };
+
+// files: export and import of drive C: (student records, saved sums, MB4.INI)
+function download(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+function dataUrlToBlob(u) { const [h, d] = u.split(','); const b = atob(d); return new Blob([Uint8Array.from(b, c => c.charCodeAt(0))], { type: h.slice(5, h.indexOf(';')) }); }
+function listFiles() {
+  const ul = $('#file-list'); ul.replaceChildren();
+  for (const [p, v] of drive.entries().sort()) {
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.href = '#'; a.textContent = `${p}  (${v.data.length} bytes)`;
+    a.onclick = e => { e.preventDefault(); download(new Blob([v.data]), p.slice(p.lastIndexOf('\\') + 1)); };
+    li.append(a); ul.append(li);
+  }
+}
+$('#files-btn').onclick = () => { listFiles(); $('#files').hidden = false; };
+$('#files-close').onclick = () => { $('#files').hidden = true; };
+$('#export-btn').onclick = () => {
+  const files = drive.entries().map(([p, v]) => ({ name: p.slice(3).replace(/\\/g, '/'), data: v.data, time: v.time }));
+  download(makeZip(files), 'zoeken-naar-robot-spot-C.zip');
+};
+$('#import-in').onchange = async e => {
+  const msgs = [];
+  for (const f of e.target.files) {
+    const data = new Uint8Array(await f.arrayBuffer());
+    try {
+      if (/\.zip$/i.test(f.name)) {
+        for (const z of await readZip(data)) putFile('C:\\' + z.name.replace(/\//g, '\\').toUpperCase(), z.data, z.time || dosNow());
+        msgs.push(`${f.name}: uitgepakt naar C:`);
+      } else {
+        const name = dosName(f.name);
+        putFile('C:\\MBWINCD\\' + name, data, dosNow(new Date(f.lastModified)));
+        msgs.push(`${f.name} → C:\\MBWINCD\\${name}`);
+      }
+    } catch (err) { msgs.push(`${f.name}: ${err.message}`); }
+  }
+  e.target.value = '';
+  $('#import-msg').textContent = msgs.join('\n'); listFiles();
+};
+function dosName(n) {
+  const clean = s => s.toUpperCase().replace(/[^A-Z0-9_\-!#$%&'()@^`{}~]/g, '_');
+  const i = n.lastIndexOf('.'); const base = clean(i > 0 ? n.slice(0, i) : n).slice(0, 8) || 'BESTAND', ext = i > 0 ? clean(n.slice(i + 1)).slice(0, 3) : '';
+  return ext ? base + '.' + ext : base;
+}
+function putFile(path, data, time) {
+  const entry = { data, time };
+  for (let i = path.indexOf('\\', 3); i > 0; i = path.indexOf('\\', i + 1)) {
+    const d = path.slice(0, i + 1);
+    if (!drive.files.has(d)) { const de = { dir: true, time }; drive.set(d, de); for (const r of runners) r.ring.file(d, de); }
+  }
+  drive.set(path, entry);
+  for (const r of runners) r.ring.file(path, entry);
+}
+$('#reset-btn').onclick = async () => {
+  if (!confirm('Alle resultaten, namen en eigen sommen op C: wissen? Dit kan niet ongedaan worden gemaakt.')) return;
+  for (const r of [...runners]) { Atomics.store(r.ctl, CTL.QUIT, 1); r.setPaused(false); r.worker.terminate(); r.exited = true; }
+  runners.length = 0; active = null;
+  await drive.reset(); location.reload();
+};
+
+function showEnded(r) {
+  $('#ended-title').textContent = `${r.info.title} is afgesloten.`;
+  $('#ended').hidden = false; document.title = 'Zoeken naar robot Spot';
+}
+$('#restart-btn').onclick = () => launch('MB4.EXE', '', null);
+
+function fatal(text, stack) {
+  console.error(text, stack || '');
+  $('#error-text').textContent = text; $('#error').hidden = false; $('#loading').hidden = true;
+}
+$('#error-close').onclick = () => { $('#error').hidden = true; };
+
+// ---------------- start ----------------
+async function main() {
+  if (!crossOriginIsolated || typeof SharedArrayBuffer === 'undefined') {
+    fatal('Deze pagina heeft gedeeld geheugen nodig (cross-origin isolation). Open hem via https met de juiste serverkoppen.'); return;
+  }
+  try { renderer = params.get('renderer') === '2d' ? new Renderer2D(canvas) : new Renderer(canvas); }
+  catch (e) { try { renderer = new Renderer2D(canvas); } catch { fatal(e.message); return; } }
+  stats.renderer = renderer instanceof Renderer2D ? 'canvas2d' : 'webgl2';
+  new ResizeObserver(layout).observe(canvas);
+  window.addEventListener('resize', layout);
+  screen.orientation?.addEventListener?.('change', layout);
+  const watchDpr = () => matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => { layout(); watchDpr(); }, { once: true });
+  watchDpr();
+  layout();
+  await drive.load();
+  requestAnimationFrame(frameLoop);
+  const start = params.get('program');
+  launch(start === 'mb4edit' ? 'MB4EDIT.EXE' : start === 'mb4recs' ? 'MB4RECS.EXE' : 'MB4.EXE', '', null);
+  canvas.focus();
+  syncPause();
+}
+main();

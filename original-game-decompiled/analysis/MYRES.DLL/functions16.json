@@ -1,0 +1,100 @@
+{
+"module": "MYRES.DLL",
+"sha256": "405cdd615a9ae59f6f440f7f4eada1581334fa4553468e8468b25492db36a27e",
+"ghidra_selector_rule": "0x1000+8*(seg-1)",
+"functions": [
+{
+"seg": 1,
+"off": 16,
+"addr": "1000:0010",
+"evidence": [
+"callf",
+"callf:0001:0550"
+],
+"insns": 19,
+"bytes": 40,
+"calls": [],
+"farcalls": [],
+"imports": [
+[
+"KERNEL",
+24
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 56,
+"addr": "1000:0038",
+"evidence": [
+"export:1:WEP"
+],
+"insns": 13,
+"bytes": 22,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 1340,
+"addr": "1000:053c",
+"evidence": [
+"export:2:___EXPORTEDSTUB"
+],
+"insns": 13,
+"bytes": 19,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 1360,
+"addr": "1000:0550",
+"evidence": [
+"cs:ip"
+],
+"insns": 21,
+"bytes": 34,
+"calls": [],
+"farcalls": [
+[
+1,
+16
+]
+],
+"imports": [
+[
+"KERNEL",
+4
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+}
+],
+"rejected": []
+}

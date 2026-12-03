@@ -1,0 +1,122 @@
+Gefeliciteerd met de aanschaf van "Zoeken naar robot 
+Spot: een rekenavontuur in de ruimte". Deze tekst bevat de 
+meest recente aanvullende informatie over dit fraaie
+pakket.
+
+
+VIDEO
+
+Sommige video-drivers veroorzaken onder specifieke 
+omstandigheden bepaalde onregelmatigheden. Het kan 
+bijvoorbeeld mogelijk zijn dat je ongewenste roze 
+of zwarte lijnen op het scherm ziet, of foutmeldingen 
+die duiden op toepassingsfouten. Mocht je een van deze
+fouten tegenkomen, schakel dan over naar standaard VGA.
+Je kunt daarbij kiezen uit de bij Windows bijgeleverde 
+driver of een driver die bij je videokaart werd
+geleverd. Je kunt ook de standaard SVGA-driver van 
+Microsoft gebruiken.
+
+VGA-instellingen veranderen:
+
+o	Open Programmabeheer, dubbelklik op het 
+	pictogram van Hoofdgroep en dubbelklik 
+	vervolgens op het pictogram Windows Setup.
+o	Klik in het venster Windows Setup op Opties 
+	en kies Systeeminstellingen wijzigen.
+o	Klik op het pijltje aan de uiterste 
+	rechterzijde van het woord "Weergave".
+	Je ziet nu een lijst van video-drivers.
+o	Blader door de lijst tot je het woord "VGA" 
+	ziet. 
+o	Dubbelklik op "VGA" en volg de instructies op 
+	het scherm op. 
+	Mogelijk wordt je gevraagd om een van de
+	originele Windows-installatiediskettes.
+
+Zie het Windows-handboek voor meer informatie over 
+video-drivers.
+
+
+OPSLAAN VAN DE BESTANDEN VAN SOMMENMAKER
+
+Als je "Zoeken naar robot Spot: een rekenavontuur
+in de ruimte" speelt vanaf CD-ROm, zorg er dan voor
+dat je de .MBD-bestanden in de MBWINCD-directory op 
+je harde schijf bewaart.
+
+
+ALS JE EEN BOODSCHAP KRIJGT DAT BESTANDEN NIET KUNNEN 
+WORDEN GEVONDEN
+
+Als je "Zoeken naar robot Spot: een rekenavontuur 
+in de ruimte" op je harde schijf hebt geïnstalleerd, 
+controleer dan of deze bestanden er nog steeds staan. 
+Bij de installatie wordt het bestand MB4.INI aan je 
+Windows-directory toegevoegd. In dit bestand staat 
+aangegeven in welke directory "Zoeken naar robot Spot" 
+is geïnstalleerd. Het programma gebruikt de 
+instellingen in dit INI-bestand.
+
+
+ALS JE DE BOODSCHAP KRIJGT DAT ER ONVOLDOENDE GEHEUGEN 
+IS OF ALS HET DIPLOMA NIET IN ZIJN GEHEEL WORDT 
+AFGEDRUKT
+
+Vergroot de hoeveelheid beschikbaar virtueel geheugen
+of verander de instelling tijdelijk in permanent.
+Voor meer gedetailleerde informatie: zie het Windows-
+handboek.
+
+
+ALS HET PROGRAMMA ERG TRAAG IS
+
+Als "Zoeken naar robot Spot: een rekenavontuur in
+de ruimte" erg traag is op jouw machine, verander
+dan de scherminstellingen zoals hierboven is
+aangegeven.
+
+Schakel Overgangen uit in het menu Opties. Overgangen
+zijn onder meer: het introductieverhaal en het begin 
+van andere activiteiten als een vorige activiteit is 
+beëindigd.
+
+Meer tips lees je in de handleiding die bij "Zoeken 
+naar robot Spot: een rekenavontuur in de ruimte" is 
+geleverd.
+
+
+"VSAFE" VAN PC-TOOLS OF "MSAV" VAN MICROSOFT
+
+Het programma VSAFE, behorende bij PC-TOOLS, of MSAV, 
+dat bij MS-DOS 6.X wordt geleverd, kan de voortgang van 
+de installatieprocedure belemmeren. Zet voordat je 
+"Zoeken naar robot Spot: een rekenavontuur in de 
+ruimte" installeert, daarom eerst VSAFE uit. (Verlaat 
+Windows, typ VSAFE /U en druk op de Enter-toets - start 
+vervolgens Windows weer en installeer "Zoeken naar 
+robot Spot".) Start na de installatie je computer 
+opnieuw en zet VSAFE weer aan.
+Sluit MSAV van Microsoft voordat je "Zoeken naar robot 
+Spot: een rekenavontuur in de ruimte" installeert. 
+Start na de installatie je computer opnieuw en zorg 
+ervoor dat MSAV weer actief is.
+
+
+UITSLAGEN BIJHOUDEN
+
+Als het systeemfont de uitslagen netjes weergeeft 
+op het scherm, kies dan een kleiner lettertype in 
+het menu Opties als je de uitslagen bekijkt in 
+"Zoeken naar robot Spot: een rekenavontuur in de 
+ruimte".
+
+
+ALS PROGRAMMABEHEER NIET DE DESKTOP-MANAGER IS
+
+Bij andere shells dan Programmabeheer is het mogelijk 
+dat "Zoeken naar robot Spot: een rekenavontuur in de 
+ruimte" niet automatisch een programmagroep kan maken. 
+In dat geval moet je zelf het programma aan de shell 
+toevoegen.
+

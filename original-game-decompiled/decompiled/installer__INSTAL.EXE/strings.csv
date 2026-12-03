@@ -1,0 +1,87 @@
+address,length,type,value,referenced_from_functions
+1008:0010,19,string,InstallSHIELDSetup,
+1008:0023,10,string,SETUP.INS,
+1008:002d,19,string,InstallSHIELDSetup,
+1008:004f,9,string,IS20INST,
+1008:0065,11,string,_SETUP.DLL,
+1008:00e9,12,string,INSTALL.INS,
+1008:00f7,13,string,INSTALL.INS,
+1008:091e,10,string,setup.lgo,
+1008:092a,12,string,install.lgo,
+1008:093d,11,string,background,
+1008:094d,7,string,raised,
+1008:0954,10,string,setup.bmp,
+1008:095e,12,string,install.bmp,
+1008:0974,8,string,SPLASH,
+1008:097c,8,string,DISPLAY,
+1008:0998,12,string,SYSTEM.INI,
+1008:09a4,13,string,language.dll,
+1008:09b1,17,string,boot.description,
+1008:09fc,14,string,_C_FILE_INFO=,1000:54d4
+1008:0be6,26,string,"R6000
+- stack overflow
+",1000:5ad8
+1008:0c02,31,string,"R6003
+- integer divide by 0
+",
+1008:0c23,44,string,"R6009
+- not enough space for environment
+",
+1008:0c51,33,string,"R6018
+- unexpected heap error
+",
+1008:0c74,37,string,"R6020
+- unexpected QuickWin error
+",
+1008:0c9b,42,string,"R6008
+- not enough space for arguments
+",
+1008:0cc7,29,string,"R6021
+- no main procedure
+",
+1008:0ceb,16,string,run-time error ,
+1008:0cfd,45,string,"R6002
+- floating-point support not loaded
+",
+1020:0026,39,string,Even geduld...                        ,
+1028:0009,1,string,1,
+1030:0001,26,string,Setup Initialization Error,
+1030:001c,4,string,2000,
+1038:000e,105,string,"Setup is unable to locate the script file <%s> which is needed to complete the installation. 
+
+Error 107.",
+1038:0078,97,string,"Setup is unable to run an intermediate file needed to proceed with the installation. 
+
+Error 105.",
+1038:00da,166,string,"Setup is unable to find a hard disk location to store temporary files.
+
+Make at least 500KB free disk space available and then try the installation again.
+
+Error 101.",
+1040:0001,97,string,"Setup is unable to run an intermediate file needed to proceed with the installation. 
+
+Error 106.",
+1040:0063,97,string,"Setup is unable to run an intermediate file needed to proceed with the installation. 
+
+Error 104.",
+1040:00c5,110,string,"Setup was started with a command line argument that contained an incomplete parameter quote '%s'. 
+
+Error 110.",
+1040:0134,142,string,"Insufficient memory available to run Setup. Close all other applications to make more memory available and try to run Setup again.
+
+Error 111.",
+1048:0005,2,string,10,
+1050:0004,16,string,VS_VERSION_INFO,
+1050:004c,16,string,StringFileInfo,
+1050:0070,12,string,CompanyName,
+1050:007c,28,string,"Stirling Technologies, Inc.",
+1050:009c,16,string,FileDescription,
+1050:00ac,32,string,Setup Launcher ( SETUP.EXE) ,
+1050:00d0,12,string,FileVersion,
+1050:00ec,16,string,LegalCopyright,
+1050:00fc,44,string,"Copyright Stirling Technologies, Inc. 1993 ",
+1050:012c,12,string,ProductName,
+1050:0138,16,string,InstallSHIELD,
+1050:014c,16,string,ProductVersion,
+1050:016c,12,string,VarFileInfo,
+1050:017c,12,string,Translation,

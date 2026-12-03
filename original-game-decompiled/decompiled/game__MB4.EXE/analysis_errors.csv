@@ -1,0 +1,2 @@
+address,category,comment
+1018:0980,Bad Instruction,Failed to disassemble at 1018:0980 due to conflicting data at 1018:0984 (flow from 1018:097d)

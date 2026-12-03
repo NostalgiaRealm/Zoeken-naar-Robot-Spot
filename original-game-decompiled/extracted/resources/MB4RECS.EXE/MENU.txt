@@ -1,0 +1,27 @@
+[2]
+POPUP '&Bestand' flags=0010
+  ITEM id=32768 '&Selecteer leerling...' flags=0000
+  ITEM id=0 '' flags=0000
+  ITEM id=57607 '&Afdrukken...\tCtrl+A' flags=0000
+  ITEM id=57608 '&Voorbeeld op het scherm' flags=0000
+  ITEM id=57606 'P&rinter instellen...' flags=0000
+  ITEM id=0 '' flags=0000
+  ITEM id=57665 'A&fsluiten' flags=0080
+POPUP '&Opties' flags=0010
+  ITEM id=32783 '&Lettertype...' flags=0080
+POPUP '&Onderwerp' flags=0010
+  ITEM id=32771 '&Getalpatronen' flags=0000
+  ITEM id=32769 '&Optellen' flags=0000
+  ITEM id=32770 '&Aftrekken' flags=0000
+  ITEM id=32772 '&Schatten' flags=0000
+  ITEM id=32773 '&Vermenigvuldigen' flags=0000
+  ITEM id=32774 '&Delen' flags=0000
+  ITEM id=32775 '&Breuken, decimalen, procenten' flags=0000
+  ITEM id=32776 '&Herhalingsoefening' flags=0080
+POPUP '&Niveau' flags=0090
+  ITEM id=32777 'Niveau &1' flags=0000
+  ITEM id=32778 'Niveau &2' flags=0000
+  ITEM id=32779 'Niveau &3' flags=0000
+  ITEM id=32780 'Niveau &4' flags=0000
+  ITEM id=32781 'Niveau &5' flags=0000
+  ITEM id=32782 'Niveau &6' flags=0080

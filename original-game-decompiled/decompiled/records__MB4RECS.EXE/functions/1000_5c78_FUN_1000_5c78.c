@@ -1,0 +1,20 @@
+
+/* ==== FUN_1000_5c78 @ 1000:5c78 ==== 
+ * signature: undefined __cdecl16far FUN_1000_5c78(void)
+ * body: 1000:5c78-1000:5cbe
+ */
+
+void __cdecl16far FUN_1000_5c78(void)
+
+{
+  undefined2 unaff_CS;
+  
+  DAT_1010_14d2 = REGISTERWINDOWMESSAGE(unaff_CS,0x4fc6);
+  DAT_1010_14d4 = REGISTERWINDOWMESSAGE(0x1190,0x4faf);
+  DAT_1010_14d6 = REGISTERWINDOWMESSAGE(0x1190,0x4f9c);
+  DAT_1010_14d8 = REGISTERWINDOWMESSAGE(0x1190,0x4f8c);
+  DAT_1010_14d0 = REGISTERWINDOWMESSAGE(0x1190,0x4f78);
+  return;
+}
+
+

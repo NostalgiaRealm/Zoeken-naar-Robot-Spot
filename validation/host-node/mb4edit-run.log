@@ -1,0 +1,215 @@
+[      0] CALL GDI.CreateFontIndirect(11f38e2)
+[      0] RET  GDI.CreateFontIndirect = 45c [f3 ff 00 00 00 00 00 00 90 01 00 00 00 00 00 00 00 22 "MS Sans Serif"]
+[      0] CALL GDI.CreateFont(8,0,0,0,2bc,0,0,0,0,0,0,0,22,117344e)
+[      0] RET  GDI.CreateFont = 460
+[      0] CALL GDI.GetTextMetrics(474,11f35ee)
+[      0] RET  GDI.GetTextMetrics = 1
+[      0] CALL GDI.GetTextMetrics(484,11f3532)
+[      0] RET  GDI.GetTextMetrics = 1
+[      0] CALL GDI.GetTextMetrics(490,11f3532)
+[      0] RET  GDI.GetTextMetrics = 1
+[      0] CALL GDI.GetTextMetrics(49c,11f366c)
+[      0] RET  GDI.GetTextMetrics = 1
+[      0] CALL GDI.GetTextMetrics(4ac,11f3768)
+[      0] RET  GDI.GetTextMetrics = 1
+[      0] CALL GDI.GetTextMetrics(4c0,11f36a4)
+[      0] RET  GDI.GetTextMetrics = 1
+[      0] CALL GDI.GetTextMetrics(4dc,11f380a)
+[      0] RET  GDI.GetTextMetrics = 1
+[      0] CALL GDI.GetTextMetrics(4f4,11f3606)
+[      0] RET  GDI.GetTextMetrics = 1
+[      0] CALL GDI.GetTextMetrics(504,11f3606)
+[      0] RET  GDI.GetTextMetrics = 1
+[      0] CALL GDI.GetTextMetrics(514,11f3740)
+[      0] RET  GDI.GetTextMetrics = 1
+[      0] CALL GDI.TextOut(534,80,8,22f166e,a)
+[      0] RET  GDI.TextOut = 1
+[      0] CALL GDI.TextOut(534,1c0,8,22f167c,7)
+[      0] RET  GDI.TextOut = 1
+[      0] CALL GDI.TextOut(534,c0,85,22f1686,c)
+[      0] RET  GDI.TextOut = 1
+[   2100] CALL GDI.TextOut(61c,80,8,22f166e,a)
+[   2100] RET  GDI.TextOut = 1
+[   2100] CALL GDI.TextOut(61c,1c0,8,22f167c,7)
+[   2100] RET  GDI.TextOut = 1
+[   4100] CALL COMMDLG.ChooseFont(11f3ab2)
+[   4100] RET  COMMDLG.ChooseFont = 1
+[   4100] CALL GDI.CreateFontIndirect(11f3be4)
+[   4100] RET  GDI.CreateFontIndirect = 650 [e7 ff 00 00 00 00 00 00 90 01 00 00 00 00 00 00 00 22 "Arial"]
+[   4100] CALL GDI.StartDoc(648,11f3c16)
+[   4100] RET  GDI.StartDoc = 1
+[   4100] CALL GDI.StartPage(648)
+[   4100] RET  GDI.StartPage = 1
+[   4100] CALL GDI.TextOut(648,d,0,22f211e,12)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.TextOut(648,464,0,22f2300,8)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.TextOut(648,d,3a,22f22dc,4)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,4e,3a,4,11f3b80,22f2318,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,d,74,22f22dc,4)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,4e,74,4,11f3b80,22f23ec,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,d,ae,22f22dc,4)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,4e,ae,4,11f3b80,22f24a8,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,d,e8,22f22dc,4)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,4e,e8,4,11f3b80,22f2564,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,d,122,22f22dc,4)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,4e,122,4,11f3b80,22f2620,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,d,15c,22f22dc,4)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,4e,15c,4,11f3b80,22f26dc,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,d,196,22f22dc,4)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,4e,196,4,11f3b80,22f2798,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,d,1d0,22f22dc,4)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,4e,1d0,4,11f3b80,22f2854,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,dd,3a,22f22dc,4)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,11e,3a,4,11f3b80,22f2910,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,dd,74,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,11e,74,4,11f3b80,22f29cc,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,dd,ae,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,11e,ae,4,11f3b80,22f2a88,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,dd,e8,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,11e,e8,4,11f3b80,22f2b44,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,dd,122,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,11e,122,4,11f3b80,22f2c00,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,dd,15c,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,11e,15c,4,11f3b80,22f2cbc,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,dd,196,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,11e,196,4,11f3b80,22f2d78,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,dd,1d0,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,11e,1d0,4,11f3b80,22f2e34,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,1ad,3a,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,1ee,3a,4,11f3b80,22f2ef0,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,1ad,74,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,1ee,74,4,11f3b80,22f2fac,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,1ad,ae,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,1ee,ae,4,11f3b80,22f0380,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,1ad,e8,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,1ee,e8,4,11f3b80,22f160a,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,1ad,122,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,1ee,122,4,11f3b80,22f19ce,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,1ad,15c,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,1ee,15c,4,11f3b80,22f1ae0,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,1ad,196,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,1ee,196,4,11f3b80,22f1f5e,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,1ad,1d0,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,1ee,1d0,4,11f3b80,22f201a,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,27d,3a,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,2be,3a,4,11f3b80,22f2184,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,27d,74,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,2be,74,4,11f3b80,22f2244,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,27d,ae,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,2be,ae,4,11f3b80,22f2340,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,27d,e8,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,2be,e8,4,11f3b80,22f2414,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,27d,122,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,2be,122,4,11f3b80,22f24d0,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,27d,15c,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,2be,15c,4,11f3b80,22f258c,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,27d,196,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,2be,196,4,11f3b80,22f2648,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,27d,1d0,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,2be,1d0,4,11f3b80,22f2704,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,34d,3a,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,38e,3a,4,11f3b80,22f27c0,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,34d,74,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,38e,74,4,11f3b80,22f287c,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,34d,ae,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,38e,ae,4,11f3b80,22f2938,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,34d,e8,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,38e,e8,4,11f3b80,22f29f4,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,34d,122,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,38e,122,4,11f3b80,22f2ab0,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,34d,15c,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,38e,15c,4,11f3b80,22f2b6c,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.TextOut(648,34d,196,22f22dc,5)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.ExtTextOut(648,38e,196,4,11f3b80,22f2c28,9,0)
+[   4100] RET  GDI.ExtTextOut = 1
+[   4100] CALL GDI.EndPage(648)
+[   4100] CALL GDI.TextOut(678,80,8,22f166e,a)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.TextOut(678,1c0,8,22f167c,7)
+[   4100] RET  GDI.TextOut = 1
+[   4100] RET  GDI.EndPage = 1
+[   4100] CALL GDI.EndDoc(648)
+[   4100] PRINT   pages=1
+[   4100] RET  GDI.EndDoc = 1
+[   4100] CALL GDI.TextOut(6e8,80,8,22f166e,a)
+[   4100] RET  GDI.TextOut = 1
+[   4100] CALL GDI.TextOut(6e8,1c0,8,22f167c,7)
+[   4100] RET  GDI.TextOut = 1

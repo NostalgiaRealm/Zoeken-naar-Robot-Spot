@@ -1,0 +1,16 @@
+seg,start,end_exclusive,length,class,first_bytes
+1,0000,0054,84,other_data_or_unreached_code,00000000000000000000000000000000
+1,00f7,00f8,1,padding,00
+1,01b5,01de,41,other_data_or_unreached_code,8b0e7000e307bb0200ff1e6e001ec516
+1,0215,0216,1,padding,00
+1,027f,0280,1,padding,00
+1,02e7,02e8,1,padding,00
+1,02e9,02f2,9,other_data_or_unreached_code,00e85b018ed8b80300
+1,0328,0458,304,other_data_or_unreached_code,b8ff00509affff0000005157f6470201
+1,04c1,04c2,1,padding,90
+1,04d9,04da,1,padding,90
+1,04ed,04ee,1,padding,90
+1,0505,0506,1,padding,90
+1,0535,0536,1,padding,90
+1,0549,054a,1,padding,90
+1,059e,05a0,2,padding,0000

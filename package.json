@@ -1,0 +1,23 @@
+{
+  "name": "zoekennaarrobotspot-port",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser port of Zoeken naar Robot Spot (1996), the original Windows 3.1 programs recompiled to WebAssembly",
+  "author": "NostalgiaRealm",
+  "license": "UNLICENSED",
+  "scripts": {
+    "recompile": "${ZRS_PYTHON:-python3} -I tools/recomp/build.py",
+    "prepare:game": "node tools/prepare-game.mjs",
+    "bundle": "node tools/bundle.mjs",
+    "start": "node tools/bundle.mjs && node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/serve.mjs --dist",
+    "test:node": "node tools/host-test/run-node.mjs",
+    "bench": "node tools/benchmark.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.58.2"
+  }
+}

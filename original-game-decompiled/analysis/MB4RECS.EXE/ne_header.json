@@ -1,0 +1,20 @@
+{
+ "module": "MB4RECS",
+ "sha256": "d431ba24ed79625978542e421a681fd8fab5459b76635fb9a8d126c8165dddc3",
+ "flags": "030a",
+ "autodata": 3,
+ "heap": 1024,
+ "stack": 10240,
+ "cs_ip": "2:8250",
+ "ss_sp": "3:0000",
+ "expected_windows": "3.0a",
+ "modrefs": [
+  "KERNEL",
+  "GDI",
+  "USER",
+  "KEYBOARD",
+  "COMMDLG",
+  "SHELL"
+ ],
+ "alignment_shift": 4
+}

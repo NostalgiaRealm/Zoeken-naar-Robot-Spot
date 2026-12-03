@@ -1,0 +1,19 @@
+
+/* ==== FUN_1018_c3f6 @ 1018:c3f6 ==== 
+ * signature: int __stdcall16far FUN_1018_c3f6(undefined2 param_1, undefined2 param_2, int param_3, undefined4 param_4)
+ * body: 1018:c3f6-1018:c417
+ */
+
+int __stdcall16far
+FUN_1018_c3f6(undefined2 param_1,undefined2 param_2,int param_3,undefined4 param_4)
+
+{
+  int iVar1;
+  undefined2 uVar2;
+  
+  uVar2 = (undefined2)((ulong)param_4 >> 0x10);
+  iVar1 = param_3 * 0xc + (int)param_4;
+  return *(int *)(iVar1 + 6) - *(int *)(iVar1 + 2);
+}
+
+

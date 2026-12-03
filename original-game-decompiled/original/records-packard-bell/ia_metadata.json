@@ -1,0 +1,159 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn721905.ca.archive.org",
+    "dir": "/0/items/freddi-robo"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn721905.ca.archive.org",
+    "dir": "/0/items/freddi-robo"
+   }
+  ]
+ },
+ "created": 1796249557,
+ "d1": "ia601901.us.archive.org",
+ "d2": "ia801901.us.archive.org",
+ "dir": "/26/items/freddi-robo",
+ "files": [
+  {
+   "name": "1.jpg",
+   "source": "original",
+   "mtime": "1655070459",
+   "size": "1073892",
+   "md5": "200c833a15c2f7a4f6c81f8b673156a3",
+   "crc32": "e4cf3002",
+   "sha1": "94ce6f45cb59b4927fdb757bc4c88d99ad617743",
+   "format": "JPEG",
+   "rotation": "0"
+  },
+  {
+   "name": "1_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "1.jpg",
+   "mtime": "1655073203",
+   "size": "17399",
+   "md5": "75a3c493765bd6332ff42b4b0cbc7bf1",
+   "crc32": "5c66b844",
+   "sha1": "bb8fd0f123ee2a2544dcf2e0832a940a10dca1a7"
+  },
+  {
+   "name": "FREDDI_ROBO.bin",
+   "source": "original",
+   "mtime": "1655072848",
+   "size": "464221296",
+   "md5": "755e699ede341feebf4659d65bded6dd",
+   "crc32": "208153e0",
+   "sha1": "8cb52c3b3d3346e8d9bf325d205464de92ca549e",
+   "format": "Unknown"
+  },
+  {
+   "name": "FREDDI_ROBO.cue",
+   "source": "original",
+   "mtime": "1655072849",
+   "size": "100",
+   "md5": "cd7366db23cefb8f08370e25df50d86f",
+   "crc32": "f1c43339",
+   "sha1": "f2e645d427898438fe8f5eb092e1a761c66570e9",
+   "format": "Cue Sheet",
+   "viruscheck": "1655073189"
+  },
+  {
+   "name": "FREDDI_ROBO_logs.zip",
+   "source": "original",
+   "mtime": "1655072854",
+   "size": "7501825",
+   "md5": "0e482a8c3515c52f5663eef437841817",
+   "crc32": "a236cbae",
+   "sha1": "76adb3307f66f218b3a3d30ea454a5748ef83878",
+   "format": "ZIP",
+   "viruscheck": "1655073189",
+   "filecount": "18"
+  },
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1655070490",
+   "size": "11941",
+   "md5": "16a45086133ff3e0d3790936fd2af24a",
+   "crc32": "a4918f8e",
+   "sha1": "7133771fbc696413291c1420b2a2caea046e486d",
+   "format": "Item Tile",
+   "rotation": "0"
+  },
+  {
+   "name": "freddi-robo_archive.torrent",
+   "source": "metadata",
+   "btih": "79114deced0881d3826249f5fe253d7bf38800a1",
+   "mtime": "1659996023",
+   "size": "20473",
+   "md5": "e206397dd8755a5485adf30048edf3d3",
+   "crc32": "6221fb34",
+   "sha1": "99a80c678b70e533d7dde78c01ff9ecb4e4445c2",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "freddi-robo_files.xml",
+   "source": "original",
+   "format": "Metadata",
+   "md5": "9add7fc704f3c22d6df231bdda596234",
+   "summation": "md5"
+  },
+  {
+   "name": "freddi-robo_meta.sqlite",
+   "source": "original",
+   "mtime": "1655072859",
+   "size": "28672",
+   "md5": "f5be30dc8eac48d443a9d8c6475b678a",
+   "crc32": "04026ffc",
+   "sha1": "26e8275f762fa6a5d1192bc50f93e5156602bc5a",
+   "format": "Metadata"
+  },
+  {
+   "name": "freddi-robo_meta.xml",
+   "source": "original",
+   "mtime": "1659996020",
+   "size": "1090",
+   "md5": "9ce5d00afd735061a5869c702927096c",
+   "crc32": "b99606e1",
+   "sha1": "2a48b65f5f47d0c809e42c2d97a78c1e8fdd4476",
+   "format": "Metadata"
+  }
+ ],
+ "files_count": 10,
+ "item_last_updated": 1760715051,
+ "item_size": 472876688,
+ "metadata": {
+  "identifier": "freddi-robo",
+  "mediatype": "software",
+  "collection": [
+   "cdromsoftware",
+   "cd-roms",
+   "vintagesoftware"
+  ],
+  "creator": "Packard Bell",
+  "date": "1998",
+  "description": "<br />6733430105<br />sha1: 8CB52C3B3D3346E8D9BF325D205464DE92CA549E<br />mastering code: DADC    A0100261511-0101    11<br />toolstamp: A5<br />mastering sid: IFPI L551<br />mould sid: IFPI 94Y3",
+  "language": "dut",
+  "scanner": "Internet Archive HTML5 Uploader 1.6.4",
+  "subject": [
+   "cd-rom image",
+   "windows games"
+  ],
+  "title": "Freddi Fish / Robot Spot (Packard Bell, Dutch) cd-rom",
+  "uploader": "crazym000@protonmail.com",
+  "publicdate": "2022-06-12 21:48:01",
+  "addeddate": "2022-06-12 21:48:01",
+  "curation": "[curator]validator@archive.org[/curator][date]20220612214815[/date][comment]checked for malware[/comment]",
+  "year": "1998"
+ },
+ "server": "ia801901.us.archive.org",
+ "uniq": 1861925883,
+ "workable_servers": [
+  "ia801901.us.archive.org",
+  "ia601901.us.archive.org"
+ ]
+}

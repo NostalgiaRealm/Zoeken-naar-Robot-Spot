@@ -1,0 +1,69 @@
+[2]
+POPUP '&Bestand' flags=0010
+  ITEM id=32768 '&Nieuwe leerling...' flags=0000
+  ITEM id=0 '' flags=0000
+  ITEM id=32769 'Nieuwe &sommen...' flags=0000
+  ITEM id=32770 'S&ommenmaker...' flags=0000
+  ITEM id=0 '' flags=0000
+  ITEM id=32771 '&Prestatiebepaler...' flags=0000
+  ITEM id=32772 '&Uitslagen bijhouden' flags=0000
+  ITEM id=32773 'U&itslagen bekijken' flags=0000
+  ITEM id=0 '' flags=0000
+  ITEM id=32774 'Pe&rsoonlijk record...' flags=0000
+  ITEM id=0 '' flags=0000
+  ITEM id=57665 '&Afsluiten' flags=0080
+POPUP '&Activiteit' flags=0010
+  POPUP '&Zoeken naar robot Spot' flags=0010
+    ITEM id=32819 '&Grote opdracht' flags=0000
+    ITEM id=32820 '&Kleine opdracht' flags=0080
+  ITEM id=0 '' flags=0000
+  ITEM id=32776 '&Vuilnis Vernietigen' flags=0000
+  ITEM id=32777 '&Getallen Recyclen' flags=0000
+  ITEM id=32778 'G&rotten Zoeken' flags=0000
+  ITEM id=32779 '&Sprongen Maken' flags=0080
+POPUP '&Opties' flags=0010
+  ITEM id=32781 '&Geluid' flags=0008
+  ITEM id=32824 '&Overgangen' flags=0008
+  ITEM id=0 '' flags=0000
+  POPUP '&Sommen links/rechts' flags=0010
+    ITEM id=32812 'Van &rechts naar links' flags=0000
+    ITEM id=32813 'Van &links naar rechts' flags=0080
+  POPUP '&Weergave sommen' flags=0010
+    ITEM id=32815 '&Horizontaal' flags=0000
+    ITEM id=32814 '&Verticaal' flags=0000
+    ITEM id=32816 '&Gemengd' flags=0080
+  POPUP '&Volgorde sommen' flags=0010
+    ITEM id=32818 '&Willekeurig' flags=0000
+    ITEM id=32817 '&Bestand' flags=0080
+  POPUP '&Plek ontbrekende getal' flags=0010
+    ITEM id=32821 '&Resultaat' flags=0000
+    ITEM id=32822 '&Bewerking' flags=0000
+    ITEM id=32823 '&Gemengd' flags=0080
+  ITEM id=0 '' flags=0000
+  ITEM id=32786 'Ongedaan &maken' flags=0000
+  ITEM id=32787 '&Herstarten huidig spel' flags=0000
+  ITEM id=32788 'Herstarten &nieuw spel' flags=0080
+POPUP 'O&nderwerp' flags=0010
+  ITEM id=32791 '&Getalpatronen' flags=0000
+  ITEM id=32789 '&Optellen' flags=0000
+  ITEM id=32790 '&Aftrekken' flags=0000
+  ITEM id=32792 '&Schatten' flags=0000
+  ITEM id=32793 '&Vermenigvuldigen' flags=0000
+  ITEM id=32794 '&Delen' flags=0000
+  ITEM id=32795 '&Breuken, decimalen, procenten' flags=0000
+  ITEM id=32796 '&Herhalingsoefening' flags=0080
+POPUP 'Ni&veau' flags=0010
+  ITEM id=32797 'Niveau &1' flags=0000
+  ITEM id=32798 'Niveau &2' flags=0000
+  ITEM id=32799 'Niveau &3' flags=0000
+  ITEM id=32800 'Niveau &4' flags=0000
+  ITEM id=32801 'Niveau &5' flags=0000
+  ITEM id=32802 'Niveau &6' flags=0080
+POPUP '&?' flags=0090
+  ITEM id=57666 '&Help' flags=0000
+  ITEM id=57667 'Help &gebruiken' flags=0000
+  ITEM id=0 '' flags=0000
+  ITEM id=32803 '&Laat zien' flags=0000
+  ITEM id=32804 '&Rekentips...' flags=0000
+  ITEM id=0 '' flags=0000
+  ITEM id=57664 '&Over...' flags=0080

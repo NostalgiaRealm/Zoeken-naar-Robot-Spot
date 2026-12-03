@@ -1,0 +1,784 @@
+[      0] TEXT SetWindowText " "
+[      0] TEXT ExtTextOut " " @8,17
+[      0] TEXT ExtTextOut "Optellen" @440,17
+[      0] TEXT ExtTextOut "Niveau 1" @496,17
+[      0] TEXT ExtTextOut "Test" @555,17
+[      0] TEXT ExtTextOut "Score:0" @588,17
+[    120] TEXT ExtTextOut " " @8,17
+[    120] TEXT ExtTextOut "Optellen" @440,17
+[    120] TEXT ExtTextOut "Niveau 1" @496,17
+[    120] TEXT ExtTextOut "Test" @555,17
+[    120] TEXT ExtTextOut "Score:0" @588,17
+[   7850] TEXT SetWindowText "Wil je verdergaan met de kleine opdracht opgeslagen op don, december 03, 1926 at 10:47:46 AM?"
+[   7850] TEXT ExtTextOut " " @8,17
+[   7850] TEXT ExtTextOut "Optellen" @440,17
+[   7850] TEXT ExtTextOut "Niveau 1" @496,17
+[   7850] TEXT ExtTextOut "Test" @555,17
+[   7850] TEXT ExtTextOut "Score:0" @588,17
+[   9530] TEXT ExtTextOut " " @8,17
+[   9530] TEXT ExtTextOut "Optellen" @440,17
+[   9530] TEXT ExtTextOut "Niveau 1" @496,17
+[   9530] TEXT ExtTextOut "Test" @555,17
+[   9530] TEXT ExtTextOut "Score:0" @588,17
+[   9530] TEXT ExtTextOut " " @8,17
+[   9530] TEXT ExtTextOut " " @8,17
+[   9530] TEXT ExtTextOut "Fase 1" @107,17
+[   9530] TEXT ExtTextOut " " @8,17
+[   9530] TEXT ExtTextOut "Fase 1" @107,17
+[   9530] TEXT ExtTextOut " " @8,17
+[   9530] TEXT ExtTextOut "Fase 1" @107,17
+[   9530] TEXT ExtTextOut " " @8,17
+[   9530] TEXT ExtTextOut "Fase 1" @107,17
+[   9530] TEXT ExtTextOut "3 + 1 = " @294,88
+[   9530] TEXT ExtTextOut "4" @158,115
+[   9530] TEXT ExtTextOut "8" @264,115
+[   9530] TEXT ExtTextOut "3" @371,115
+[   9530] TEXT ExtTextOut "2" @477,115
+[   9530] BOT #1 3 + 1 = 4 -> 158 (4,8,3,2)
+[   9590] TEXT ExtTextOut "3 + 1 = " @294,88
+[   9590] TEXT ExtTextOut "4" @158,115
+[   9590] TEXT ExtTextOut "8" @264,115
+[   9590] TEXT ExtTextOut "3" @371,115
+[   9590] TEXT ExtTextOut "2" @477,115
+[  10370] AUDIO play 4828 bytes
+[  10430] AUDIO stop
+[  11150] AUDIO play 16370 bytes
+[  12350] AUDIO stop
+[  12350] AUDIO play 3518 bytes
+[  12350] TEXT ExtTextOut " " @8,17
+[  12350] TEXT ExtTextOut "Fase 1" @107,17
+[  12350] TEXT ExtTextOut " " @8,17
+[  12350] TEXT ExtTextOut "Optellen" @426,17
+[  12350] TEXT ExtTextOut "Niveau 1" @482,17
+[  12350] TEXT ExtTextOut "Test" @541,17
+[  12350] TEXT ExtTextOut "Score:200" @574,17
+[  12350] TEXT ExtTextOut "Fase 1" @107,17
+[  12350] TEXT ExtTextOut "2 + 4 = " @294,88
+[  12350] TEXT ExtTextOut "0" @158,115
+[  12350] TEXT ExtTextOut "4" @264,115
+[  12350] TEXT ExtTextOut "6" @371,115
+[  12350] TEXT ExtTextOut "2" @477,115
+[  12350] BOT #2 2 + 4 = 6 -> 371 (0,4,6,2)
+[  12710] AUDIO stop
+[  12710] AUDIO stop
+[  13190] AUDIO play 4828 bytes
+[  13250] AUDIO stop
+[  13430] AUDIO play 2068 bytes
+[  13610] AUDIO stop
+[  13610] AUDIO play 2068 bytes
+[  13790] AUDIO stop
+[  13790] AUDIO play 2068 bytes
+[  13910] AUDIO stop
+[  13970] AUDIO play 16370 bytes
+[  15170] AUDIO stop
+[  15170] AUDIO play 3518 bytes
+[  15170] TEXT ExtTextOut " " @8,17
+[  15170] TEXT ExtTextOut "Fase 1" @107,17
+[  15170] TEXT ExtTextOut " " @8,17
+[  15170] TEXT ExtTextOut "Score:400" @574,17
+[  15170] TEXT ExtTextOut "Fase 1" @107,17
+[  15170] TEXT ExtTextOut "6 + 1 = " @294,88
+[  15170] TEXT ExtTextOut "9" @158,115
+[  15170] TEXT ExtTextOut "7" @264,115
+[  15170] TEXT ExtTextOut "6" @371,115
+[  15170] TEXT ExtTextOut "5" @477,115
+[  15170] BOT #3 6 + 1 = 7 -> 264 (9,7,6,5)
+[  15530] AUDIO stop
+[  15530] AUDIO stop
+[  16010] AUDIO play 4828 bytes
+[  16070] AUDIO stop
+[  16250] AUDIO play 2068 bytes
+[  16430] AUDIO stop
+[  16430] AUDIO play 2068 bytes
+[  16610] AUDIO stop
+[  16610] AUDIO play 2068 bytes
+[  16730] AUDIO stop
+[  16790] AUDIO play 16370 bytes
+[  17990] AUDIO stop
+[  17990] AUDIO play 3518 bytes
+[  17990] TEXT ExtTextOut " " @8,17
+[  17990] TEXT ExtTextOut "Fase 1" @107,17
+[  17990] TEXT ExtTextOut " " @8,17
+[  17990] TEXT ExtTextOut "Score:600" @574,17
+[  17990] TEXT ExtTextOut "Fase 1" @107,17
+[  17990] TEXT ExtTextOut "6 + 2 = " @294,88
+[  17990] TEXT ExtTextOut "1" @158,115
+[  17990] TEXT ExtTextOut "8" @264,115
+[  17990] TEXT ExtTextOut "5" @371,115
+[  17990] TEXT ExtTextOut "4" @477,115
+[  17990] BOT #4 6 + 2 = 8 -> 264 (1,8,5,4)
+[  18350] AUDIO stop
+[  18350] AUDIO stop
+[  18830] AUDIO play 4828 bytes
+[  18890] AUDIO stop
+[  19070] AUDIO play 2068 bytes
+[  19250] AUDIO stop
+[  19250] AUDIO play 2068 bytes
+[  19430] AUDIO stop
+[  19430] AUDIO play 2068 bytes
+[  19550] AUDIO stop
+[  19610] AUDIO play 16370 bytes
+[  20810] AUDIO stop
+[  20810] AUDIO play 3518 bytes
+[  20810] TEXT ExtTextOut " " @8,17
+[  20810] TEXT ExtTextOut "Fase 1" @107,17
+[  20810] TEXT ExtTextOut " " @8,17
+[  20810] TEXT ExtTextOut "Score:800" @574,17
+[  20810] TEXT ExtTextOut "Fase 1" @107,17
+[  20810] TEXT ExtTextOut "2 + 3 = " @294,88
+[  20810] TEXT ExtTextOut "7" @158,115
+[  20810] TEXT ExtTextOut "5" @264,115
+[  20810] TEXT ExtTextOut "4" @371,115
+[  20810] TEXT ExtTextOut "2" @477,115
+[  20810] BOT #5 2 + 3 = 5 -> 264 (7,5,4,2)
+[  21170] AUDIO stop
+[  21170] AUDIO stop
+[  21650] AUDIO play 4828 bytes
+[  21710] AUDIO stop
+[  21890] AUDIO play 2068 bytes
+[  22070] AUDIO stop
+[  22070] AUDIO play 2068 bytes
+[  22250] AUDIO stop
+[  22250] AUDIO play 2068 bytes
+[  22370] AUDIO stop
+[  22430] AUDIO play 16370 bytes
+[  23630] AUDIO stop
+[  23630] AUDIO play 3518 bytes
+[  23630] TEXT ExtTextOut " " @8,17
+[  23630] TEXT ExtTextOut "Fase 1" @107,17
+[  23630] TEXT ExtTextOut " " @8,17
+[  23630] TEXT ExtTextOut "Optellen" @419,17
+[  23630] TEXT ExtTextOut "Niveau 1" @475,17
+[  23630] TEXT ExtTextOut "Test" @534,17
+[  23630] TEXT ExtTextOut "Score:1000" @567,17
+[  23630] TEXT ExtTextOut "Fase 1" @107,17
+[  23630] TEXT ExtTextOut " " @8,17
+[  23630] TEXT ExtTextOut "Fase 1" @107,17
+[  23630] TEXT ExtTextOut " " @8,17
+[  23630] TEXT ExtTextOut "Bonusronde" @107,17
+[  23990] AUDIO stop
+[  23990] AUDIO stop
+[  24470] AUDIO play 4828 bytes
+[  24530] AUDIO stop
+[  24590] AUDIO play 16370 bytes
+[  25370] AUDIO stop
+[  26510] AUDIO play 13808 bytes
+[  27770] AUDIO stop
+[  27770] AUDIO stop
+[  28010] AUDIO play 9800 bytes
+[  28910] AUDIO stop
+[  28910] AUDIO stop
+[  29090] AUDIO play 16370 bytes
+[  29990] TEXT ExtTextOut " " @8,17
+[  29990] TEXT ExtTextOut "Bonusronde" @107,17
+[  29990] TEXT ExtTextOut " " @8,17
+[  29990] TEXT ExtTextOut "Score:1100" @567,17
+[  29990] TEXT ExtTextOut "Bonusronde" @107,17
+[  29990] AUDIO stop
+[  29990] AUDIO play 15682 bytes
+[  29990] TEXT TextOut "100" @0,0
+[  31430] AUDIO stop
+[  31430] AUDIO stop
+[  31490] AUDIO play 4828 bytes
+[  31550] AUDIO stop
+[  32390] AUDIO play 16370 bytes
+[  32450] TEXT TextOut "100" @4,22
+[  32510] TEXT TextOut "100" @3,16
+[  32570] TEXT TextOut "100" @3,1
+[  33890] AUDIO stop
+[  33890] AUDIO stop
+[  35330] AUDIO play 12002 bytes
+[  35870] AUDIO stop
+[  35870] AUDIO play 13808 bytes
+[  37130] AUDIO stop
+[  37130] AUDIO stop
+[  37310] AUDIO play 9800 bytes
+[  38210] AUDIO stop
+[  38210] AUDIO stop
+[  38270] AUDIO play 12002 bytes
+[  38390] AUDIO stop
+[  38390] AUDIO play 16370 bytes
+[  39170] AUDIO stop
+[  39170] AUDIO play 13808 bytes
+[  40430] AUDIO stop
+[  40430] AUDIO stop
+[  40850] AUDIO play 9800 bytes
+[  41750] AUDIO stop
+[  41750] AUDIO stop
+[  41990] AUDIO play 2068 bytes
+[  42170] AUDIO stop
+[  42170] AUDIO play 2068 bytes
+[  42290] AUDIO stop
+[  42410] AUDIO play 16370 bytes
+[  43370] AUDIO stop
+[  43370] AUDIO play 13808 bytes
+[  44630] AUDIO stop
+[  44630] AUDIO stop
+[  45230] AUDIO play 9800 bytes
+[  46130] AUDIO stop
+[  46130] AUDIO stop
+[  47090] AUDIO play 12002 bytes
+[  47390] AUDIO stop
+[  47390] AUDIO play 16370 bytes
+[  48890] AUDIO stop
+[  48890] AUDIO play 13808 bytes
+[  50150] AUDIO stop
+[  50150] AUDIO stop
+[  50930] AUDIO play 9800 bytes
+[  51830] AUDIO stop
+[  51830] AUDIO stop
+[  52070] AUDIO play 2068 bytes
+[  52190] AUDIO stop
+[  52430] AUDIO play 16370 bytes
+[  53210] AUDIO stop
+[  53210] AUDIO play 13808 bytes
+[  54470] AUDIO stop
+[  54470] AUDIO stop
+[  54890] AUDIO play 9800 bytes
+[  55790] AUDIO stop
+[  55790] AUDIO stop
+[  55910] AUDIO play 12002 bytes
+[  56030] AUDIO stop
+[  56030] AUDIO play 2068 bytes
+[  56210] AUDIO stop
+[  57410] AUDIO play 16370 bytes
+[  58910] AUDIO stop
+[  58910] AUDIO stop
+[  61430] TEXT ExtTextOut " " @8,17
+[  61430] TEXT ExtTextOut "Fase 2" @107,17
+[  61430] TEXT ExtTextOut "3 + 0 = " @294,88
+[  61430] TEXT ExtTextOut "4" @158,115
+[  61430] TEXT ExtTextOut "1" @264,115
+[  61430] TEXT ExtTextOut "3" @371,115
+[  61430] TEXT ExtTextOut "7" @477,115
+[  61430] BOT #6 3 + 0 = 3 -> 371 (4,1,3,7)
+[  61790] AUDIO play 12002 bytes
+[  62210] AUDIO stop
+[  62210] AUDIO play 4828 bytes
+[  62270] AUDIO stop
+[  62450] AUDIO play 2068 bytes
+[  62630] AUDIO stop
+[  62630] AUDIO play 2068 bytes
+[  62810] AUDIO stop
+[  62810] AUDIO play 2068 bytes
+[  62990] AUDIO stop
+[  63050] AUDIO play 16370 bytes
+[  64010] AUDIO stop
+[  64010] AUDIO play 13808 bytes
+[  65270] AUDIO stop
+[  65270] AUDIO stop
+[  65870] AUDIO play 9800 bytes
+[  66770] AUDIO stop
+[  66770] AUDIO stop
+[  67670] AUDIO play 12002 bytes
+[  68030] AUDIO stop
+[  68030] AUDIO play 16370 bytes
+[  68870] AUDIO stop
+[  68870] AUDIO play 13808 bytes
+[  70130] AUDIO stop
+[  70130] AUDIO stop
+[  70610] AUDIO play 12002 bytes
+[  70610] AUDIO stop
+[  70610] AUDIO play 9800 bytes
+[  71510] AUDIO stop
+[  71510] AUDIO stop
+[  73010] AUDIO play 16370 bytes
+[  73850] AUDIO stop
+[  73850] AUDIO play 13808 bytes
+[  75110] AUDIO stop
+[  75110] AUDIO stop
+[  75590] AUDIO play 9800 bytes
+[  76490] AUDIO stop
+[  76490] AUDIO stop
+[  78170] AUDIO play 16370 bytes
+[  79370] AUDIO stop
+[  79370] AUDIO play 3518 bytes
+[  79370] TEXT ExtTextOut " " @8,17
+[  79370] TEXT ExtTextOut "Fase 2" @107,17
+[  79370] TEXT ExtTextOut " " @8,17
+[  79370] TEXT ExtTextOut "Score:1300" @567,17
+[  79370] TEXT ExtTextOut "Fase 2" @107,17
+[  79370] TEXT ExtTextOut "2 + 0 = " @294,88
+[  79370] TEXT ExtTextOut "9" @158,115
+[  79370] TEXT ExtTextOut "2" @264,115
+[  79370] TEXT ExtTextOut "7" @371,115
+[  79370] TEXT ExtTextOut "4" @477,115
+[  79370] BOT #7 2 + 0 = 2 -> 264 (9,2,7,4)
+[  79730] AUDIO stop
+[  79730] AUDIO stop
+[  80210] AUDIO play 4828 bytes
+[  80270] AUDIO stop
+[  80450] AUDIO play 2068 bytes
+[  80630] AUDIO stop
+[  80630] AUDIO play 2068 bytes
+[  80810] AUDIO stop
+[  80810] AUDIO play 2068 bytes
+[  80930] AUDIO stop
+[  80990] AUDIO play 16370 bytes
+[  82190] AUDIO stop
+[  82190] AUDIO play 3518 bytes
+[  82190] TEXT ExtTextOut " " @8,17
+[  82190] TEXT ExtTextOut "Fase 2" @107,17
+[  82190] TEXT ExtTextOut " " @8,17
+[  82190] TEXT ExtTextOut "Score:1500" @567,17
+[  82190] TEXT ExtTextOut "Fase 2" @107,17
+[  82190] TEXT ExtTextOut "3 + 5 = " @294,88
+[  82190] TEXT ExtTextOut "9" @158,115
+[  82190] TEXT ExtTextOut "3" @264,115
+[  82190] TEXT ExtTextOut "1" @371,115
+[  82190] TEXT ExtTextOut "8" @477,115
+[  82190] BOT #8 3 + 5 = 8 -> 477 (9,3,1,8)
+[  82550] AUDIO stop
+[  82550] AUDIO stop
+[  83030] AUDIO play 4828 bytes
+[  83090] AUDIO stop
+[  83270] AUDIO play 2068 bytes
+[  83450] AUDIO stop
+[  83450] AUDIO play 2068 bytes
+[  83630] AUDIO stop
+[  83630] AUDIO play 2068 bytes
+[  83750] AUDIO stop
+[  83810] AUDIO play 16370 bytes
+[  85010] AUDIO stop
+[  85010] AUDIO play 3518 bytes
+[  85010] TEXT ExtTextOut " " @8,17
+[  85010] TEXT ExtTextOut "Fase 2" @107,17
+[  85010] TEXT ExtTextOut " " @8,17
+[  85010] TEXT ExtTextOut "Score:1700" @567,17
+[  85010] TEXT ExtTextOut "Fase 2" @107,17
+[  85010] TEXT ExtTextOut "4 + 1 = " @294,88
+[  85010] TEXT ExtTextOut "4" @158,115
+[  85010] TEXT ExtTextOut "7" @264,115
+[  85010] TEXT ExtTextOut "5" @371,115
+[  85010] TEXT ExtTextOut "6" @477,115
+[  85010] BOT #9 4 + 1 = 5 -> 371 (4,7,5,6)
+[  85370] AUDIO stop
+[  85370] AUDIO stop
+[  85850] AUDIO play 4828 bytes
+[  85910] AUDIO stop
+[  86090] AUDIO play 2068 bytes
+[  86270] AUDIO stop
+[  86270] AUDIO play 2068 bytes
+[  86450] AUDIO stop
+[  86450] AUDIO play 2068 bytes
+[  86570] AUDIO stop
+[  86630] AUDIO play 16370 bytes
+[  87830] AUDIO stop
+[  87830] AUDIO play 3518 bytes
+[  87830] TEXT ExtTextOut " " @8,17
+[  87830] TEXT ExtTextOut "Fase 2" @107,17
+[  87830] TEXT ExtTextOut " " @8,17
+[  87830] TEXT ExtTextOut "Score:1900" @567,17
+[  87830] TEXT ExtTextOut "Fase 2" @107,17
+[  87830] TEXT ExtTextOut "2 + 5 = " @294,88
+[  87830] TEXT ExtTextOut "3" @158,115
+[  87830] TEXT ExtTextOut "8" @264,115
+[  87830] TEXT ExtTextOut "6" @371,115
+[  87830] TEXT ExtTextOut "7" @477,115
+[  87830] BOT #10 2 + 5 = 7 -> 477 (3,8,6,7)
+[  88190] AUDIO stop
+[  88190] AUDIO stop
+[  88250] AUDIO play 12002 bytes
+[  88670] AUDIO stop
+[  88670] AUDIO play 4828 bytes
+[  88730] AUDIO stop
+[  88910] AUDIO play 2068 bytes
+[  89090] AUDIO stop
+[  89090] AUDIO play 2068 bytes
+[  89270] AUDIO stop
+[  89270] AUDIO play 2068 bytes
+[  89390] AUDIO stop
+[  89450] AUDIO play 16370 bytes
+[  90650] AUDIO stop
+[  90650] AUDIO play 3518 bytes
+[  90650] TEXT ExtTextOut " " @8,17
+[  90650] TEXT ExtTextOut "Fase 2" @107,17
+[  90650] TEXT ExtTextOut " " @8,17
+[  90650] TEXT ExtTextOut "Score:2100" @567,17
+[  90650] TEXT ExtTextOut "Fase 2" @107,17
+[  90650] TEXT ExtTextOut " " @8,17
+[  90650] TEXT ExtTextOut "Fase 2" @107,17
+[  90650] TEXT ExtTextOut " " @8,17
+[  90650] TEXT ExtTextOut "Bonusronde" @107,17
+[  91010] AUDIO stop
+[  91010] AUDIO stop
+[  91190] AUDIO play 12002 bytes
+[  91490] AUDIO stop
+[  91490] AUDIO play 4828 bytes
+[  91550] AUDIO stop
+[  91610] AUDIO play 16370 bytes
+[  92390] AUDIO stop
+[  92450] TEXT ExtTextOut " " @8,17
+[  92450] TEXT ExtTextOut "Bonusronde" @107,17
+[  92450] TEXT ExtTextOut " " @8,17
+[  92450] TEXT ExtTextOut "Score:2300" @567,17
+[  92450] TEXT ExtTextOut "Bonusronde" @107,17
+[  92450] AUDIO play 15682 bytes
+[  92450] TEXT TextOut "200" @21,14
+[  92510] TEXT TextOut "200" @7,24
+[  92570] TEXT TextOut "200" @-5,33
+[  92630] TEXT TextOut "200" @-15,41
+[  92690] TEXT ExtTextOut " " @8,17
+[  92690] TEXT ExtTextOut "Bonusronde" @107,17
+[  92690] TEXT ExtTextOut " " @8,17
+[  92690] TEXT ExtTextOut "Score:2400" @567,17
+[  92690] TEXT ExtTextOut "Bonusronde" @107,17
+[  92690] AUDIO stop
+[  92690] AUDIO play 15682 bytes
+[  92690] TEXT TextOut "100" @25,0
+[  92750] TEXT TextOut "100" @18,-1
+[  92810] TEXT TextOut "100" @12,4
+[  92870] TEXT TextOut "100" @7,8
+[  92930] TEXT TextOut "100" @3,11
+[  92990] TEXT TextOut "100" @0,13
+[  93050] TEXT TextOut "100" @-2,14
+[  93170] TEXT TextOut "100" @-2,14
+[  93230] TEXT TextOut "100" @0,13
+[  93290] TEXT TextOut "100" @3,11
+[  93350] TEXT TextOut "100" @5,8
+[  93410] TEXT TextOut "100" @484,4
+[  93410] TEXT TextOut "200" @435,59
+[  93470] TEXT TextOut "100" @6,-1
+[  93530] TEXT TextOut "100" @6,-7
+[  94130] AUDIO stop
+[  94130] AUDIO stop
+[  94190] AUDIO play 4828 bytes
+[  94250] AUDIO stop
+[  94370] TEXT TextOut "200" @7,45
+[  94430] AUDIO play 16370 bytes
+[  94430] TEXT TextOut "200" @7,30
+[  94490] TEXT TextOut "200" @7,15
+[  94550] TEXT TextOut "200" @7,0
+[  94610] TEXT TextOut "100" @29,-7
+[  95330] TEXT ExtTextOut " " @8,17
+[  95330] TEXT ExtTextOut "Bonusronde" @107,17
+[  95330] TEXT ExtTextOut " " @8,17
+[  95330] TEXT ExtTextOut "Score:2500" @567,17
+[  95330] TEXT ExtTextOut "Bonusronde" @107,17
+[  95330] AUDIO stop
+[  95330] AUDIO play 15682 bytes
+[  95330] TEXT TextOut "100" @0,7
+[  95330] TEXT TextOut "200" @-20,55
+[  95390] TEXT TextOut "100" @-23,5
+[  95450] TEXT TextOut "100" @-23,23
+[  95510] TEXT TextOut "100" @-23,42
+[  95570] TEXT TextOut "100" @-23,43
+[  95630] TEXT TextOut "100" @-23,43
+[  95690] TEXT TextOut "100" @-23,43
+[  95750] TEXT TextOut "100" @-23,43
+[  95810] TEXT TextOut "100" @-23,43
+[  95870] TEXT TextOut "100" @-23,43
+[  95930] TEXT TextOut "100" @-23,43
+[  95990] TEXT TextOut "100" @-23,43
+[  96050] TEXT TextOut "100" @58,2
+[  96050] TEXT TextOut "100" @-23,43
+[  96110] TEXT TextOut "100" @-23,43
+[  96170] TEXT TextOut "100" @-23,43
+[  96230] TEXT TextOut "100" @-23,43
+[  96290] TEXT TextOut "100" @49,1
+[  96290] TEXT TextOut "100" @-23,43
+[  96350] TEXT TextOut "100" @39,6
+[  96350] TEXT TextOut "100" @-23,43
+[  96410] TEXT TextOut "100" @42,6
+[  96410] TEXT TextOut "100" @-23,43
+[  96470] TEXT TextOut "100" @43,-3
+[  96470] TEXT TextOut "100" @-23,43
+[  96530] TEXT TextOut "100" @43,-3
+[  96530] TEXT TextOut "100" @-23,43
+[  96590] TEXT TextOut "100" @40,2
+[  96590] TEXT TextOut "100" @-23,43
+[  96650] TEXT TextOut "100" @27,2
+[  96650] TEXT TextOut "100" @-23,43
+[  96710] TEXT TextOut "100" @29,2
+[  96710] TEXT TextOut "100" @-23,43
+[  96770] TEXT TextOut "100" @31,-7
+[  96770] TEXT TextOut "100" @-23,43
+[  96770] AUDIO stop
+[  96770] AUDIO stop
+[  96830] TEXT TextOut "100" @31,43
+[  96890] TEXT TextOut "100" @21,43
+[  96950] TEXT TextOut "100" @24,43
+[  97010] AUDIO play 13808 bytes
+[  97010] TEXT TextOut "100" @25,43
+[  97070] TEXT TextOut "100" @25,33
+[  97130] TEXT TextOut "100" @22,32
+[  97190] TEXT TextOut "100" @9,30
+[  97250] TEXT TextOut "100" @11,27
+[  97310] TEXT TextOut "100" @13,23
+[  97370] TEXT TextOut "100" @13,18
+[  97430] TEXT TextOut "100" @3,12
+[  97490] TEXT TextOut "100" @6,6
+[  97550] TEXT TextOut "100" @7,-3
+[  97610] TEXT TextOut "100" @7,-3
+[  97670] TEXT TextOut "100" @4,2
+[  97730] TEXT TextOut "100" @-9,2
+[  97790] TEXT TextOut "100" @-7,2
+[  97850] TEXT TextOut "100" @-5,-7
+[  97910] TEXT TextOut "100" @-5,1
+[  97970] TEXT TextOut "100" @-15,6
+[  98030] TEXT TextOut "100" @-12,6
+[  98090] TEXT TextOut "100" @-11,-3
+[  98150] TEXT TextOut "100" @-11,-3
+[  98210] TEXT TextOut "100" @-14,2
+[  98270] TEXT TextOut "100" @-27,2
+[  98270] AUDIO stop
+[  98270] AUDIO stop
+[  99050] AUDIO play 9800 bytes
+[  99950] AUDIO stop
+[  99950] AUDIO stop
+[ 100010] AUDIO play 12002 bytes
+[ 100130] AUDIO stop
+[ 100130] AUDIO play 16370 bytes
+[ 101630] AUDIO stop
+[ 101630] AUDIO stop
+[ 102770] AUDIO play 13808 bytes
+[ 104030] AUDIO stop
+[ 104030] AUDIO stop
+[ 104330] AUDIO play 9800 bytes
+[ 105230] AUDIO stop
+[ 105230] AUDIO stop
+[ 105410] AUDIO play 16370 bytes
+[ 106310] AUDIO stop
+[ 106310] AUDIO play 13808 bytes
+[ 107570] AUDIO stop
+[ 107570] AUDIO stop
+[ 108110] AUDIO play 9800 bytes
+[ 109010] AUDIO stop
+[ 109010] AUDIO stop
+[ 109430] AUDIO play 16370 bytes
+[ 110930] AUDIO stop
+[ 110930] AUDIO stop
+[ 111710] AUDIO play 13808 bytes
+[ 112970] AUDIO stop
+[ 112970] AUDIO stop
+[ 113750] AUDIO play 9800 bytes
+[ 114650] AUDIO stop
+[ 114650] AUDIO stop
+[ 114710] AUDIO play 12002 bytes
+[ 114950] AUDIO stop
+[ 114950] AUDIO play 16370 bytes
+[ 115430] AUDIO stop
+[ 115430] AUDIO play 6248 bytes
+[ 116030] AUDIO stop
+[ 116030] AUDIO stop
+[ 116510] AUDIO play 9800 bytes
+[ 117410] AUDIO stop
+[ 117410] AUDIO stop
+[ 117650] AUDIO play 12002 bytes
+[ 118370] AUDIO stop
+[ 119450] AUDIO play 16370 bytes
+[ 120950] AUDIO stop
+[ 120950] AUDIO stop
+[ 123050] TEXT ExtTextOut " " @8,17
+[ 123050] TEXT ExtTextOut "Fase 3" @107,17
+[ 123050] TEXT ExtTextOut "5 + 3 = " @294,88
+[ 123050] TEXT ExtTextOut "3" @158,115
+[ 123050] TEXT ExtTextOut "8" @264,115
+[ 123050] TEXT ExtTextOut "4" @371,115
+[ 123050] TEXT ExtTextOut "0" @477,115
+[ 123050] BOT #11 5 + 3 = 8 -> 264 (3,8,4,0)
+[ 123530] AUDIO play 12002 bytes
+[ 123830] AUDIO stop
+[ 123830] AUDIO play 4828 bytes
+[ 123890] AUDIO stop
+[ 124070] AUDIO play 2068 bytes
+[ 124250] AUDIO stop
+[ 124250] AUDIO play 2068 bytes
+[ 124430] AUDIO stop
+[ 124430] AUDIO play 2068 bytes
+[ 124610] AUDIO stop
+[ 124670] AUDIO play 16370 bytes
+[ 125870] AUDIO stop
+[ 125870] AUDIO play 3518 bytes
+[ 125870] TEXT ExtTextOut " " @8,17
+[ 125870] TEXT ExtTextOut "Fase 3" @107,17
+[ 125870] TEXT ExtTextOut " " @8,17
+[ 125870] TEXT ExtTextOut "Score:2700" @567,17
+[ 125870] TEXT ExtTextOut "Fase 3" @107,17
+[ 125870] TEXT ExtTextOut "1 + 2 = " @294,88
+[ 125870] TEXT ExtTextOut "4" @158,115
+[ 125870] TEXT ExtTextOut "0" @264,115
+[ 125870] TEXT ExtTextOut "1" @371,115
+[ 125870] TEXT ExtTextOut "3" @477,115
+[ 125870] BOT #12 1 + 2 = 3 -> 477 (4,0,1,3)
+[ 126230] AUDIO stop
+[ 126230] AUDIO stop
+[ 126470] AUDIO play 12002 bytes
+[ 126710] AUDIO stop
+[ 126710] AUDIO play 4828 bytes
+[ 126770] AUDIO stop
+[ 126950] AUDIO play 2068 bytes
+[ 127130] AUDIO stop
+[ 127130] AUDIO play 2068 bytes
+[ 127310] AUDIO stop
+[ 127310] AUDIO play 2068 bytes
+[ 127430] AUDIO stop
+[ 127490] AUDIO play 16370 bytes
+[ 128510] AUDIO stop
+[ 128510] AUDIO play 13808 bytes
+[ 129770] AUDIO stop
+[ 129770] AUDIO stop
+[ 130430] AUDIO play 9800 bytes
+[ 131330] AUDIO stop
+[ 131330] AUDIO stop
+[ 131570] AUDIO play 2068 bytes
+[ 131750] AUDIO stop
+[ 131750] AUDIO play 2068 bytes
+[ 131930] AUDIO stop
+[ 132350] AUDIO play 12002 bytes
+[ 132470] AUDIO stop
+[ 132470] AUDIO play 16370 bytes
+[ 133670] AUDIO stop
+[ 133670] AUDIO play 3518 bytes
+[ 133670] TEXT ExtTextOut " " @8,17
+[ 133670] TEXT ExtTextOut "Fase 3" @107,17
+[ 133670] TEXT ExtTextOut " " @8,17
+[ 133670] TEXT ExtTextOut "Score:2900" @567,17
+[ 133670] TEXT ExtTextOut "Fase 3" @107,17
+[ 133670] TEXT ExtTextOut "1 + 0 = " @294,88
+[ 133670] TEXT ExtTextOut "1" @158,115
+[ 133670] TEXT ExtTextOut "2" @264,115
+[ 133670] TEXT ExtTextOut "9" @371,115
+[ 133670] TEXT ExtTextOut "5" @477,115
+[ 133670] BOT #13 1 + 0 = 1 -> 158 (1,2,9,5)
+[ 134030] AUDIO stop
+[ 134030] AUDIO stop
+[ 134510] AUDIO play 4828 bytes
+[ 134570] AUDIO stop
+[ 135290] AUDIO play 16370 bytes
+[ 136490] AUDIO stop
+[ 136490] AUDIO play 3518 bytes
+[ 136490] TEXT ExtTextOut " " @8,17
+[ 136490] TEXT ExtTextOut "Fase 3" @107,17
+[ 136490] TEXT ExtTextOut " " @8,17
+[ 136490] TEXT ExtTextOut "Score:3100" @567,17
+[ 136490] TEXT ExtTextOut "Fase 3" @107,17
+[ 136490] TEXT ExtTextOut " " @8,17
+[ 136490] TEXT ExtTextOut "Fase 3" @107,17
+[ 136490] TEXT ExtTextOut "3 + 4 = " @294,88
+[ 136490] TEXT ExtTextOut "5" @158,115
+[ 136490] TEXT ExtTextOut "2" @264,115
+[ 136490] TEXT ExtTextOut "6" @371,115
+[ 136490] TEXT ExtTextOut "7" @477,115
+[ 136490] BOT #14 3 + 4 = 7 -> 477 (5,2,6,7)
+[ 136850] AUDIO stop
+[ 136850] AUDIO stop
+[ 137330] AUDIO play 4828 bytes
+[ 137390] AUDIO stop
+[ 137570] AUDIO play 2068 bytes
+[ 137750] AUDIO stop
+[ 137750] AUDIO play 2068 bytes
+[ 137930] AUDIO stop
+[ 137930] AUDIO play 2068 bytes
+[ 138050] AUDIO stop
+[ 138110] AUDIO play 16370 bytes
+[ 138950] AUDIO stop
+[ 138950] AUDIO play 13808 bytes
+[ 140210] AUDIO stop
+[ 140210] AUDIO stop
+[ 140690] AUDIO play 9800 bytes
+[ 141590] AUDIO stop
+[ 141590] AUDIO stop
+[ 141830] AUDIO play 2068 bytes
+[ 142010] AUDIO stop
+[ 142010] AUDIO play 2068 bytes
+[ 142190] AUDIO stop
+[ 143090] AUDIO play 16370 bytes
+[ 143870] AUDIO stop
+[ 143870] AUDIO play 13808 bytes
+[ 145130] AUDIO stop
+[ 145130] AUDIO stop
+[ 145550] AUDIO play 9800 bytes
+[ 146450] AUDIO stop
+[ 146450] AUDIO stop
+[ 147050] AUDIO play 12002 bytes
+[ 147770] AUDIO stop
+[ 148070] AUDIO play 16370 bytes
+[ 149270] AUDIO stop
+[ 149270] AUDIO play 3518 bytes
+[ 149270] TEXT ExtTextOut " " @8,17
+[ 149270] TEXT ExtTextOut "Fase 3" @107,17
+[ 149270] TEXT ExtTextOut " " @8,17
+[ 149270] TEXT ExtTextOut "Score:3300" @567,17
+[ 149270] TEXT ExtTextOut "Fase 3" @107,17
+[ 149270] TEXT ExtTextOut "5 + 4 = " @294,88
+[ 149270] TEXT ExtTextOut "9" @158,115
+[ 149270] TEXT ExtTextOut "2" @264,115
+[ 149270] TEXT ExtTextOut "1" @371,115
+[ 149270] TEXT ExtTextOut "3" @477,115
+[ 149270] BOT #15 5 + 4 = 9 -> 158 (9,2,1,3)
+[ 149630] AUDIO stop
+[ 149630] AUDIO stop
+[ 149990] AUDIO play 12002 bytes
+[ 150110] AUDIO stop
+[ 150110] AUDIO play 4828 bytes
+[ 150170] AUDIO stop
+[ 150890] AUDIO play 16370 bytes
+[ 152090] AUDIO stop
+[ 152090] AUDIO play 3518 bytes
+[ 152090] TEXT ExtTextOut " " @8,17
+[ 152090] TEXT ExtTextOut "Fase 3" @107,17
+[ 152090] TEXT ExtTextOut " " @8,17
+[ 152090] TEXT ExtTextOut "Score:3500" @567,17
+[ 152090] TEXT ExtTextOut "Fase 3" @107,17
+[ 152420] AUDIO stop
+[ 152420] AUDIO stop
+[ 152640] AUDIO play 11204 bytes
+[ 152860] AUDIO stop
+[ 152860] AUDIO play 11204 bytes
+[ 153080] AUDIO stop
+[ 153080] AUDIO play 11204 bytes
+[ 153410] AUDIO stop
+[ 153410] AUDIO play 11204 bytes
+[ 154510] AUDIO stop
+[ 154510] AUDIO stop
+[ 154620] AUDIO play 174530 bytes
+[ 169140] AUDIO stop
+[ 169250] AUDIO play 45772 bytes
+[ 171010] AUDIO stop
+[ 171010] AUDIO play 7084 bytes
+[ 171670] AUDIO stop
+[ 171670] AUDIO stop
+[ 172770] AUDIO play 20122 bytes
+[ 172990] AUDIO stop
+[ 172990] AUDIO play 33002 bytes
+[ 176070] AUDIO stop
+[ 176070] AUDIO stop
+[ 176840] AUDIO play 20122 bytes
+[ 177390] AUDIO stop
+[ 177390] TEXT SetWindowText "3500"
+[ 177390] TEXT SetWindowText "don, december 03, 1926"
+[ 177390] TEXT SetWindowText "Persoonlijk record voor Test"
+[ 177390] TEXT ExtTextOut " " @8,17
+[ 177390] TEXT ExtTextOut "Optellen" @419,17
+[ 177390] TEXT ExtTextOut "Niveau 1" @475,17
+[ 177390] TEXT ExtTextOut "Test" @534,17
+[ 177390] TEXT ExtTextOut "Score:3500" @567,17
+[ 180020] TEXT ExtTextOut "Test" @295,148
+[ 180020] TEXT ExtTextOut "don, december 03, 1926" @215,190
+[ 180020] TEXT ExtTextOut " " @8,17
+[ 180020] TEXT ExtTextOut "Optellen" @419,17
+[ 180020] TEXT ExtTextOut "Niveau 1" @475,17
+[ 180020] TEXT ExtTextOut "Test" @534,17
+[ 180020] TEXT ExtTextOut "Score:3500" @567,17
+[ 180020] TEXT ExtTextOut "Test" @295,148
+[ 180020] TEXT ExtTextOut "don, december 03, 1926" @215,190
+[ 185030] TEXT SetWindowText "Zoeken naar robot Spot"
+[ 185030] TEXT SetDlgItemText "Druk diploma af op Browserprinter op WEB:"
+[ 185030] TEXT ExtTextOut "Test" @586,348
+[ 185030] TEXT ExtTextOut "don, december 03, 1926" @496,421
+[ 185030] TEXT ExtTextOut " " @8,17
+[ 185030] TEXT ExtTextOut "Optellen" @419,17
+[ 185030] TEXT ExtTextOut "Niveau 1" @475,17
+[ 185030] TEXT ExtTextOut "Test" @534,17
+[ 185030] TEXT ExtTextOut "Score:3500" @567,17
+[ 185030] TEXT ExtTextOut "Test" @295,148
+[ 185030] TEXT ExtTextOut "don, december 03, 1926" @215,190
+[ 185030] PRINT diploma pages=1
+[ 185030] TEXT ExtTextOut " " @8,17
+[ 185030] TEXT ExtTextOut "Optellen" @419,17
+[ 185030] TEXT ExtTextOut "Niveau 1" @475,17
+[ 185030] TEXT ExtTextOut "Test" @534,17
+[ 185030] TEXT ExtTextOut "Score:3500" @567,17
+[ 185030] TEXT ExtTextOut "Test" @295,148
+[ 185030] TEXT ExtTextOut "don, december 03, 1926" @215,190

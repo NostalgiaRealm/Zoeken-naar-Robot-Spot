@@ -1,0 +1,121 @@
+id,text
+2,"Sommenmaker Zoeken naar robot Spot
+
+Sommenverzameling
+Sommenverzameling (*.mbd)
+.mbd"
+32770,Herstellen originele waarden
+32771,Toon sommen horizontaal
+32772,Toon sommen verticaal
+32773,Sommen in willekeurige volgorde
+32774,Sommen in vaste volgorde
+32776,Sommen met ontbrekende uitkomst
+32777,Sommen met ontbrekende bewerking
+32778,Sommen met ontbrekende uitkomst of bewerking
+32780,Sommenverzameling verwijderen
+40100,Optellen
+40101,Aftrekken
+40102,Getalpatronen
+40103,Schatten
+40104,Vermenigvuldigen
+40105,Delen
+40106,"Breuken, decimalen, procenten"
+40107,Sommen herzien
+40108,Breuken
+40109,Niveau 1
+40110,Niveau 2
+40111,Niveau 3
+40112,Niveau 4
+40113,Niveau 5
+40114,Niveau 6
+40115,Wat is de som?
+40116,Wat is het ontbrekende getal?
+40117,Wat is het verschil?
+40118,Wat is het ontbrekende getal?
+40119,Wat is het ontbrekende getal?
+40120,Wat is het ontbrekende getal?
+40121,Schatten door afronden.
+40122,Afronden op het dichtstbijzijnde %d-tal
+40123,Wat is het antwoord?
+40124,Wat is het te vermenigvuldigen getal?
+40125,Wat is het antwoord?
+40126,Wat is de deler?
+40127,Druk %s af op %s op %s
+40200,1
+40201,2
+40202,3
+40203,4
+40204,5
+40205,6
+40206,Deze parameters genereren geen sommen
+40207,Onderwerp:
+40208,Niveau:
+40209,Sommenmaker:
+40210,Druk op een toets om terug te keren.
+40211,Sommenverzameling verwijderen
+40212,Pagina %d
+40213,"%s, %s"
+40214,Vul de ontbrekende getallen in.
+40215,Een geopend bestand kun je niet verwijderen.
+40216,Alleen sommenverzamelingen mogen verwijderd worden.
+40217,De standaard sommenverzamelingen mogen niet worden verwijdered.
+40218,De standaard sommenverzamelingen mogen niet worden overschreven.
+40219, 
+40220,Weet je zeker dat je %s wilt verwijderen?
+40221,Lettertype
+40222,Opgaven of Antwoorden afdrukken
+57344,Sommenmaker Zoeken naar robot Spot
+57345, 
+57600,Nieuw bestand maken
+57601,Bestaand bestand openen
+57602,Huidig bestand sluiten
+57603,Huidig bestand bewaren
+57604,Huidig bestand bewaren onder een nieuwe naam
+57616,Dit bestand openen
+57617,Dit bestand openen
+57618,Dit bestand openen
+57619,Dit bestand openen
+57664,Copyright tonen
+57665,Sommenmaker afsluiten en eventueel bestanden opslaan
+57666,Lijst van Help-onderwerpen
+57667,Help gebruiken
+59136,EXT
+59137,CAP
+59138,NUM
+59139,SCRL
+59140,OVR
+59141,REC
+61440,Bestand openen
+61441,Opslaan als
+61442,Alle bestanden (*.*)
+61443,Naamloos
+61696,Ongeldige bestandsnaam.
+61697,Bestand niet kunnen openen.
+61698,Bestand niet kunnen opslaan.
+61699,Veranderingen in %1 bewaren?
+61700,Nieuw bestand niet kunnen aanmaken.
+61701,Bestand is te groot om te openen.
+61702,Afdrukken kan niet worden uitgevoerd.
+61703,Help kan niet worden opgestart.
+61704,Internal application error.
+61705,Command failed.
+61706,Onvoldoende geheugen voor deze operatie.
+61707,"VBX control called a VB 2.0 API
+Unpredictable actions may occur."
+61712,Voer een getal in.
+61713,Voer een getal in.
+61714,Voer een getal in tussen de %1 en %2.
+61715,Voer een getal in tussen de %1 en %2.
+61716,Niet meer dan %1 karakters invoeren.
+61717,Selecteer een knop.
+61728,Onbekend bestandsformaat.
+61729,"%1
+Bestand kan niet worden gevonden.
+Controleer opgegeven pad en bestandsnaam."
+61730,Schijf is vol.
+61731,"Kan niet van %1 lezen, het is reeds in gebruik."
+61732,"Kan niet naar %1 schrijven, het is schrijf-beveiligd of reeds in gebruik."
+61733,Onverwachte fout tijdens het lezen van %1.
+61734,Onverwachte fout tijdens het schrijven van %1.
+61836,Unable to read write-only property.
+61837,Unable to write read-only property.

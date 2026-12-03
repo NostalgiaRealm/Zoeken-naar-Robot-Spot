@@ -1,0 +1,3348 @@
+; Text extracted from MBHELP.HLP by winhelp_to_text.py. Formatting, hotspots and pictures omitted.
+; WinHelp version 1.21, flags 0, internal files: |CONTEXT, |CTXOMAP, |FONT, |KWBTREE, |KWDATA, |KWMAP, |SYSTEM, |TOPIC, |TTLBTREE, |bm0, |bm1, |bm10, |bm100, |bm101, |bm102, |bm103, |bm104, |bm105, |bm106, |bm107, |bm108, |bm109, |bm11, |bm110, |bm111, |bm112, |bm113, |bm114, |bm115, |bm116, |bm117, |bm118, |bm119, |bm12, |bm120, |bm121, |bm122, |bm123, |bm124, |bm125, |bm126, |bm127, |bm128, |bm129, |bm13, |bm130, |bm131, |bm132, |bm133, |bm134, |bm135, |bm136, |bm137, |bm138, |bm139, |bm14, |bm140, |bm141, |bm142, |bm143, |bm144, |bm145, |bm146, |bm147, |bm148, |bm149, |bm15, |bm150, |bm151, |bm152, |bm153, |bm154, |bm155, |bm156, |bm157, |bm158, |bm159, |bm16, |bm160, |bm161, |bm162, |bm163, |bm164, |bm165, |bm166, |bm17, |bm18, |bm19, |bm2, |bm20, |bm21, |bm22, |bm23, |bm24, |bm25, |bm26, |bm27, |bm28, |bm29, |bm3, |bm30, |bm31, |bm32, |bm33, |bm34, |bm35, |bm36, |bm37, |bm38, |bm39, |bm4, |bm40, |bm41, |bm42, |bm43, |bm44, |bm45, |bm46, |bm47, |bm48, |bm49, |bm5, |bm50, |bm51, |bm52, |bm53, |bm54, |bm55, |bm56, |bm57, |bm58, |bm59, |bm6, |bm60, |bm61, |bm62, |bm63, |bm64, |bm65, |bm66, |bm67, |bm68, |bm69, |bm7, |bm70, |bm71, |bm72, |bm73, |bm74, |bm75, |bm76, |bm77, |bm78, |bm79, |bm8, |bm80, |bm81, |bm82, |bm83, |bm84, |bm85, |bm86, |bm87, |bm88, |bm89, |bm9, |bm90, |bm91, |bm92, |bm93, |bm94, |bm95, |bm96, |bm97, |bm98, |bm99
+
+
+===== TOPIC 1: Zoeken naar robot Spot Help =====
+
+
+
+===== TOPIC 2: Vuilnis Vernietigen =====
+
+
+Het spel Vuilnis Vernietigen
+
+
+Help Blasternaut het vuilnis te verzamelen. Dit wordt omgezet in brandstof.
+
+Om trekstralen te verdienen, moet je de sommen oplossen.
+
+
+
+
+
+
+Typ het juiste antwoord en druk op Enter. Als het antwoord goed is, zie je een nieuwe som.
+
+
+
+
+Na elke vijf sommen moet je wat vuilnis verzamelen.
+
+
+
+
+
+
+Gebruik de muis om te richten. Klik op de linker muisknop om te vuren.
+
+
+
+
+
+Het scherm Vuilnis Vernietigen
+
+
+Klik en ontdek hoe het spel werkt:
+
+
+
+
+
+Het scherm Vuilnis Vernietigen: Vuilnis verzamelen
+
+
+Klik en ontdek het scherm Vuilnis Vernietigen:
+
+
+
+
+
+Andere mogelijkheden voor Vuilnis Vernietigen
+
+
+Trekstralen
+
+
+Rekentips
+
+
+Uitslagen bijhouden
+
+
+Prestatiebepaler
+
+
+Onderwerp, niveau en weergave sommen
+
+
+Puntentelling
+
+
+
+Gerelateerde Onderwerpen
+
+
+
+
+
+Uitslagen bijhouden
+
+
+Rekentips
+
+
+Prestatiebepaler
+
+
+Programmaopties
+
+
+
+
+
+===== TOPIC 3: Trekstralen =====
+
+
+Trekstralen
+
+
+
+
+
+
+
+Je hebt één kans per trekstraal. Als je een doel mist, verlies je de trekstraal.
+
+
+Je krijgt 100 punten voor elk stuk vuilnis dat je hebt verzameld.
+
+
+Als je achter elkaar vijf stukken vuilnis hebt verzameld, krijg je 1000 bonuspunten.
+
+
+Als je trekstralen op zijn voordat al het vuilnis is verzameld, moet je meer sommen oplossen.
+
+
+
+
+===== TOPIC 4: Vuilnis Vernietigen rekentips =====
+
+
+Rekentips
+
+
+Je kunt bij een som hulp krijgen door in het Help-menu 
+rekentips
+ te selecteren. Je ziet dan een venster met een bruikbare tip om de som op te lossen. (Na twee foute antwoorden verschijnt de rekentip automatisch).
+
+
+
+
+
+
+Klik op de knop Laat zien om de oplossing van de som te zien.
+
+
+Klik op OK of druk op Enter om het venster te sluiten.
+
+
+
+
+===== TOPIC 5: Uitslagen bijhouden Popop =====
+
+
+Uitslagen bijhouden
+
+
+De optie 
+Uitslagen bijhouden
+ houdt al je scores bij wanneer je deze module speelt als een 
+individuele activiteit
+ in plaats van als een onderdeel van een opdracht. Kies 
+Uitslagen bijhouden
+ in het menu Bestand om deze optie aan of uit te zetten.
+
+Als je een opdracht uitvoert, worden je topscores bewaard. Kies 
+Persoonlijk record
+ in het menu Bestand om ze te bekijken.
+
+
+
+
+===== TOPIC 6: Prestatiebepaler Popup =====
+
+
+Prestatiebepaler
+
+
+Wanneer je deze module speelt als een 
+individuele activiteit
+ en niet als een onderdeel van een opdracht, kun je de 
+Prestatiebepaler
+ gebruiken om automatisch de moeilijksheidsgraad te laten instellen op basis van de resultaten.
+
+
+
+
+===== TOPIC 7: Onderwerp, Niveau en weergave sommen =====
+
+
+Onderwerp, Niveau en weergave sommen
+
+
+Je kunt het onderwerp, niveau en de weergave van de sommen op elk gewenst moment veranderen. Zie voor de details 
+Instellen programmaopties.
+.
+
+
+
+
+===== TOPIC 8: Getallen Recyclen =====
+
+
+Het spel Getallen Recyclen
+
+
+Help Blasternaut het vuilnis om te zetten naar brandstof door sommen op te lossen.
+
+
+
+
+
+
+Beweeg getallen en rekensymbolen naar beneden om de sommen in het Sommenscherm kloppend te maken. De tanks worden zo steeds voller.
+
+
+
+Als een getal in de ruimte onder de sommen terecht komt, kun je het getal opnieuw gebruiken. Zakt het verder naar beneden, dan wordt het vernietigd en kun je het niet meer gebruiken.
+
+
+
+
+Klik op de onderstaande plaatjes voor meer informatie.
+
+
+
+ Het gebruik van de muis in Getallen Recyclen
+
+
+
+
+ Het gebruik van het toetsenbord in Getallen Recyclen
+
+
+
+Het scherm Getallen Recyclen
+
+
+Klik en ontdek het scherm van Getallen Recyclen.
+
+
+
+
+
+Overige mogelijkheden bij Getallen Recyclen
+
+
+Rekentips
+
+
+Ongedaan maken
+
+
+Laat zien
+
+
+Herstarten huidig spel
+
+
+Herstarten nieuw spel
+
+
+
+
+
+Geen sommen meer
+
+
+Uitslagen bijhouden
+
+
+Prestatiebepaler
+
+
+Onderwerp en niveau
+
+
+Puntentelling
+
+
+
+Gerelateerde onderwerpen
+
+
+Uitslagen bijhouden
+
+
+Prestatiebepaler
+
+
+Rekentips
+
+
+Instellen programmaopties
+
+
+
+
+
+===== TOPIC 9: Onderwerp en Niveau =====
+
+
+Onderwerp en Niveau
+
+
+Je kunt het onderwerp en niveau voor het begin van een ronde veranderen. Zie 
+Instellen programmaopties.
+
+
+
+
+
+===== TOPIC 10: Getallen Recyclen rekentips =====
+
+
+Rekentips
+
+
+Voordat je begint, kun je in het Help-menu 
+Rekentips
+ kiezen om vijf mogelijke sommen te bekijken. Maar als je al begonnen bent met recyclen, kun je pas bij het begin van de volgende ronde rekentips opvragen.
+
+
+
+
+===== TOPIC 11: Ongedaan maken =====
+
+
+Ongedaan maken
+
+
+Druk op 
+PIJLTJE OMHOOG
+ of kies 
+Ongedaan maken
+ in het menu Opties om het laatste wat je gedaan hebt ongedaan te maken.
+
+
+
+
+
+===== TOPIC 12: Laat zien =====
+
+
+Laat zien
+
+
+Kies 
+Laat zien
+ in het Help-menu om te zien hoe het spel Getallen Recyclen werkt.
+
+
+
+
+===== TOPIC 13: Herstarten huidig spel =====
+
+
+Herstarten huidig spel
+
+
+Selecteer 
+Herstarten huidig spel
+ in het menu Opties als je een som niet kunt oplossen en die opnieuw wilt proberen.
+
+
+
+
+===== TOPIC 14: Herstarten nieuw spel =====
+
+
+Herstarten nieuw spel
+
+
+Kies 
+Herstarten nieuw spel
+ in het menu Opties als je een som niet kunt oplossen en je een nieuwe som wilt proberen.
+
+
+
+
+===== TOPIC 15: Geen sommen meer =====
+
+
+Geen sommen meer
+
+
+Als er geen sommen meer zijn, wordt dat op het scherm gemeld.
+
+
+
+
+===== TOPIC 16: recyclen muis =====
+
+
+
+
+Het gebruik van de muis bij Getallen Recyclen
+
+
+
+
+
+
+
+Als je Blasternaut naar een andere kolom wilt laten lopen, klik je op de knop die daarboven staat.
+
+
+Om een getal of rekensymbool te laten zakken, klik je nogmaals op de knop.
+
+
+
+Of
+ dubbelklik om Blasternaut te bewegen 
+en
+ tevens een getal of rekensymbool naar beneden te duwen.
+
+
+Klik op OK als je denkt dat de som in het Sommenvenster (het venster vlak onder de kolommen) klopt.
+
+
+Als de som inderdaad klopt, wordt de getallen omgezet naar brandstof.
+
+
+
+
+===== TOPIC 17: recyclen toetsenbord =====
+
+
+
+
+Het gebruik van het toetsenbord in Getallen Recyclen
+
+
+
+
+
+
+
+Om Blasternaut te bewegen, druk je op het 
+PIJLTJE NAAR LINKS 
+of het  
+PIJLTJE NAAR RECHTS
+.
+
+
+Om een getal of rekensymbool te aten zakken, druk je op het 
+PIJLTJE NAAR BENEDEN
+.
+
+
+Druk op 
+ENTER
+ als een som in het Sommenvenster juist is (het venster onder de kolommen).
+
+
+Als de som klopt, worden de getallen omgezet in brandstof.
+
+
+
+
+===== TOPIC 18: brandstofmeter =====
+
+
+Brandstofmeter
+
+
+De brandstofmeter zal meer brandstof aangeven naarmate er meer sommen goed zijn en in brandstof zijn omgezet.
+
+Vijf juiste sommen zijn nodig om een tank te vullen (ieder streepje op de brandstofmeter stelt een tank voor). Bij een grote opdracht moet je in totaal vijf tanks vullen (25 sommen). Bij een kleine opdracht moet je drie tanks vullen (15 sommen).
+
+
+
+
+===== TOPIC 19: kolom =====
+
+
+Kolom
+
+
+Duw de getallen of rekensymbolen in deze kolom naar beneden om in het Sommenvenster een juiste som te maken.
+
+
+
+
+===== TOPIC 20: kolomknop =====
+
+
+Kolomknop
+
+
+
+
+
+
+
+Klik op deze knop (of gebruik 
+PIJLTJE NAAR LINKS 
+of
+ PIJLTJE NAAR RECHTS
+) om Blasternaut naar de kolom te bewegen waar je een getal of rekensymbool naar beneden wilt duwen.
+
+
+Klik nogmaals op deze knop (of gebruik 
+PIJLTJE NAAR BENEDEN
+) om het getal of rekensymbool in deze kolom naar beneden te duwen.
+
+
+
+Of
+ dubbelklik op deze knop om Blasternaut naar de kolom te bewegen 
+en
+ het getal of rekensymbool naar beneden te duwen.
+
+
+
+
+Door getallen en rekensymbolen naar beneden te duwen, maak je de sommen in het Sommenvenster.  
+
+
+
+
+===== TOPIC 21: OK-knop =====
+
+
+OK-knop
+
+
+Klik op deze knop (of druk op 
+ENTER
+) als de som in het Sommenvenster juist is. Indien de som inderdaad juist is, worden de getallen omgezet in brandstof.
+
+
+
+
+===== TOPIC 22: nr Blasternaut =====
+
+
+Blasternaut
+
+
+Beweeg Blasternaut naar de kolom waar je een getal of rekensymbool naar beneden wilt duwen.
+
+ Klik op de knop boven de kolom waar je hem naar toe wilt bewegen.
+
+ Of gebruik 
+PIJLTJE NAAR LINKS 
+of
+ PIJLTJE NAAR RECHTS
+ om hem naar een andere kolom te laten lopen.
+
+
+
+
+===== TOPIC 23: Sommenvenster =====
+
+
+Sommenvenster
+
+
+Beweeg getallen en rekensymbolen naar dit venster om de som kloppend te maken.
+
+Als de som kloppend is, klik je op OK of druk je op 
+ENTER
+. Als de som juist is, wordt deze omgezet in brandstof.
+
+
+
+
+===== TOPIC 24: Recycle-venster =====
+
+
+Recycle-venster
+
+
+Getallen en rekensymbolen in dit venster worden weer boven aan de kolommen geplaatst.
+
+
+
+
+===== TOPIC 25: Vernietig-venster =====
+
+
+Vernietig-venster
+
+
+Getallen en symbolen in dit venster worden vernietigd.
+
+
+
+
+===== TOPIC 26: Puntentelling Getallen Recyclen =====
+
+
+Puntentelling Getallen Recyclen
+
+
+
+
+
+
+
+1000 punten krijg je voor elke ronde van vijf sommen. Vijf sommen recyclen is genoeg om één brandstof tank te vullen.
+
+
+
+
+
+In een kort spel speel je drie ronden. In een lang spel speel je vijf ronden.
+
+
+
+
+Als je Getallen Recyclen speelt als een 
+individuele activiteit
+ en niet als onderdeel van een opdracht, verschijnt er een scorebord aan het eind van het spel.
+
+
+
+
+===== TOPIC 27: Het spel Grotten Zoeken =====
+
+
+Het spel Grotten Zoeken
+
+
+Help Blasternaut het Vuilnismonster uit de grot jagen door getallen te maken zodat hij door de openingen kan.
+
+
+
+
+
+
+Om Blasternaut door een opening te laten vliegen, moet het getal op zijn ruimtepak liggen tussen de getallen aan weerszijden van de opening.
+
+
+
+Het getal op Blasternauts ruimtepak verandert als hij in aanraking komt met de waterdruppels. Elke waterdruppel bevat een rekensymbool en een getal.
+
+
+
+Als je Blasternaut door een opening wilt laten vliegen met een verkeerd getal op zijn ruimtepak valt hij en verlies je punten.
+
+
+
+Blasternaut moet de beesten ontwijken in de grot, anders valt hij naar een lager liggend platform! Zie ook 
+Beesten ontwijken in Grotten Zoeken
+.
+
+
+
+
+
+Het scherm Grotten Zoeken
+
+
+Klik en onderzoek het onderstaande scherm van Grotten Zoeken.
+
+
+
+
+
+Overige mogelijkheden bij Grotten Zoeken
+
+
+Blasternaut bewegen
+
+
+Waterdruppels
+
+
+Edelstenen
+
+
+Getallimieten
+
+
+Rekentips
+
+
+Uitslagen bijhouden
+
+
+Prestatiebepaler
+
+
+Onderwerp en niveau
+
+
+Puntentelling
+
+
+
+Gerelateerde onderwerpen
+
+
+Beesten ontwijken in Grotten Zoeken
+
+
+Rekentips
+
+
+
+
+
+Uitslagen bijhouden
+
+
+Prestatiebepaler
+
+
+Instellen programmaopties
+
+
+
+
+
+===== TOPIC 28: Blasternaut bewegen =====
+
+
+Blasternaut bewegen
+
+
+
+
+
+
+
+Beweeg de muis om Blasternaut naar links en naar rechts te bewegen.
+
+
+Druk op de linker muisknop om Blasternaut te laten vliegen. Laat de knop los om hem te laten landen.
+
+
+Om goed te kunnen sturen houd je de muiswijzer in de buurt van Blasternaut.
+
+
+
+
+===== TOPIC 29: Waterdruppels =====
+
+
+Waterdruppels
+
+
+Als Blasternaut in aanraking komt met een waterdruppel, verandert het getal op zijn ruimtepak. Zorg ervoor dat dit getal zo groot is dat Blasternaut door de opening kan. Als je door een opening gaat, verdien je punten.
+
+Waterdruppels kunnen ook opeens vallen. Ontwijk waterdruppels die zijn ruggetal veranderen in een onbruikbaar getal.
+
+
+
+
+===== TOPIC 30: Edelstenen =====
+
+
+Edelstenen
+
+
+Je krijgt bonuspunten als je de edelstenen in de grot opraapt.
+
+
+
+
+===== TOPIC 31: Getal-limieten =====
+
+
+Getal-limieten
+
+
+Het getal op Blasternauts ruimtepak zal 
+nooit:
+
+
+
+
+
+
+
+groter worden dan 999.
+
+
+minder dan 0 worden op niveau 1- 3 of kleiner dan -99 worden op niveau 4-6.
+
+
+worden gedeeld door een getal waardoor de deling niet op een geheel getal uitkomt.
+
+
+
+
+===== TOPIC 32: Grotten Zoeken rekentips =====
+
+
+Rekentips
+
+
+Na twee foute antwoorden verschijnt er automatisch een 
+Rekentip
+ onder aan het scherm.
+
+
+
+
+===== TOPIC 33: Beesten ontwijken in Grotten Zoeken =====
+
+
+Beesten ontwijken in Grotten Zoeken
+
+
+Blasternaut moet de beesten in de grot ontwijken zodat hij niet naar een lager platform valt. Bescherm Blasternaut door voorwerpen uit de schatkist te pakken.
+
+
+
+
+
+
+Om de schatkist te openen, beweeg je Blasternaut naar de schatkist toe. Een venster met een som van het geselecteerde onderwerp en niveau verschijnt.
+
+
+Vul het juiste antwoord in en druk op 
+ENTER
+.
+
+
+Eén voorwerp uit de schatkist verschijnt dan onder in het scherm.
+
+
+Je kunt de schatkist net zolang openen totdat de schatkist leeg is.
+
+
+
+
+Met elk voorwerp kun je je tegen een beest beschermen. De volgende voorwerpen werken tegen de volgende beesten:
+
+insektenverdelger
+insekt
+zaklantaarn
+
+vleermuis
+schaar
+
+
+spinneweb
+hamer
+
+
+rotsblok
+
+
+Gerelateerde onderwerpen
+
+
+Het spel Grotten Zoeken
+
+
+
+
+
+===== TOPIC 34: goede opening =====
+
+
+Het getal op Blasternauts ruimtepak laat hem door de opening gaan, omdat dit ligt tussen de getallen aan weerszijden van de opening.
+
+
+
+
+===== TOPIC 35: verkeerde opening =====
+
+
+Blasternaut kan niet door deze opening omdat het getal op zijn ruimtepak niet ligt tussen de getallen aan weerszijden van de opening.
+
+Laat Blasternaut een waterdruppel aanraken om zijn getal te veranderen.
+
+
+
+
+===== TOPIC 36: opening getallen =====
+
+
+Kijk naar de getallen aan elke zijde van de opening. Kan Blasternauts getal er tussendoor?
+
+
+
+
+===== TOPIC 37: cr Blasternaut =====
+
+
+Blasternaut beweegt naar links en rechts als je de muis gebruikt. Om hem te laten vliegen, druk je op de linker muisknop. Laat deze los om hem te laten zakken.
+
+
+
+
+===== TOPIC 38: ruimtepaknummer =====
+
+
+Controleer of Blasternauts getal op zijn ruimtepak tussen de getallen aan weerszijden van de opening ligt.
+
+Blasternauts getal verandert wanneer hij een waterdruppel aanraakt.
+
+
+
+
+===== TOPIC 39: druppel =====
+
+
+Wanneer een waterdruppel Blasternaut raakt, verandert het getal op zijn ruimtepak.
+
+Nieuwe druppels ontstaan regelmatig en vallen naar beneden.
+
+
+
+
+===== TOPIC 40: beest =====
+
+
+Dit is één van de beesten die Blasternaut naar een lager platform kunnen laten vallen.
+
+Gebruik de voorwerpen in de schatkist om Blasternaut te beschermen tegen de beesten.
+
+
+
+
+===== TOPIC 41: schatkist =====
+
+
+Voorwerpen uit de schatkist zullen Blasternaut beschermen tegen de beesten uit de grot.
+
+Om de schatkist te gebruiken
+
+
+
+
+
+beweeg je Blasternaut naast de schatkist. Een venster met een som verschijnt.
+
+
+Vul het juiste antwoord in en druk op 
+ENTER
+.
+
+
+Wanneer het antwoord goed is, verschijnt er onder in het scherm een voorwerp.
+
+
+Om meer voorwerpen te pakken, herhaal je bovenstaande stappen totdat er geen sommen meer verschijnen.
+
+
+Als Blasternaut in aanraking komt met een beest, dan beschermt het voorwerp hem éénmaal, om vervolgens te verdwijnen.
+
+
+
+
+De volgende voorwerpen beschermen tegen de volgende beesten:
+
+insektenverdelger
+insekt
+zaklantaarn
+
+vleermuis
+schaar
+
+
+spinneweb
+hamer
+
+
+rotsblok
+
+
+
+===== TOPIC 42: objecten =====
+
+
+Dit zijn een paar voorwerpen uit de schatkist. Deze beschermen Blasternaut tegen de beesten in de grot. Nadat een voorwerp is gebruikt, verdwijnt het.
+
+De volgende voorwerpen beschermen tegen de volgende beesten:
+
+insektenverdelger
+insekt
+zaklantaarn
+
+vleermuis
+schaar
+
+
+spinneweb
+hamer
+
+
+rotsblok
+
+
+
+===== TOPIC 43: rotsblok =====
+
+
+Dit rotsblok blokkeert de weg. Blasternaut moet:
+
+
+
+
+
+een andere opening nemen
+
+
+een hamer uit de schatkist gebruiken om het rotsblok kapot te slaan.
+
+
+
+
+Spinnewebben kunnen eveneens Blasternauts weg blokkeren. Hij kan dan de schaar uit de schatkist gebruiken om ze kapot te knippen.
+
+
+
+
+===== TOPIC 44: gz edelsteen =====
+
+
+Een edelsteen pakken levert 5000 bonuspunten op.
+
+
+
+
+===== TOPIC 45: Puntentelling Grotten Zoeken =====
+
+
+Puntentelling Grotten Zoeken
+
+
+
+
+
+
+
+500 punten krijg je als je door een opening gaat zonder een platform of een ander voorwerp te raken.
+
+
+
+
+
+100 tot 400 punten krijg je als je door een opening gaat en daarbij een platform of een ander voorwerp raakt.
+
+
+
+
+
+100 punten worden afgetrokken voor het gebruiken van een verkeerd getal.
+
+
+
+
+
+Je score komt nooit beneden de 100.
+
+
+
+
+
+Je krijgt 
+5000
+ bonuspunten per edelsteen die je in de grot verzamelt.
+
+
+
+
+Indien je Grotten Zoeken als een 
+individuele activiteit
+ speelt en niet als een onderdeel van een opdracht, verschijnt er een scorebord aan het eind van het spel.
+
+
+
+
+===== TOPIC 46: Sprongen Maken =====
+
+
+Het spel Sprongen Maken
+
+
+Help Blasternaut het ruimteschip in van het Vuilnismonster en bevrijd robot Spot door sommen op te lossen voordat de tijd om is!
+
+
+
+
+
+
+Een som verschijnt op het ruimteschip met verschillende antwoorden in de uitlaten.
+
+
+Vlieg Blasternaut het ruimteschip in via de uitlaat die het goede antwoord bevat.
+
+
+Zorg dat je het ruimteschip in gaat voordat de grote planeet aan de hemel is verduisterd.
+
+
+Ontwijk vuilnis en vuurballen van het ruimteschip.
+
+
+
+
+Na vijf sommen, goed of fout, speel je een Bonusronde en kun je punten verdienen door de edelstenen te verzamelen. Zie ook 
+Sprongen Maken Bonusronde
+.
+
+
+Het scherm Sprongen Maken
+
+
+Klik en onderzoek het onderstaande scherm Sprongen Maken.
+
+
+
+
+
+Overige mogelijkheden bij Sprongen Maken
+
+
+Blasternaut bewegen
+
+
+Ruimtepak
+
+
+Rekentips
+
+
+Uitslagen bijhouden
+
+
+Prestatiebepaler
+
+
+Onderwerp en Niveau
+
+
+Puntentelling
+
+
+
+
+
+
+Gerelateerde onderwerpen
+
+
+Bonusronde Sprongen Maken
+
+
+Rekentips
+
+
+Uitslagen bijhouden
+
+
+Prestatiebepaler
+
+
+Instellen programmaopties
+
+
+
+
+
+===== TOPIC 47: Sprongen Maken rekentips =====
+
+
+Rekentips
+
+
+Je kunt hulp voor een som krijgen door 
+Rekentips
+ te selecteren in het menu Help. Een venster verschijnt met een handige tip voor de oplossing van het probleem.
+
+
+
+
+
+
+Klik op de knop Laat zien om de oplossing van de rekentip te zien.
+
+
+Klik op OK of druk op 
+ENTER
+ om het venster te sluiten.
+
+
+
+
+===== TOPIC 48: Sprongen Maken ruimtepakken =====
+
+
+Sprongen Maken Ruimtepakken
+
+
+Als je een verkeerd antwoord kiest of als je tijd op is, verlies je een ruimtepak (onder in het scherm). Verlies je ze alle tien, dan is het spel afgelopen.
+
+Je kunt ruimtepakken verdienen (maximaal tien) wanneer je genoeg punten scoort. Zie ook 
+puntentelling
+.
+
+
+
+
+===== TOPIC 49: Sprongen Maken bonusronde =====
+
+
+Bonusronde Sprongen Maken
+
+
+Na een serie van vijf sommen, goed of fout, krijg je de kans om bonuspunten te verdienen.
+
+
+
+
+
+
+Edelstenen verschijnen op het scherm.
+
+
+Vlieg Blasternaut naar de edelstenen om deze te verzamelen voordat de grote planeet is verduisterd.
+
+
+Ontwijk het vuilnis en de vuurballen van het ruimteschip.
+
+
+
+
+
+Het scherm Bonusronde Sprongen Maken
+
+
+Klik en onderzoek het onderstaande scherm Bonusronde Sprongen Maken.
+
+
+
+
+
+Andere mogelijkheden voor de Bonusronde
+
+
+Blasternaut bewegen
+
+
+Puntentelling bonusronde
+
+
+
+Gerelateerde onderwerpen
+
+
+Het spel Sprongen Maken
+
+
+
+
+
+===== TOPIC 50: Puntentelling Sprongen Maken bonusronde =====
+
+
+Puntentelling bonusronde
+
+
+
+
+
+
+
+100 tot 300 punten krijg je voor elke edelsteen die je verzamelt in de bonusronde.
+
+
+
+Je krijgt een nieuwe ruimtepak voor elke 1000 punten, tot een maximum van 10 pakken. Onder in het scherm zie je hoeveel ruimtepakken je hebt. (Maximaal 5 voor een kleine opdracht.)
+
+
+
+
+===== TOPIC 51: grote planeet =====
+
+
+De grote planeet wordt langzaam verduisterd. Je tijd is om als de planeet volledig is verduisterd.
+
+
+
+
+===== TOPIC 52: SM som =====
+
+
+Bekijk de som. Welke van de vier antwoorden is goed?
+
+
+
+
+===== TOPIC 53: SM antwoord =====
+
+
+Kies één van de getallen boven de uitlaten als het juiste antwoord op de som op het ruimteschip.
+
+
+
+
+===== TOPIC 54: SM uitlaat =====
+
+
+Vlieg Blasternaut de uitlaat in die het juiste antwoord op de som bevat.
+
+Je verdient punten door hem in de juiste uitlaat te laten vliegen. Je verliest een ruimtepak door hem een verkeerde uitlaat te laten binnenvliegen.
+
+
+
+
+===== TOPIC 55: SM Blasternaut =====
+
+
+Vlieg Blasternaut de juiste uitlaat in.
+
+Blasternaut beweegt naar links of rechts als je de muis beweegt. Om hem te laten vliegen, druk je op de linker muisknop. Laat de knop los om hem te laten zakken.
+
+
+
+
+===== TOPIC 56: SM Bonus =====
+
+
+Vlieg Blasternaut naar de edelstenen om bonuspunten te verdienen.
+
+Blasternaut beweegt naar links of rechts als  je de muis beweegt. Om hem te laten vliegen, druk je op de linker muisknop. Laat deze los om hem te laten zakken.
+
+
+
+
+===== TOPIC 57: SM Vuilnis =====
+
+
+Ontwijk het vuilnis. Indien Blasternaut het vuilnis aanraakt, valt hij naar beneden. Het duurt even voordat hij weer bijkomt.
+
+
+
+
+===== TOPIC 58: SM Vuurbal =====
+
+
+Ontwijk de vuurballen die het Vuilnismonster op je afvuurt. Deze zullen Blasternaut alleen maar ophouden.
+
+
+
+
+===== TOPIC 59: SM Ruimtepak =====
+
+
+Onder in het scherm zie je hoeveel ruimtepakken Blasternaut nog over heeft.
+
+Tijdens een normale ronde verlies je een ruimtepak als Blasternaut niet op tijd een uitlaat in vliegt of als hij een verkeerde uitlaat invliegt.
+
+Voor elke 1000 punten krijg je een ruimtepak, tot een maximum van 10 (of 5 voor een kleine opdracht).
+
+Indien al je ruimtepakken op zijn, is het spel afgelopen.
+
+
+
+
+===== TOPIC 60: SM Edelsteen =====
+
+
+Help Blasternaut met het verzamelen van de edelstenen om 100 tot 300 bonuspunten te verdienen. Verzamel zoveel mogelijk edelstenen voordat je tijd om is.
+
+
+
+
+===== TOPIC 61: Puntentelling Sprongen Maken =====
+
+
+Puntentelling Sprongen Maken
+
+
+
+
+
+
+
+Je krijgt 200 punten voor elk juist antwoord.
+
+
+
+
+
+Je krijgt een nieuwe ruimtepak voor elke 1000 punten, tot een maximum van 10. Onder in het scherm zie je hoeveel ruimtepakken je hebt. (Maximaal 5 voor een kleine opdracht.)
+
+
+
+
+
+Je verliest een ruimtepak als je een verkeerde uitlaat kiest of als je tijd om is.
+
+
+
+
+
+100 tot 300 bonuspunten kun je verdienen voor elke edelsteen die je verzamelt in de bonusronde.
+
+
+
+
+Indien je Sprongen Maken als een 
+individuele activiteit
+ speelt en niet als onderdeel van een opdracht, verschijnt er een scorebord aan het eind van het spel.
+
+
+
+
+===== TOPIC 62: Uitslagen bijhouden =====
+
+
+Uitslagen bijhouden
+
+
+Je kunt de uitslagen bijhouden van de verschillende individuele activiteiten. Deze uitslagen kunnen dan worden bekeken en eventueel worden afgedrukt. (Bij een opdracht worden je topscores bijgehouden via de optie Persoonlijk record.) Selecteer hiertoe 
+Persoonlijk record
+ in het menu Bestand.
+
+Selecteer 
+Uitslagen bijhouden
+ in het menu Bestand om het bijhouden van uitslagen aan of uit te zetten. Een vinkje ernaast betekent dat de optie is gekozen.
+
+
+
+
+Uitslagen worden bijgehouden in een bestand met als naam de naam van de leerling. Maximaal kunnen er 100 uitslagen worden bijgehouden (de laatste 100 uitslagen worden bewaard).
+
+Om je uitslagen te bekijken:
+
+
+
+
+
+Selecteer 
+Uitslagen bekijken
+ in het menu Bestand. De uitslagen verschijnen op het scherm.
+
+
+Selecteer een onderwerp en niveau in de menu's Onderwerp en Niveau. De score wordt grafisch weergegeven.
+
+
+Sluit het scherm Uitslagen bekijken door 
+Einde
+ in het menu Bestand te selecteren.
+
+
+
+
+Om je uitslagen af te drukken:
+
+
+
+
+
+Open de uitslagen die je wilt afdrukken in het venster Uitslagen bekijken.
+
+
+Selecteer 
+Afdrukken
+ in het menu Bestand van het scherm Uitslagen bekijken. Het venster 
+Lettertype selecteren
+ verschijnt.
+
+
+
+
+
+Gerelateerde onderwerpen
+
+
+Lettertype selecteren
+
+
+
+
+
+===== TOPIC 63: Prestatiebepaler =====
+
+
+Prestatiebepaler
+
+
+De Prestatiebepaler stelt automatisch de moeilijkheidsgraad in van een 
+individuele activiteit
+ op basis van je prestaties.
+
+Om de Prestatiebepaler te activeren:
+
+
+
+
+
+Selecteer één van de vier activiteiten in het menu Activiteiten.
+
+
+Selecteer 
+Prestatiebepaler
+ in het menu Bestand. Een nieuw venster verschijnt.
+
+
+Vul het percentage in dat bereikt moet worden om het niveau te verhogen. Standaard is 90%.
+
+
+Vul het percentage in waaronder het niveau zal dalen. Standaard is 50%.
+
+
+Kruis het Aan-hokje aan en druk dan op 
+ENTER
+ of klik op OK.
+
+
+
+
+Prestatiebepaler past nu automatisch het niveau aan als op de knop Nog een keer wordt geklikt aan het eind van de activiteit.
+
+Om de Prestatiebepaler uit te zetten:
+
+
+
+
+
+Selecteer 
+Prestatiebepaler
+ in het menu Bestand.
+
+
+Kruis het Uit-hokje aan.
+
+
+Druk op 
+ENTER
+ of klik op OK.
+
+
+
+
+Prestatiebepaler kan op elk moment tijdens een activiteit worden aan- of uitgezet. Voor het beste resultaat moet de Prestatiebepaler aan het begin van een activiteit worden aangezet.
+
+
+
+
+===== TOPIC 64: Sommenmaker =====
+
+
+De Sommenmaker
+
+
+Je kunt de Sommenmaker gebruiken om op een gemakkelijke manier je eigen sommenverzamelingen aan te leggen. Elk bestand dat je maakt, bevat sommen voor elk onderwerp en niveau.
+
+
+
+
+
+
+Om de Sommenmaker te activeren, kies je 
+Sommenmaker
+ in het menu Bestand. Het venster van de Sommenmaker verschijnt.
+
+
+
+Hulp voor de Sommenmaker kun je krijgen door op 
+Help
+ te klikken in het Help-menu van de Sommenmaker.
+
+
+
+
+===== TOPIC 65: Rekentips =====
+
+
+Rekentips
+
+
+Rekentips kunnen bij elke activiteit worden opgevraagd.
+
+
+Vuilnis Vernietigen
+
+
+
+
+
+
+
+Selecteer 
+Rekentips
+ in het Help-menu. Een venster verschijnt met een rekentip voor de huidige som. (Een rekentip verschijnt ook automatisch na twee verkeerde antwoorden).
+
+
+Klik op de knop Laat zien om de rekentip te bekijken.
+
+
+Klik op OK of druk op 
+ENTER
+ om het venster te sluiten.
+
+
+
+
+Voor optel- en aftreksommen voor getallen tot 25 verschijnt de rekentip als een Getallijn.
+
+
+Getallen Recyclen
+
+
+
+
+
+
+
+Kies voor je begint 
+Rekentips
+ in het Help-menu.
+
+
+Vijf sommen in de recycler worden opgelicht, elk in een andere kleur.
+
+
+de kleuren verdwijnen als je begint met recyclen. Rekentips zijn dan tot het begin van de volgende ronde niet beschikbaar.
+
+
+
+
+
+Grotten Zoeken
+
+
+
+
+
+
+
+Als je Blasternaut twee keer achter elkaar door een verkeerde opening stuurt, verschijnt er automatisch een rekentip onder in het scherm.
+
+
+
+
+
+Sprongen Maken
+
+
+
+
+
+
+
+Selecteer 
+Rekentips
+ in het Help-menu. Een venster verschijnt met een rekentip voor de huidige som.
+
+
+Klik op de knop Laat zien om de rekentip automatisch in te vullen.
+
+
+Klik op OK of druk op 
+ENTER
+ om het venster te sluiten.
+
+
+
+
+Voor optel- en aftreksommen voor getallen tot de 25 verschijnt de rekentip als een Getallijn.
+
+
+
+
+===== TOPIC 66: Problemen oplossen =====
+
+
+Problemen oplossen
+
+
+Selecteer een van de onderstaande problemen voor meer informatie.
+
+
+Indien er geen geluid klinkt...
+
+
+Wanneer het programma traag is...
+
+
+Indien er niet genoeg geheugen is...
+
+
+Wanneer tekst overlapt op afdrukken...
+
+
+Wanneer er problemen zijn met de schermweergave...
+
+
+Aanpassen schermgrootte...
+
+
+Opmerking voor Getallen Recyclen...
+
+
+
+
+
+===== TOPIC 67: Probleem 1 =====
+
+
+Indien er geen geluid klinkt:
+
+
+Controleer de geluidsinstellingen in het Configuratiescherm van Windows om te zien of de juiste geluidskaart wordt aangegeven. Zie het hoofdstuk over geluid in je Windows-handboek voor meer informatie.
+
+Kijk of het stuurbestand voor het geluid wordt geladen, of het geluid in het menu Opties is aangezet en of het geluidsvolume goed staat ingesteld.
+
+
+
+
+===== TOPIC 68: Probleem 2 =====
+
+
+Wanneer het programma traag is:
+
+
+Sluit alle toepassingen voordat je 
+Zoeken naar robot Spot 
+start.
+
+Om de snelheid van het programma te verhogen, raden we aan SMARTDrive te gebruiken, een diskcache-programma van Windows en DOS 5.0 (en hoger). SMARTDrive is normaal gesproken actief onder Windows, tenzij je dit hebt uitgeschakeld. Zie voor meer informatie de Windows-handleiding.
+
+
+
+
+===== TOPIC 69: Probleem 3 =====
+
+
+Indien er niet genoeg geheugen is:
+
+
+Maak zoveel mogelijk geheugen vrij door andere Windows-toepassingen te sluiten. Kijk ook of je computer aan de minimale geheugeneisen voldoet.
+
+Zorg ervoor dat je Windows in de Enhanced mode draait. Voor meer informatie hieromtrent: zie de Windows-handleiding.
+
+
+
+
+===== TOPIC 70: Probleem 4 =====
+
+
+Wanneer tekst overlapt op afdrukken:
+
+
+Kies een kleiner lettertype nadat je op Afdrukken hebt geklikt.
+
+Zie het venster 
+Lettertype selecteren
+ voor meer informatie.
+
+
+
+
+===== TOPIC 71: Probleem 5 =====
+
+
+Wanneer er problemen zijn met de schermweergave:
+
+
+Selecteer VGA als scherm in het Windows Setup-programma (te bereiken via de programmagroep Hoofdgroep).
+
+
+
+
+===== TOPIC 72: Probleem 6 =====
+
+
+Aanpassen schermgrootte:
+
+
+Zie het Windows Setup-programma (te bereiken via de programmagroep Hoofdgroep).
+
+
+
+
+===== TOPIC 73: Probleem 7 =====
+
+
+Notitie voor Getallen Recyclen:
+
+
+Als je bezig bent met een opdracht en je je opdracht wilt bewaren terwijl je midden in een ronde zit, kun je beter wachten tot al de punten bij je score zijn opgeteld voordat je 
+Einde
+ selecteert in het menu Bestand.
+
+
+
+
+===== TOPIC 74: Welkom =====
+
+
+Welkom bij Zoeken naar robot Spot!
+
+
+Oh, nee! Het gemene Vuilnismonster heeft robot Spot ontvoerd naar en verre planeet en de ruimte vervuild met troep. Blasternaut maakt zich op voor een reddingsopdracht om zijn trouwe kameraadje te bevrijden. Hij heeft jouw hulp nodig.
+
+Klim aan boord voor vier kosmische activiteiten die je rekencapaciteiten naar ongekende hoogte zullen leiden en breng Blasternaut oog in oog met het Vuilnismonster!
+
+
+Zoeken naar robot Spot
+ combineert ontspanning en didactiek. Het programma bevat onder meer:
+
+
+
+
+
+Nieuwe spelletjes waarin de laatste pedagogische technieken voor rekenonderwijs zijn toegepast door activiteiten als getalpatronen, schatten en hoofdrekenen.
+
+
+
+Activiteiten omtrent probleemoplossende strategieën, zoals uitkomsten voorspellen, regels toepassen, beslissingen nemen, oorzaak en gevolg waarnemen, patroonherkenning en risicos nemen.
+
+
+
+Zes moeilijkheidsgraden die het programma geschikt maken voor leerlingen van groep 3 tot 8, zowel op school als voor thuis.
+
+
+
+
+
+
+Een groot aantal onderwerpen zoals, getalpatronen, optellen, aftrekken, schatten, vermenigvuldiging, delen, breuken, decimalen, procenten en herhalingsoefening.
+
+
+
+Meer dan 50.000 mogelijke sommen.
+
+
+
+Een 
+Sommenmaker
+ waarmee je je eigen sommen kunt maken om in het programma te gebruiken.
+
+
+
+Een optie 
+uitslagen bijhouden
+ waarmee men de voortgang van een leerling kan volgen.
+
+
+
+Een 
+Prestatiebepaler
+ die automatisch het niveau aanpast aan de hand van de resultaten van een leerling.
+
+
+
+
+
+
+
+Rekentips
+ met bruikbare ideeën om sommen op te lossen. (Tips zijn alleen voorhanden voor de meegeleverde sommenverzamelingen).
+
+
+
+Spannende geluidseffecten, nieuwe grafieken en een onderhoudend verhaal!
+
+
+
+
+===== TOPIC 75: Aanmelden =====
+
+
+Aanmelden
+
+
+Om 
+Zoeken naar robot Spot
+ te starten,
+
+
+
+
+
+Dubbelklik op het pictogram van 
+Zoeken naar Robot Spot
+  in de programmagroep Rekenavonturen.
+
+
+
+
+Een venster om je naam in te vullen verschijnt.
+
+
+
+
+
+Typ je naam (maximaal 20 letters).
+
+
+Druk op 
+ENTER
+ of klik op OK. Je opdracht zal dan beginnen.
+
+
+
+
+Om de introductie over te slaan, druk je op een willekeurige toets of klik je met de muisknop.
+
+
+
+
+===== TOPIC 76: Instellen van programmaopties =====
+
+
+Instellen van programmaopties
+
+
+Je kunt in de diverse menu's de gewenste programmaopties instellen. Eénmaal ingesteld worden ze als standaardwaarde ingesteld voor de volgende keer.
+
+Een gemarkeerde optie betekent dat de optie geldig is.
+
+
+
+
+
+
+Kies een rekenonderwerp en niveau in de menu's Onderwerp en Niveau.
+
+
+
+Kies een andere sommenverzameling, inclusief de zelfgemaakte sommen met 
+Sommenmaker
+, door in menu Bestand  
+Nieuwe sommen
+ te selecteren.
+
+
+
+Kies hoe de sommen moeten worden weergegeven, horizontaal of verticaal of gemengd, door 
+Weergave sommen
+ te selecteren in het menu Opties.
+
+
+
+Kies andere mogelijkheden uit het menu Opties, zoals de volgorde van de sommen, welk onderdeel van de som moet worden opgelost en of de getallen van links naar rechts ingevoerd moeten worden.
+
+
+
+
+
+
+Kies de 
+activiteit
+ die je wilt spelen of speel ze allemaal door een 
+opdracht
+ te kiezen in het menu Activiteiten. Je kunt kiezen tussen een grote opdracht of een kleine.
+
+
+
+Doe het geluid aan of uit door deze optie te selecteren in het menu Opties. De overgangen tussen de activiteiten (animaties) kunnen ook aan- of uitgezet worden door Overgangen te selecteren in het menu Opties.
+
+
+
+
+Zie het onderdeel 
+Menu's
+ voor meer informatie over de diverse programmaopties.
+
+
+Gerelateerde onderwerpen
+
+
+Menu's
+
+
+Je weg vinden in het programma
+
+
+Bestand openen
+
+
+
+
+
+===== TOPIC 77: Je weg vinden in het programma =====
+
+
+Je weg vinden in het programma
+
+
+Kies uit de onderstaande onderwerpen:
+
+
+
+Het gebruik van het toetsenbord
+
+
+
+
+
+Een keuze maken uit de menu's
+
+
+Het scherm
+
+
+
+
+
+
+
+Het gebruik van de muis
+
+
+
+
+
+Termen
+
+
+Een keuze maken uit de menu's
+
+
+Het scherm
+
+
+
+
+
+
+Gerelateerde onderwerpen
+
+
+Menu's
+
+
+Instellen programmaopties
+
+
+
+
+
+===== TOPIC 78: Toetsenbord menus =====
+
+
+
+
+Een keuze maken uit de menu's
+
+
+
+
+
+
+
+Om een menu te openen: druk tegelijkertijd op de 
+ALT-
+ toets en de onderstreepte letter in een menu.
+
+
+Als het menu verschijnt, moet je de 
+ALT
+-toets en de lettertoets loslaten.
+
+
+Kies met 
+PIJLTJE OMHOOG 
+of
+ PIJLTJE OMLAAG
+ de gewenste menuoptie en druk op 
+ENTER
+. (Of druk op de onderstreepte letter van de menuoptie.)
+
+
+
+
+===== TOPIC 79: Toetsenbord scherm =====
+
+
+
+
+Selecteren vanaf het scherm
+
+
+
+
+
+
+
+Als er keuzen op het scherm verschijnen, kun je de 
+TAB-toets
+ en de 
+PIJLTJES TOETSEN
+ gebruiken om je keuze te maken.
+
+
+Gebruik 
+ENTER
+ om op een OK knop te drukken. Gebruik 
+ESC
+ om op Annuleren te drukken.
+
+
+
+BACKSPACE
+ en 
+DELETE
+ kunnen worden gebruikt om ingevulde tekst te wissen.
+
+
+
+
+===== TOPIC 80: Termen =====
+
+
+
+
+Muistermen
+
+
+
+
+
+
+
+
+Klikken
+ - Druk op de linker muisknop en laat deze snel weer los.
+
+
+
+Dubbelklikken
+ - Druk twee keer snel achter elkaar op de linker muisknop zonder de muis te bewegen.
+
+
+
+Klikken en slepen
+ - Druk op de linker muisknop en houd deze ingedrukt terwijl je met de muis de cursor op het scherm beweegt. Laat de knop los op de plaats van bestemming.
+
+
+
+
+===== TOPIC 81: Muis menus =====
+
+
+
+
+Een keuze maken uit de menu's
+
+
+
+
+
+
+
+Klik op een menutitel. Het menu wordt geopend en blijft geopend totdat er een keuze wordt gemaakt of totdat er buiten het menu wordt geklikt.
+
+
+Klik op een menuoptie om deze te selecteren.
+
+
+
+
+===== TOPIC 82: Muis scherm =====
+
+
+
+
+Selecteren vanaf het scherm
+
+
+
+
+
+
+
+Als er opties of keuzen verschijnen op het scherm, kun je met de muis klikken op de gewenste keuze.
+
+
+Klik op OK om door te gaan.
+
+
+
+
+===== TOPIC 83: Menu's =====
+
+
+Menu's
+
+
+Menutitels staan boven in het scherm. Sommige menuonderdelen zijn alleen beschikbaar in het hoofdscherm of gedurende bepaalde activiteiten. Indien een menuoptie grijs is, kun je de optie niet selecteren.
+
+Indien een menuoptie is geselecteerd, dan is deze gemarkeerd.
+
+Selecteer de een van de menuopties hieronder voor meer informatie.
+
+
+
+
+
+
+
+===== TOPIC 84: Een opdracht of een individuele activiteit spelen =====
+
+
+Een opdracht of een individuele activiteit spelen
+
+
+De opdracht omvat vier afzonderlijke activiteiten om uiteindelijk Spot te bevrijden.
+
+Je kunt ook de afzonderlijke activiteiten (
+Vuilnis Vernietigen, Getallen Recyclen, Grotten Zoeken 
+of
+ Sprongen Maken
+) spelen door deze te selecteren in het menu Activiteiten.
+
+Om een opdracht te spelen:
+
+
+
+
+
+Kies 
+Zoeken naar robot Spot
+ in het menu Activiteiten. Een submenu verschijnt.
+
+
+Vanuit het submenu selecteer je de 
+Grote -
+ of de 
+Kleine opdracht.
+ Bij de Grote opdracht krijg je meer sommen op te lossen binnen elk van de vier activiteiten.
+
+
+Indien je het programma wilt verlaten tijdens een opdracht, krijg je de mogelijkheid om de opdracht te bewaren. De volgende keer krijg je dan de vraag of je met de opgeslagen opdracht verder wilt gaan.
+
+
+
+
+
+Als je binnen een opdracht opnieuw wilt beginnen, kies je gewoon opnieuw de opdracht in het menu Activiteiten.
+
+
+
+
+
+Overige opties
+
+
+Scorebord
+
+
+Diploma
+
+
+Grote opdracht versus Kleine opdracht
+
+
+Persoonlijk record
+
+
+
+Gerelateerde onderwerpen
+
+
+Het spel Vuilnis Vernietigen
+
+
+Het spel Getallen Recyclen
+
+
+Het spel Grotten Zoeken
+
+
+Het spel Sprongen Maken
+
+
+Uitslagen bijhouden
+
+
+Selecteren lettertype
+
+
+
+
+
+===== TOPIC 85: Scorebord =====
+
+
+Scorebord
+
+
+Indien je een afzonderlijke activiteit speelt, verschijnt er aan het eind van de activiteit een scorebord.
+
+Dit scorebord kun je desgewenst ook afdrukken. Het venster 
+Lettertype selecteren
+ verschijnt.
+
+
+
+
+===== TOPIC 86: Diploma =====
+
+
+Diploma
+
+
+Indien een opdracht wordt volbracht, verschijnt er een diploma.
+
+Dit diploma kan worden afgedrukt door op de knop Afdrukken diploma te klikken. Het venster 
+Lettertype selecteren
+ verschijnt.
+
+
+
+
+===== TOPIC 87: Persoonlijk record =====
+
+
+Persoonlijk record
+
+
+Indien je een opdracht speelt, kun je je persoonlijke records bekijken door 
+Persoonlijk record
+ te kiezen in het menu Bestand.
+
+
+
+
+===== TOPIC 88: Aantal sommen =====
+
+
+Bij een 
+Grote opdracht
+ doe je het volgende:
+
+
+
+
+
+Vuilnis Vernietigen - 25 stukken rotzooi verzamelen.
+
+
+Getallen Recyclen - 25 sommen recyclen.
+
+
+Grotten zoeken - 15 grotniveaus passeren.
+
+
+Sprongen Maken - 6 niveaus van elk 5 sommen oplossen (30 sommen in totaal).
+
+
+
+
+Bij een 
+Kleine opdracht
+ doe je het volgende:
+
+
+
+
+
+Vuilnis Vernietigen - 15 stukken rotzooi verzamelen.
+
+
+Getallen Recyclen - 15 sommen recyclen.
+
+
+Grotten zoeken - 7 grotniveaus passeren.
+
+
+Sprongen Maken - 3 niveaus van elk 5 sommen oplossen (15 sommen in totaal).
+
+
+
+
+===== TOPIC 89: Puntentelling Vuilnis Vernietigen =====
+
+
+Puntentelling Vuilnis Vernietigen
+
+
+
+
+
+
+
+Een trekstraal wordt toegekend voor elk goed antwoord. op de meter van de trekstralen rechts op het dashboard zie je je de score.
+
+
+
+100 punten voor elk stuk vuilnis dat je hebt verzameld. In het venster links op het dashboard kun je zien wat je hebt verzameld.
+
+
+
+
+Bonus:
+ 1000 punten voor het verzamelen van vijf stukken vuilnis achter elkaar.
+
+
+
+
+Indien Vuilnis Vernietigen als een 
+individuele activiteit
+ wordt gespeeld, verschijnt er een scorebord als het spel is afgelopen.
+
+
+
+
+===== TOPIC 90: Menu Bestand =====
+
+
+Menu Bestand
+
+
+Hier kun je een nieuwe leerling aanmelden, een aantal speciale programmaopties selecteren, de scores bekijken en het programma verlaten.
+
+
+
+
+===== TOPIC 91: Bestand Nieuwe leerling =====
+
+
+Nieuwe leerling
+
+
+Deze optie kies je om een nieuwe leerling aan te melden.
+
+
+
+
+===== TOPIC 92: Bestand Nieuwe sommen =====
+
+
+Nieuwe sommen
+
+
+Deze optie kies je als je de sommen wilt gebruiken die je in de 
+Sommenmaker
+ hebt gemaakt. Als je deze optie kiest, verschijnt het venster 
+Nieuwe gegevens
+.
+
+
+
+
+===== TOPIC 93: Bestand Sommenmaker =====
+
+
+Sommenmaker
+
+
+Selecteer deze optie om de 
+Sommenmaker
+ te gebruiken. Met de Sommenmaker kun je je eigen sommenverzamelingen aanleggen voor gebruik binnen dit programma.
+
+
+
+
+===== TOPIC 94: Bestand Prestatiebepaler =====
+
+
+Prestatiebepaler
+
+
+Selecteer deze optie om de 
+Prestatiebepaler
+ te gebruiken. Wanneer je een 
+individuele activiteit
+ speelt in plaats van een opdracht, kan de Prestatiebepaler de moeilijkheidsgraad aanpassen aan de hand van je resultaten.
+
+
+
+
+===== TOPIC 95: Bestand Uitslagen bijhouden =====
+
+
+Uitslagen bijhouden
+
+
+Selecteer deze optie om je uitslagen vast te leggen wanneer je een 
+individuele activiteit
+ speelt in plaats vaneen opdracht.
+
+
+
+
+===== TOPIC 96: Bestand Uitslagen bekijken =====
+
+
+Uitslagen bekijken
+
+
+
+Selecteer deze optie om je uitslagen te bekijken wanneer je een 
+individuele activiteit
+ speelt in plaats van een opdracht.
+
+
+Selecteer 
+Uitslagen bijhouden
+ om je uitslagen bij te houden van een individuele activiteit. Je beste resultaten van een opdracht vind je onder 
+Persoonlijk record
+.
+
+
+
+
+===== TOPIC 97: Bestand Persoonlijk record =====
+
+
+Persoonlijk record
+
+
+Hiermee krijg je een overzicht van je beste scores voor een 
+opdracht
+.
+
+
+
+
+===== TOPIC 98: Bestand Afsluiten =====
+
+
+Afsluiten
+
+
+Met deze optie verlaat je het programma.
+
+
+
+
+===== TOPIC 99: Menu Activiteiten =====
+
+
+Menu Activiteiten
+
+
+Uit dit menu kun je de activiteit selecteren die je wilt spelen.
+
+Je kunt een afzonderlijke activiteit spelen of alle activiteiten achter elkaar  door 
+Zoeken naar robot Spot
+ te kiezen.
+
+
+
+
+===== TOPIC 100: Activiteiten Opdracht =====
+
+
+Zoeken naar robot Spot
+
+
+Kies deze optie om alle vier de vier activiteiten achter elkaar te spelen om robot Spot te redden.
+
+Een submenu verschijnt met de opties  
+Grote opdracht
+ en 
+Kleine opdracht
+. Bij een Grote opdracht krijg je meer 
+sommen
+ voorgeschoteld.
+
+
+
+
+===== TOPIC 101: Activiteiten VV =====
+
+
+Vuilnis Vernietigen
+
+
+Kies deze optie om het spel 
+Vuilnis Vernietigen
+ te spelen.
+
+
+
+
+===== TOPIC 102: Activiteiten GR =====
+
+
+Getallen Recyclen
+
+
+Kies dit om het spel 
+Getallen Recyclen
+ te spelen.
+
+
+
+
+===== TOPIC 103: Activiteiten GZ =====
+
+
+Grotten Zoeken
+
+
+Kies deze optie om het spel 
+Grotten Zoeken
+ te spelen.
+
+
+
+
+===== TOPIC 104: Activiteiten SM =====
+
+
+Sprongen Maken
+
+
+Kies deze optie om het spel 
+Sprongen Maken
+ te spelen.
+
+
+
+
+===== TOPIC 105: Menu Opties =====
+
+
+Menu Opties
+
+
+In het menu Opties kun je bepalen hoe het programma oogt en werkt.
+
+Het gaat om: het aan- of uitzetten van geluid, weergave van problemen en opties voor 
+Getallen Recyclen
+.
+
+
+
+
+===== TOPIC 106: Opties Geluid =====
+
+
+Geluid
+
+
+Kies deze optie om het geluid in het programma aan of uit te zetten.
+
+
+
+
+===== TOPIC 107: Opties Overgangen =====
+
+
+Overgangen
+
+
+Met deze optie zet je de overgangen aan of uit.
+
+Tussen de onderdelen van een 
+opdracht
+ verschijnen animaties die het verhaal van de zoektocht  van Blasternaut naar robot Spot vertellen. Deze animaties kunnen desgewenst worden uitgezet.
+
+
+
+
+===== TOPIC 108: Opties Weergave sommen =====
+
+
+Weergave sommen
+
+
+Kies deze optie om de weergave van de sommen te bepalen: verticaal, horizontaal of gemengd.
+
+
+
+
+===== TOPIC 109: Opties Volgorde sommen =====
+
+
+Volgorde sommen
+
+
+Selecteer deze optie om de volgorde van de sommen te bepalen.
+
+
+
+
+===== TOPIC 110: Opties links/rechts =====
+
+
+Sommen links/rechts
+
+
+Met deze optie bepaal je hoe je de antwoorden wilt invullen: van links naar rechts of van rechts naar links.
+
+
+
+
+===== TOPIC 111: Opties Plek ontbrekende getal =====
+
+
+Plek ontbrekende getal
+
+
+Hiermee bepaal je welk onderdeel van de som moet worden opgelost.
+
+
+
+
+===== TOPIC 112: Opties Grote opdracht =====
+
+
+Grote opdracht
+
+
+Kies deze optie om een 
+opdracht
+ te spelen met veel 
+sommen
+.
+
+
+
+
+===== TOPIC 113: Opties Kleine opdracht =====
+
+
+Kleine opdracht
+
+
+Kies deze optie om een 
+opdracht
+ te spelen met minder 
+sommen
+.
+
+
+
+
+===== TOPIC 114: Opties Ongedaan maken =====
+
+
+Ongedaan maken
+
+
+Kies deze optie om je laatste bewerking in 
+Getallen Recyclen
+ ongedaan te maken.
+
+
+
+
+===== TOPIC 115: Opties Herstarten huidig =====
+
+
+Herstarten huidig spel
+
+
+Kies deze optie om een ronde van 
+Getallen Recyclen
+ over te doen.
+
+
+
+
+===== TOPIC 116: Opties Herstarten nieuw =====
+
+
+Herstarten nieuw spel
+
+
+Kies deze optie om een nieuwe ronde van 
+Getallen Recyclen
+ te spelen.
+
+
+
+
+===== TOPIC 117: Help Menu =====
+
+
+Help Menu
+
+
+Dit menu beidt informatie over de werking en makers van het programma.
+
+
+
+
+===== TOPIC 118: Help Help =====
+
+
+Help
+
+
+Kies deze optie om een overzicht te krijgen van onderwerpen waarvoor hulp beschikbaar is.
+
+
+
+
+===== TOPIC 119: Help Help gebruiken =====
+
+
+Help gebruiken
+
+
+Kies deze optie om informatie te krijgen over  het gebruik van de Help-functie binnen Windows.
+
+
+
+
+===== TOPIC 120: Help Laat zien =====
+
+
+Laat zien
+
+
+Kies deze optie om een voorbeeldspel te zien van 
+Getallen Recyclen
+.
+
+
+
+
+===== TOPIC 121: Help Rekentips =====
+
+
+Rekentips
+
+
+Kies deze optie om aanwijzingen te krijgen bij een activiteit.
+
+In 
+Getallen Recyclen
+ kies je 
+rekentips
+ voor het begin van een ronde om een overzicht te krijgen van alle sommen.
+
+
+
+
+===== TOPIC 122: Help Over =====
+
+
+Over
+
+
+Kies deze optie om meer te weten te komen over de makers van dit programma.
+
+
+
+
+===== TOPIC 123: Menu Onderwerp =====
+
+
+Menu Onderwerp
+
+
+Via dit menu bepaal je welk rekenonderdeel je wilt oefenen in 
+Zoeken naar robot Spot
+.
+
+
+
+
+
+===== TOPIC 124: Onderwerp Getalpatronen =====
+
+
+Getalpatronen
+
+
+Selecteer deze optie om dit onderwerp te gebruiken bij de activiteiten.
+
+Dit onderwerp is niet beschikbaar bij 
+Getallen Recyclen
+. Daarvoor in de plaats is Optellen gekomen.
+
+Bij de volgende activiteit binnen een 
+opdracht
+ wordt dit weer getalpatronen herkennen.
+
+
+
+
+===== TOPIC 125: Onderwerp Optellen =====
+
+
+Optellen
+
+
+Kies deze optie om dit onderwerp te gebruiken bij de activiteiten.
+
+
+
+
+===== TOPIC 126: Onderwerp Aftrekken =====
+
+
+Aftrekken
+
+
+Kies deze optie om dit onderwerp te gebruiken bij de activiteiten.
+
+
+
+
+===== TOPIC 127: Onderwerp Schatten =====
+
+
+Schatten
+
+
+Kies deze optie om dit onderwerp te gebruiken bij de activiteiten.
+
+Dit onderwerp is niet beschikbaar bij 
+Getallen Recyclen
+. Aftrekken komt er dan voor in de plaats.
+
+Bij de volgende activiteit binnen een 
+opdracht
+ springt het onderwerp weer terug naar getalpatronen.
+
+
+
+
+===== TOPIC 128: Onderwerp Vermenigvuldigen =====
+
+
+Vermenigvuldiging
+
+
+Kies deze optie om dit onderwerp te gebruiken bij de activiteiten.
+
+
+
+
+===== TOPIC 129: Onderwerp Delen =====
+
+
+Delen
+
+
+Kies deze optie om dit onderwerp te gebruiken bij de activiteiten.
+
+
+
+
+===== TOPIC 130: Onderwerp Breuken =====
+
+
+Breuken, decimalen, procenten
+
+
+Kies deze optie om dit onderwerp te gebruiken bij de activiteiten.
+
+Dit onderwerp is niet beschikbaar bij 
+Getallen Recyclen
+. Delen komt er dan voor in de plaats.
+Bij de volgende activiteit binnen een 
+opdracht
+ springt het onderwerp weer terug naar getalpatronen.
+
+
+
+
+===== TOPIC 131: Onderwerp Herhalingsoefening =====
+
+
+Herhalingsoefening
+
+
+Selecteer dit onderwerp om dit onderwerp te gebruiken binnen de activiteiten.
+
+
+
+
+===== TOPIC 132: Menu Niveau =====
+
+
+Menu Niveau
+
+
+Via dit menu stel je de moeilijkheidsgraad van de sommen in.
+
+Niveau 1 is het gemakkelijkst en niveau 6 het moeilijkst.
+
+
+
+
+===== TOPIC 133: Niveau 1 =====
+
+
+Niveau 1 - grondpersoneel
+
+
+Kies deze optie om op dit niveau te spelen.
+
+
+
+
+===== TOPIC 134: Niveau 2 =====
+
+
+Niveau 2 - stewardess
+
+
+Kies deze optie om op dit niveau te spelen.
+
+
+
+
+===== TOPIC 135: Niveau 3 =====
+
+
+Niveau 3 - purser
+
+
+Kies deze optie om op dit niveau te spelen.
+
+
+
+
+===== TOPIC 136: Niveau 4 =====
+
+
+Niveau 4 - copiloot
+
+
+Kies deze optie om op dit niveau te spelen.
+
+
+
+
+===== TOPIC 137: Niveau 5 =====
+
+
+Niveau 5 - piloot
+
+
+Kies deze optie om op dit niveau te spelen.
+
+
+
+
+===== TOPIC 138: Niveau 6 =====
+
+
+Niveau 6
+ - 
+Hoofdrekenaar
+
+
+Kies deze optie om op dit niveau te spelen.
+
+
+
+
+===== TOPIC 139: VV trekstralen meter =====
+
+
+Deze meter toont hoeveel trekstralen je hebt.
+
+Trekstralen kun je verzamelen door sommen op te lossen. Als je genoeg sommen hebt opgelost kun je wat vuilnis gaan verzamelen.
+
+
+
+
+===== TOPIC 140: VV antwoorden =====
+
+
+Hier typ je het antwoord voor de getoonde som.
+
+Na het invullen druk je op 
+ENTER
+.
+
+
+
+
+===== TOPIC 141: VV vuinismeter =====
+
+
+Dit venster toont hoeveel vuilnis je hebt verzameld.
+
+
+
+
+===== TOPIC 142: VV cursor =====
+
+
+Gebruik de muis om de cursor te richten. Klik op de linker muisknop om te vuren.
+
+
+
+
+===== TOPIC 143: VV vuilnis =====
+
+
+Richt en schiet op het vuilnis om dit te verzamelen.
+
+Wanneer je het raakt, verschijnt het in het venster van het verzamelde vuilnis.
+
+
+
+
+===== TOPIC 144: Nieuwe gegevens =====
+
+
+Nieuwe gegevens
+
+
+Een venster verschijnt als je een bestand wilt openen, opslaan met een andere naam of verwijderen.
+
+Om een onderdeel van dit venster te activeren moet je met de muis erin klikken of de 
+ALT
+-toets gebruiken in combinatie met de onderstreepte letter van de naam van het onderdeel.
+
+
+Bestandsnaam
+
+
+
+
+
+
+
+Vul de naam in van het bestand of selecteer het uit de lijst eronder.
+
+
+
+
+
+Bestandstype
+
+
+
+
+
+
+
+Selecteer het soort bestand. 
+.MBD
+ is de extensie voor sommenverzamelingen.
+
+
+
+
+
+Directory
+
+
+
+
+
+
+
+Kies de directory waar het bestand zich bevindt (of waar je een nieuw bestand wilt opslaan).
+
+
+Wanneer je een directory selecteert, zullen eventuele subdirectories ook worden getoond. Eventuele bestanden (van het geselecteerde bestandstype) worden ook getoond onder Bestandsnaam.
+
+
+Indien je een directory selecteert, wordt het volledig pad erboven aangegeven.
+
+
+
+
+
+Station
+
+
+
+
+
+
+
+Kies het diskettestation waar het bestand zich bevindt (of waar je een nieuw bestand wilt opslaan).
+
+
+
+
+
+Knoppen
+
+
+
+
+
+
+
+Selecteer de knop 
+OK
+ of druk op 
+ENTER
+ om je keuze te bevestigen en het  venster te sluiten.
+
+
+Selecteer de knop 
+Annuleren
+ of druk op 
+ESC
+ om je keuze te annuleren en het venster te sluiten.
+
+
+Selecteer de knop 
+Help
+ voor eventuele hulp.
+
+
+
+
+
+Gerelateerde onderwerpen
+
+
+Gebruik van de Sommenmaker
+
+
+Instellen programmaopties
+
+
+
+
+
+===== TOPIC 145: Lettertype selecteren =====
+
+
+Lettertype selecteren
+
+
+Dit venster verschijnt als je iets wilt afdrukken. Je kunt de grootte, kleur en lettertype kiezen van de tekst in het af te drukken document.
+
+Om een onderdeel van dit venster te activeren moet je met de muis erop  klikken of de 
+ALT
+-toets gebruiken in combinatie met de onderstreepte letter van de naam van het onderdeel.
+
+
+Lettertype
+
+
+
+
+
+
+
+Vul de naam in van het lettertype dat je wilt gebruiken, of selecteer het uit de lijst.
+
+
+
+
+
+Stijl
+
+
+
+
+
+
+
+Selecteer de stijl van het lettertype: normaal, cursief of vet.
+
+
+
+
+
+Grootte
+
+
+
+
+
+
+
+Vul de grootte in van de letters die je wilt of kies het uit de lijst. 
+Opmerking:
+ een te groot lettertype wordt misschien niet correct afgedrukt.
+
+
+
+
+
+Effecten
+
+
+
+
+
+
+
+Je kunt verschillende effecten (zoals doorstrepen of onderstrepen) kiezen door het effect aan te kruisen.
+
+
+
+
+
+Kleur
+
+
+
+
+
+
+
+Kies de kleur die je wenst voor je lettertype uit de lijst van kleuren.
+
+
+
+
+
+Voorbeeld
+
+
+
+
+
+
+
+Indien je een keus maakt zie je een voorbeeld van hoe het lettertype eruit ziet in dit venster. Een omschrijving van het lettertype staat eronder.
+
+
+
+
+
+Knoppen
+
+
+
+
+
+
+
+Kies de knop 
+OK
+ om je keuze te bevestigen en het afdrukken te laten beginnen.
+
+
+Kies de knop 
+Annuleren
+ om je keuze te annuleren en het venster te sluiten.
+
+
+Kies de knop 
+Help
+ voor eventuele hulp.
+
+
+
+
+
+Gerelateerde onderwerpen
+
+
+Uitslagen bijhouden
+
+
+Een opdracht of individuele activiteiten spelen
+
+
+
+
+
+===== TOPIC 146:  =====

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>Zoeken naar robot Spot</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="screen" tabindex="0" aria-label="Spelscherm"></canvas>
+<input id="textin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Toetsenbord">
+
+<button id="menu-btn" title="Menu" aria-label="Menu">☰</button>
+<div id="keypad" hidden>
+  <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+  <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+  <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+  <button data-key="bs" aria-label="Wissen">⌫</button><button data-key="0">0</button><button data-key="enter" aria-label="Enter">↵</button>
+  <button data-key="abc" class="small">abc</button><button data-key="-" class="small">−</button><button data-key="hide" class="small" aria-label="Verbergen">✕</button>
+</div>
+
+<div id="loading" class="overlay"><div class="box">Laden…</div></div>
+<div id="paused" class="overlay" hidden><div class="box">Gepauzeerd — tik of klik om verder te gaan</div></div>
+
+<section id="panel" class="overlay" hidden>
+  <div class="box">
+    <h2>Zoeken naar robot Spot</h2>
+    <div class="group">
+      <button data-launch="MB4.EXE">Zoeken naar robot Spot</button>
+      <button data-launch="MB4EDIT.EXE">Sommenmaker</button>
+      <button id="readme-btn">Lees mij</button>
+    </div>
+    <div class="group">
+      <button id="files-btn">Bestanden (resultaten, sommen)…</button>
+      <button id="fs-btn">Volledig scherm</button>
+    </div>
+    <label>Resolutie
+      <select id="res">
+        <option value="auto">Automatisch (schermeigen)</option>
+        <option value="640x480">640 × 480</option>
+        <option value="960x720">960 × 720</option>
+        <option value="1280x960">1280 × 960</option>
+        <option value="1920x1440">1920 × 1440</option>
+      </select></label>
+    <label>Renderschaal <input id="scale" type="range" min="25" max="200" step="5"> <output id="scale-out"></output></label>
+    <label><input id="kp-toggle" type="checkbox"> Cijfertoetsen op het scherm</label>
+    <label><input id="blur-pause" type="checkbox"> Pauzeren als het venster niet actief is</label>
+    <label><input id="mute" type="checkbox"> Geluid uit</label>
+    <button id="panel-close" class="primary">Terug naar het spel</button>
+  </div>
+</section>
+
+<section id="files" class="overlay" hidden>
+  <div class="box">
+    <h2>Bestanden op C:</h2>
+    <p>Resultaten, leerlingnamen en eigen sommen (.MBD) blijven in deze browser bewaard.</p>
+    <ul id="file-list"></ul>
+    <div class="group">
+      <button id="export-btn">Alles exporteren (.zip)</button>
+      <label class="button">Importeren (.zip of .MBD)… <input id="import-in" type="file" multiple accept=".zip,.mbd,.MBD,.ini,.INI,*/*"></label>
+      <button id="reset-btn" class="danger">Alles wissen</button>
+    </div>
+    <pre id="import-msg"></pre>
+    <button id="files-close" class="primary">Sluiten</button>
+  </div>
+</section>
+
+<section id="print" class="overlay" hidden>
+  <div class="box wide">
+    <h2 id="print-title">Afdruk</h2>
+    <div class="group"><button id="print-go" class="primary">Afdrukken…</button><button id="print-save">Opslaan als PNG</button><button id="print-close">Sluiten</button></div>
+    <div id="print-pages"></div>
+  </div>
+</section>
+
+<section id="readme" class="overlay" hidden>
+  <div class="box wide"><pre id="readme-text"></pre><button id="readme-close" class="primary">Sluiten</button></div>
+</section>
+<section id="help" class="overlay" hidden>
+  <div class="box wide help-box">
+    <h2 id="help-title">Help</h2>
+    <div class="help-body"><nav id="help-index" aria-label="Onderwerpen"></nav><article id="help-text"></article></div>
+    <p class="help-note">Tekst uit het originele Help-bestand; opmaak, sprongen en afbeeldingen van Windows-Help ontbreken.</p>
+    <div class="row"><button id="help-contents">Inhoud</button><button id="help-close" class="primary">Sluiten</button></div>
+  </div>
+</section>
+<section id="ended" class="overlay" hidden>
+  <div class="box"><h2 id="ended-title"></h2><button id="restart-btn" class="primary">Opnieuw starten</button></div>
+</section>
+<section id="error" class="overlay" hidden>
+  <div class="box"><h2>Er ging iets mis</h2><p id="error-text"></p><button id="error-close">Sluiten</button></div>
+</section>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
