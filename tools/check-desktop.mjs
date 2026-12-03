@@ -2,7 +2,8 @@
 // Launch check of a desktop build (Linux): the page loads from robotspot:// cross-origin isolated, the game boots
 // to the sign-in, a student signs in, Vuilnis Vernietigen shows sums and the answers typed reach the game; then closing the
 // window runs the game's own exit (Alt+F4, its question answered) and a second start with the same profile finds the student again (drive C: persisted), and
-// Schaling Naaste buur at a fixed resolution fits and fixes the window (released in full screen and by the bilinear filter). A launch check: it does not play
+// Schaling Naaste buur draws whole multiples of 640x480 on black and, at a fixed resolution, fits and fixes the window
+// (released in full screen and by the bilinear filter). A launch check: it does not play
 // a mission through and says nothing about Windows or macOS.
 //   node tools/check-desktop.mjs --exe release/1.1.0/linux-unpacked/zoekennaarrobotspot [--out validation/desktop/linux] [--headless]
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,6 +11,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { _electron as electron } from 'playwright';
 
+const W = 640, H = 480;
 const opt = (name, def) => { const k = process.argv.indexOf('--' + name); return k < 0 ? def : process.argv[k + 1]; };
 const exe = opt('exe');
 const out = opt('out', 'validation/desktop/linux');
@@ -123,18 +125,30 @@ const click = async (page, [x, y]) => {
     }, png); };
   const scaling = report.checks.scaling = {};
   await set('nearest', '640x480'); scaling.nearest640 = { window: await win(), view: await view() };
-  await set('nearest', '960x720'); scaling.nearest960 = { window: await win(), view: await view(), colours: await colours() };
-  await within(page.screenshot({ path: join(out, 'nearest-960x720.png') }), 5000).catch(() => {});
   await page.evaluate(() => window.zrsDesktop.toggleFullScreen()); await page.waitForTimeout(2500);
-  scaling.fullScreen = { window: await win(), view: await view() };
+  scaling.fullScreen640 = { window: await win(), view: await view() };   // Xvfb has no window manager: the window does not grow
   await page.evaluate(() => window.zrsDesktop.toggleFullScreen()); await page.waitForTimeout(2500);
   scaling.afterFullScreen = { window: await win(), view: await view() };
+  // Automatisch leaves the window free: a 1500x1100 inner area holds 2x (1280x960), centred, the rest black
+  await set('nearest', 'auto');
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setContentSize(1500, 1100)); await page.waitForTimeout(1500);
+  scaling.freeAuto = { window: await win(), view: await view(), colours: await colours(),
+    corners: await page.evaluate(() => [__zrs.stageCss.x, __zrs.stageCss.y]) };
+  await within(page.screenshot({ path: join(out, 'nearest-auto-1500x1100.png') }), 5000).catch(() => {});
+  await set('nearest', '1280x960'); scaling.nearest1280 = { window: await win(), view: await view(), colours: await colours() };
+  await set('nearest', '960x720'); scaling.nearest960 = { window: await win(), view: await view() };
   await set('sharp', '960x720'); scaling.sharp960 = { window: await win(), view: await view(), colours: await colours() };
   await set('sharp', 'auto');
-  const fit = (r, w, h) => r.window.resizable === false && r.view.buffer[0] === w && r.view.buffer[1] === h
-    && r.window.content[0] === Math.round(w / r.view.dpr) && r.window.content[1] === Math.round(h / r.view.dpr);
-  scaling.pass = fit(scaling.nearest640, 640, 480) && fit(scaling.nearest960, 960, 720) && fit(scaling.afterFullScreen, 960, 720)
-    && scaling.sharp960.window.resizable === true && scaling.nearest960.colours <= 256;
+  // whole multiple k: window inner area 640k x 480k (fitted, fixed), buffer = that area, stage exactly 640k x 480k
+  const fit = (r, k) => r.window.resizable === false && r.window.content[0] === Math.round(W * k / r.view.dpr)
+    && r.window.content[1] === Math.round(H * k / r.view.dpr) && r.view.stage.w === W * k && r.view.stage.h === H * k;
+  const whole = (r, k) => r.view.stage.w === W * k && r.view.stage.h === H * k;
+  scaling.pass = fit(scaling.nearest640, 1) && fit(scaling.afterFullScreen, 1) && fit(scaling.nearest1280, 2) && fit(scaling.nearest960, 1)
+    && scaling.fullScreen640.window.fullScreen && scaling.fullScreen640.window.resizable && whole(scaling.fullScreen640, 1)
+    && scaling.freeAuto.window.resizable && scaling.freeAuto.view.buffer[0] === 1500 && whole(scaling.freeAuto, 2)
+    && scaling.freeAuto.corners[0] === 110 && scaling.freeAuto.corners[1] === 70
+    && scaling.nearest1280.colours <= 256 && scaling.freeAuto.colours <= 256
+    && scaling.sharp960.window.resizable === true;
   app.process().kill('SIGKILL');
 }
 rmSync(profile, { recursive: true, force: true });

@@ -6,8 +6,8 @@ Nearest-neighbour scaling, and desktop windows sized to the rendering resolution
 
 ### Added
 
-- Menu option *Schaling*: *Scherp (bilineair)* as before, or *Naaste buur* (nearest neighbour, every screen pixel one game pixel, no blended edges). The resolution the game is drawn at is shown beside it.
-- Desktop apps: with *Naaste buur* and a fixed resolution (640×480 … 1920×1440 × render scale), the window's inner area is sized to that resolution, one screen pixel per rendered pixel, and keeps that size; full screen is not affected, and leaving it restores the fitted window.
+- Menu option *Schaling*: *Scherp (bilineair)* as before, or *Naaste buur, hele veelvouden* for pixel-perfect captures: the game is drawn at a whole multiple of 640×480 (1×, 2×, 3×, …), every game pixel a square of screen pixels, centred on black. *Resolutie* Automatisch takes the largest multiple that fits; 640×480, 1280×960 and 1920×1440 are 1×, 2× and 3× (at most what fits); render scale does not apply. The resolution the game is drawn at is shown beside the option.
+- Desktop apps: with *Naaste buur* and a fixed resolution the window's inner area is exactly that multiple (e.g. 1280×960 screen pixels for 2×) and keeps that size; in full screen the game keeps its multiple, centred on black, and leaving full screen restores the fitted window.
 
 ## 1.1.0 — 2026-12-03
 

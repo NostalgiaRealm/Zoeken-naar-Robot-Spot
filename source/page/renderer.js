@@ -64,13 +64,14 @@ export class Renderer {
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 256, 1, gl.RGBA, gl.UNSIGNED_BYTE, this.pal);
     }
   }
-  /** size the drawing buffer: bufW x bufH device pixels for a cssW x cssH canvas; the stage is fitted 4:3 */
-  resize(bufW, bufH) {
+  /** size the drawing buffer: bufW x bufH device pixels for a cssW x cssH canvas; the stage is fitted 4:3, or is
+   * `whole` times 640x480 (nearest neighbour, pixel perfect), centred on black */
+  resize(bufW, bufH, whole = 0) {
     const c = this.canvas, max = this.gl.getParameter(this.gl.MAX_RENDERBUFFER_SIZE);
     const k = Math.min(1, max / Math.max(bufW, bufH));
     bufW = Math.max(1, Math.round(bufW * k)); bufH = Math.max(1, Math.round(bufH * k));
     if (c.width !== bufW || c.height !== bufH) { c.width = bufW; c.height = bufH; }
-    const s = Math.min(bufW / W, bufH / H), w = Math.round(W * s), h = Math.round(H * s);
+    const s = whole || Math.min(bufW / W, bufH / H), w = Math.round(W * s), h = Math.round(H * s);
     this.stage = { x: Math.floor((bufW - w) / 2), y: Math.floor((bufH - h) / 2), w, h };
   }
   draw() {
@@ -102,11 +103,11 @@ export class Renderer2D {
     this.sctx.putImageData(this.img, 0, 0);
     if (this.k > 1) { this.uctx.imageSmoothingEnabled = false; this.uctx.drawImage(this.src, 0, 0, W * this.k, H * this.k); }
   }
-  resize(bufW, bufH) {
+  resize(bufW, bufH, whole = 0) {
     const c = this.canvas;
     bufW = Math.max(1, Math.min(8192, bufW)); bufH = Math.max(1, Math.min(8192, bufH));
     if (c.width !== bufW || c.height !== bufH) { c.width = bufW; c.height = bufH; }
-    const s = Math.min(bufW / W, bufH / H), w = Math.round(W * s), h = Math.round(H * s);
+    const s = whole || Math.min(bufW / W, bufH / H), w = Math.round(W * s), h = Math.round(H * s);
     this.stage = { x: Math.floor((bufW - w) / 2), y: Math.floor((bufH - h) / 2), w, h };
     const k = Math.max(1, Math.min(4, Math.ceil(s)));
     if (k !== this.k) { this.k = k; this.up.width = W * k; this.up.height = H * k; if (k > 1) { this.uctx.imageSmoothingEnabled = false; this.uctx.drawImage(this.src, 0, 0, W * k, H * k); } }

@@ -22,6 +22,7 @@ const settings = Object.assign({ resolution: 'auto', renderScale: 100, scaling: 
 const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 
 const canvas = $('#screen');
+let devicePixels = null;
 const audio = new Audio();
 const drive = new Drive();
 let renderer = null, active = null;
@@ -122,17 +123,26 @@ function layout() {
   if (!renderer) return;
   const css = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
   const scale = Math.max(25, Math.min(200, settings.renderScale)) / 100;
-  let bw, bh;
+  let bw, bh, whole = 0;
   const target = RESOLUTIONS[settings.resolution] || 0;
-  if (!target) { bw = css.width * dpr * scale; bh = css.height * dpr * scale; }
+  const nearest = settings.scaling === 'nearest';
+  if (nearest) {
+    // pixel perfect: the buffer is the canvas in device pixels and the game is a whole multiple of 640x480 in it
+    // (Resolutie: Automatisch = the largest that fits, a preset = its multiple rounded down, at most what fits);
+    // the rest stays black. Render scale does not apply.
+    [bw, bh] = devicePixels || [css.width * dpr, css.height * dpr];
+    const fit = Math.max(1, Math.floor(Math.min(Math.round(bw) / W, Math.round(bh) / H)));
+    whole = target ? Math.max(1, Math.min(fit, Math.floor(target / H))) : fit;
+  } else if (!target) { bw = css.width * dpr * scale; bh = css.height * dpr * scale; }
   else {   // a fixed stage resolution: the buffer grows with the viewport so that the 4:3 stage gets `target` lines
     const stageCssH = Math.min(css.height, css.width * 3 / 4);
     const k = target / stageCssH * scale; bw = css.width * k; bh = css.height * k;
   }
-  const nearest = settings.scaling === 'nearest';
   renderer.nearest = nearest; renderer.dirtyDraw = -1;
-  canvas.style.imageRendering = nearest ? 'pixelated' : '';   // a buffer that is not device-sized is scaled unsmoothed too
-  renderer.resize(Math.round(bw), Math.round(bh));
+  canvas.style.imageRendering = nearest ? 'pixelated' : '';
+  renderer.resize(Math.round(bw), Math.round(bh), whole);
+  scaleIn.disabled = nearest;
+  resSel.querySelector('[value="960x720"]').disabled = nearest;   // 1.5x: not a whole multiple
   const s = renderer.stage, kx = css.width / canvas.width, ky = css.height / canvas.height;
   stats.stageCss = { x: s.x * kx, y: s.y * ky, w: s.w * kx, h: s.h * ky };
   stats.buffer = [canvas.width, canvas.height];
@@ -325,13 +335,12 @@ scaleIn.oninput = () => { settings.renderScale = +scaleIn.value; scaleOut.textCo
 scalingSel.onchange = () => { settings.scaling = scalingSel.value; saveSettings(); layout(); fitWindow(); };
 
 // Desktop shell (electron/preload.cjs): with nearest neighbour and a fixed resolution the window's inner size is the
-// rendering resolution, one screen pixel per rendered pixel; outside full screen only (the shell keeps that apart).
+// game at that whole multiple, one screen pixel per rendered pixel; outside full screen only (the shell keeps that apart).
 const desktop = window.zrsDesktop || null;
 function fitWindow() {
   if (!desktop) return;
-  const lines = RESOLUTIONS[settings.resolution] || 0, dpr = window.devicePixelRatio || 1;
-  const h = Math.round(lines * Math.max(25, Math.min(200, settings.renderScale)) / 100), w = Math.round(h * W / H);
-  desktop.fit(settings.scaling === 'nearest' && lines ? { width: w / dpr, height: h / dpr } : null);
+  const lines = RESOLUTIONS[settings.resolution] || 0, dpr = window.devicePixelRatio || 1, k = Math.max(1, Math.floor(lines / H));
+  desktop.fit(settings.scaling === 'nearest' && lines ? { width: W * k / dpr, height: H * k / dpr } : null);
 }
 $('#blur-pause').checked = settings.pauseOnBlur;
 $('#blur-pause').onchange = e => { settings.pauseOnBlur = e.target.checked; saveSettings(); };
@@ -433,7 +442,10 @@ async function main() {
   try { renderer = params.get('renderer') === '2d' ? new Renderer2D(canvas) : new Renderer(canvas); }
   catch (e) { try { renderer = new Renderer2D(canvas); } catch { fatal(e.message); return; } }
   stats.renderer = renderer instanceof Renderer2D ? 'canvas2d' : 'webgl2';
-  new ResizeObserver(layout).observe(canvas);
+  new ResizeObserver(entries => {
+    const d = entries[0]?.devicePixelContentBoxSize?.[0];   // exact device pixels where the browser reports them
+    devicePixels = d ? [d.inlineSize, d.blockSize] : null; layout();
+  }).observe(canvas);
   window.addEventListener('resize', layout);
   screen.orientation?.addEventListener?.('change', layout);
   const watchDpr = () => matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => { layout(); fitWindow(); watchDpr(); }, { once: true });

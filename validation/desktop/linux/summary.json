@@ -6,9 +6,9 @@
     "url": "robotspot://game/?debug=text",
     "crossOriginIsolated": true,
     "sumsAnswered": [
-      "4 + 0 = 4",
-      "1 + 0 = 1",
-      "5 + 1 = 6"
+      "0 + 5 = 5",
+      "6 + 1 = 7",
+      "3 + 2 = 5"
     ],
     "statusTexts": [
       "Score:0",
@@ -44,38 +44,11 @@
           "shown": "640 × 480 (1×)"
         }
       },
-      "nearest960": {
+      "fullScreen640": {
         "window": {
           "content": [
-            960,
-            720
-          ],
-          "resizable": false,
-          "fullScreen": false
-        },
-        "view": {
-          "dpr": 1,
-          "inner": [
-            960,
-            720
-          ],
-          "buffer": [
-            960,
-            720
-          ],
-          "stage": {
-            "w": 960,
-            "h": 720
-          },
-          "shown": "960 × 720 (1.5×)"
-        },
-        "colours": 159
-      },
-      "fullScreen": {
-        "window": {
-          "content": [
-            960,
-            748
+            640,
+            508
           ],
           "resizable": true,
           "fullScreen": true
@@ -83,25 +56,25 @@
         "view": {
           "dpr": 1,
           "inner": [
-            960,
-            748
+            640,
+            508
           ],
           "buffer": [
-            960,
-            748
+            640,
+            508
           ],
           "stage": {
-            "w": 960,
-            "h": 720
+            "w": 640,
+            "h": 480
           },
-          "shown": "960 × 720 (1.5×)"
+          "shown": "640 × 480 (1×)"
         }
       },
       "afterFullScreen": {
         "window": {
           "content": [
-            960,
-            720
+            640,
+            480
           ],
           "resizable": false,
           "fullScreen": false
@@ -109,25 +82,25 @@
         "view": {
           "dpr": 1,
           "inner": [
-            960,
-            720
+            640,
+            480
           ],
           "buffer": [
-            960,
-            720
+            640,
+            480
           ],
           "stage": {
-            "w": 960,
-            "h": 720
+            "w": 640,
+            "h": 480
           },
-          "shown": "960 × 720 (1.5×)"
+          "shown": "640 × 480 (1×)"
         }
       },
-      "sharp960": {
+      "freeAuto": {
         "window": {
           "content": [
-            960,
-            720
+            1500,
+            1100
           ],
           "resizable": true,
           "fullScreen": false
@@ -135,8 +108,92 @@
         "view": {
           "dpr": 1,
           "inner": [
-            960,
-            720
+            1500,
+            1100
+          ],
+          "buffer": [
+            1500,
+            1100
+          ],
+          "stage": {
+            "w": 1280,
+            "h": 960
+          },
+          "shown": "1280 × 960 (2×)"
+        },
+        "colours": 159,
+        "corners": [
+          110,
+          70
+        ]
+      },
+      "nearest1280": {
+        "window": {
+          "content": [
+            1280,
+            960
+          ],
+          "resizable": false,
+          "fullScreen": false
+        },
+        "view": {
+          "dpr": 1,
+          "inner": [
+            1280,
+            960
+          ],
+          "buffer": [
+            1280,
+            960
+          ],
+          "stage": {
+            "w": 1280,
+            "h": 960
+          },
+          "shown": "1280 × 960 (2×)"
+        },
+        "colours": 159
+      },
+      "nearest960": {
+        "window": {
+          "content": [
+            640,
+            480
+          ],
+          "resizable": false,
+          "fullScreen": false
+        },
+        "view": {
+          "dpr": 1,
+          "inner": [
+            640,
+            480
+          ],
+          "buffer": [
+            640,
+            480
+          ],
+          "stage": {
+            "w": 640,
+            "h": 480
+          },
+          "shown": "640 × 480 (1×)"
+        }
+      },
+      "sharp960": {
+        "window": {
+          "content": [
+            640,
+            480
+          ],
+          "resizable": true,
+          "fullScreen": false
+        },
+        "view": {
+          "dpr": 1,
+          "inner": [
+            640,
+            480
           ],
           "buffer": [
             960,
@@ -148,7 +205,7 @@
           },
           "shown": "960 × 720 (1.5×)"
         },
-        "colours": 4378
+        "colours": 5740
       },
       "pass": true
     }
