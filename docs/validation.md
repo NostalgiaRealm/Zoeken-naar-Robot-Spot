@@ -67,9 +67,9 @@ Reference: the original disc run in DOSBox (S3, 640×480×256) under real Window
 
 | Screen | Differing pixels | What remains |
 |---|---|---|
-| Sign-in dialog (`win31-signin.png` / `port-signin.png`) | 1734 (0.56 %), was 10722 | glyph shapes (Liberation vs raster fonts), text caret, mouse pointer |
-| Vuilnis Vernietigen (`win31-vv.png` / `port-vv.png`) | 1873 (0.61 %), was 4913 | glyph shapes only |
-| Onderwerp menu open (`win31-menu-onderwerp.png` / `port-menu-onderwerp.png`) | 4061 (1.32 %) whole frame | glyph shapes only; geometry matches |
+| Sign-in dialog (`win31-signin.png` / `port-signin.png`) | 1430 (0.47 %), was 10722 | glyph shapes (Liberation vs raster fonts), text caret, mouse pointer |
+| Vuilnis Vernietigen (`win31-vv.png` / `port-vv.png`) | 1717 (0.56 %), was 4913 | glyph shapes only |
+| Onderwerp menu open (`win31-menu-onderwerp.png` / `port-menu-onderwerp.png`) | 3972 (1.29 %) whole frame | glyph shapes only; geometry matches |
 
 Port fixes from this comparison (Windows 3.1 rules measured on the reference):
 
@@ -84,6 +84,22 @@ Port fixes from this comparison (Windows 3.1 rules measured on the reference):
 - Static colours from the reference display driver (below).
 
 Palette slot (fixed): on Windows 3.1 the last entry of the game's 256-colour palette (logical 239, RGB 12,6,17) showed as the nearest other entry (206, RGB 24,12,24), so the ring outline and other sprite edges differed. Cause, from the reference driver `S3VSND.DRV` (static table at file offset 0x29164): its static sky blue (entry 9) is (164,200,240), not Microsoft's (166,202,240). The game's logical entry 9 is (166,202,240), so on Windows it does not collapse onto the static and takes a free slot; with 236 slots needed, entry 239 is left over and maps to the nearest colour. The two blues are equal at 6-bit DAC precision, so screenshots cannot show it. The port now uses the driver's static table; entry 239 maps to the same slot as 206, and all ring-outline differences are gone (no other colour differences remain on the three screens).
+
+## Text rendering (2026-12-03, release 1.1.0)
+
+The substitute glyphs of the raster faces (System, MS Sans Serif) were drawn with the browser's anti-aliased text and a threshold, which gave uneven stroke weights and smeared letters. They are now pre-rendered bitmaps (`tools/font-glyphs.py`: Liberation Sans, FreeType hinted monochrome) in the original cell sizes and advance widths. The numbers in the table above are with this change (before: 1734, 1873, 4061). The Node harness now draws the same glyphs, so its dumps show real text (`mb4edit` Sommenmaker dialog checked). TrueType requests (Arial/Times: the sums, titles, printing) still use the canvas path.
+
+## Desktop builds (2026-12-03, release 1.1.0)
+
+Electron 45 shell (`electron/`), the web build served from `robotspot://game/` with COOP/COEP (cross-origin isolated, as on the website).
+
+| Check | Result |
+|---|---|
+| Package content (afterPack, `tools/verify-desktop-package.mjs`) | Linux and Windows: the 41 game files byte-identical to `dist/`, app.asar only the wrapper; `integrity-*.json` |
+| Windows exe icon | The disc's `MBWIN.ICO` 32 px image embedded byte for byte (its 24 bytes of trailing padding dropped), plus 48–256 px nearest-neighbour PNGs |
+| Linux launch (`tools/check-desktop.mjs`, Xvfb, SwiftShader) | see `validation/desktop/linux/summary.json` |
+
+The window's close button sends Alt+F4 to the active program, so the game's own questions ("Wil je deze kleine opdracht opslaan?", "Wil je Zoeken naar robot Spot verlaten?") run and drive C: is written before the window closes; the third close while the game still runs offers to quit directly.
 
 ## Original behaviour kept (confirmed from code)
 

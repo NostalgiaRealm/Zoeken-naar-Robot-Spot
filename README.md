@@ -67,6 +67,17 @@ tools/deploy-website.sh
 
 First-time server setup and the Nginx location: [docs/hosting.md](docs/hosting.md).
 
+Desktop app (Electron; packages in `release/<version>/`, macOS by `.github/workflows/macos-release.yml`):
+
+```bash
+npm run desktop          # run from the checkout
+npm run desktop:linux    # AppImage + tar.gz
+npm run desktop:win      # Windows installer (needs Wine on the path)
+node tools/check-desktop.mjs --exe release/<version>/linux-unpacked/zoekennaarrobotspot
+```
+
+Glyphs of the raster faces: `python3 -I tools/font-glyphs.py` writes `source/host/raster-glyphs.json` (committed).
+
 ### Tests
 
 Node host harness (virtual clock, scripted input, relay log, PNG dumps):

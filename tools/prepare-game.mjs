@@ -25,6 +25,8 @@ for (const f of D_FILES) {
   index['D:\\' + f] = { size: st.size, time: TIMES[f] ?? dosNow(st.mtime) };
 }
 fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(index));
+// the game's own icon (MBWIN.ICO, the same image as MB4.EXE ICON 1) as the page's favicon, unchanged
+fs.copyFileSync(path.join(DISC, 'MBWIN.ICO'), path.join(ROOT, 'public/favicon.ico'));
 // WinHelp files as topic text for the page's help viewer (winhelp_to_text.py --json)
 const helpOut = path.join(ROOT, 'public/game/help');
 fs.mkdirSync(helpOut, { recursive: true });

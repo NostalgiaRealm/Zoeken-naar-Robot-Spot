@@ -4,7 +4,8 @@
 //   -source.tar.gz                  the commit without original-game-decompiled/, plus what npm run build reads from it:
 //                                   the 23 game files from the disc and scripts/winhelp_to_text.py
 //   -original-game-decompiled.tar.gz, .manifest.json, .sha256   everything committed under original-game-decompiled/
-//   CHANGELOG-<version>.md, BUILD-INFO-<version>.json, SHA256SUMS.txt (over every other file)
+//   CHANGELOG-<version>.md, BUILD-INFO-<version>.json. SHA256SUMS.txt is written by tools/publish-release.sh, over
+//   these and the desktop packages
 //   node tools/package-release.mjs [--ref HEAD]
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -20,8 +21,9 @@ const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 const version = pkg.version;
 const prefix = `Zoeken-naar-Robot-Spot-${version}`;
 const out = join(ROOT, 'release', version);
-rmSync(out, { recursive: true, force: true });
-mkdirSync(out, { recursive: true });
+mkdirSync(out, { recursive: true });   // the desktop packages (electron-builder) share this folder: replace only our files
+for (const n of readdirSync(out)) if (n.startsWith(`${prefix}-web`) || n.startsWith(`${prefix}-source`) || n.startsWith(`${prefix}-original-game-decompiled`)
+  || n === `CHANGELOG-${version}.md` || n === `BUILD-INFO-${version}.json`) rmSync(join(out, n), { force: true });
 const sh = (cmd, args, o = {}) => execFileSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 30, ...o });
 const must = (cmd, args, o = {}) => {
   const r = spawnSync(cmd, args, { cwd: ROOT, stdio: 'inherit', ...o });
@@ -103,12 +105,7 @@ const dist = walk(join(ROOT, 'dist'));
   }
   writeFileSync(join(out, `BUILD-INFO-${version}.json`), JSON.stringify({
     product: 'Zoeken naar Robot Spot browser port', version, tag: `v${version}`, commit, commitDate: stamp,
-    node: process.version, esbuild: pkg.devDependencies.esbuild, distFiles: dist.length, distTreeSha256: tree.digest('hex'), programs,
+    node: process.version, esbuild: pkg.devDependencies.esbuild, electron: pkg.devDependencies.electron, electronBuilder: pkg.devDependencies['electron-builder'], distFiles: dist.length, distTreeSha256: tree.digest('hex'), programs,
   }, null, 2) + '\n');
-  const names = readdirSync(out).filter(n => n !== 'SHA256SUMS.txt' && statSync(join(out, n)).isFile()).sort();
-  const lines = [];
-  for (const n of names) lines.push(`${await sha(join(out, n))}  ${n}`);
-  writeFileSync(join(out, 'SHA256SUMS.txt'), lines.join('\n') + '\n');
 }
-for (const n of readdirSync(out).sort()) console.log(`${String(statSync(join(out, n)).size).padStart(11)}  ${n}`);
-if (!existsSync(join(out, 'SHA256SUMS.txt'))) process.exit(1);
+for (const n of readdirSync(out).sort()) if (statSync(join(out, n)).isFile()) console.log(`${String(statSync(join(out, n)).size).padStart(11)}  ${n}`);

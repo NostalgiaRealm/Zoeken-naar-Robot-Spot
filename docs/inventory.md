@@ -38,4 +38,5 @@ Status: **V** = exercised in the browser port (evidence in [validation.md](valid
 | Persistence of drive C: (INI files, student records `.REC`, saved `.MBD`) | IndexedDB `zoekennaarrobotspot-cdrive` | V (reload) |
 | Import / export (.zip of C:, or single .MBD/.INI), wipe | "Bestanden" panel | R |
 | Printing (game, Sommenmaker, Uitslagen) | print overlay: browser print or PNG | V (Sommenmaker answer sheet) |
+| Desktop apps: Linux AppImage/tar.gz, Windows installer, macOS dmg (Electron) | `electron/`, `electron-builder.json` | Linux V (launch check); Windows package content V, not started; macOS built by GitHub Actions, not started |
 | Renderer WebGL2, fallback Canvas2D | `source/page/renderer.js` | V both |

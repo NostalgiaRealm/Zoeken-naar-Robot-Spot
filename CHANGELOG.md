@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0 — 2026-12-03
+
+Desktop builds for Linux, Windows and macOS, cleaner text, and the game's icon. [Release notes](docs/releases/1.1.0.md).
+
+### Added
+
+- Desktop apps (Electron 45): Linux AppImage and tar.gz, Windows installer, macOS dmg for Apple Silicon and Intel. They run the same web build from a local `robotspot://` origin, offline, with drive C: kept in the app's profile.
+- Closing the desktop window closes the program as on Windows: the active program gets Alt+F4, so the game asks its own questions and saves before the window closes.
+- The game's own icon, `MBWIN.ICO` from the disc, as the website's favicon and, scaled by pixel replication, as the desktop icon.
+
+### Fixed
+
+- Garbled text: the substitute letters of the Windows 3.1 raster fonts (dialogs, menus, message boxes, status bar, Sommenmaker) had uneven stroke weights and smeared shapes. They are now pre-rendered 1-bit bitmaps (FreeType hinted monochrome) in the original cell sizes and advance widths, in the browser and on the desktop. Differing pixels against Windows 3.1: sign-in 1734 → 1430, Vuilnis Vernietigen 1873 → 1717.
+
 ## 1.0.0 — 2026-12-03
 
 First release: the browser port of *Zoeken naar Robot Spot* (A.W. Bruna, Dutch Windows 3.1 edition of Davidson's *Math Blaster Episode I*, 1996) and the decompilation it is built on. [Release notes](docs/releases/1.0.0.md).

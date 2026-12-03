@@ -1,0 +1,60 @@
+{
+  "source": "original-game-decompiled/original/disc-packard-bell/files/MBWIN.ICO",
+  "sourceSha256": "10c3a1d07feca75ac6420a7af6a73dfb319c573f1febcbd21fd86ae89f35a44f",
+  "sourceBytes": 790,
+  "sourceImage": {
+    "width": 32,
+    "height": 32,
+    "bitsPerPixel": 4,
+    "format": "uncompressed paletted DIB plus 1-bit AND mask",
+    "transparentPixels": 233,
+    "opaquePixels": 791,
+    "rgbaSha256": "dbd1e3caecfa138a65134984bf8f53e4ac175574f5ca97033892d5cba20cd27a"
+  },
+  "conversion": "Original palette RGB and binary transparency preserved. Nearest-neighbor pixel replication only; no smoothing, padding, redrawing, or synthesized detail. Original 32px DIB retained byte-for-byte inside ICO.",
+  "formats": {
+    "icon.png": {
+      "width": 512,
+      "height": 512
+    },
+    "icon.ico": {
+      "sizes": [
+        32,
+        48,
+        64,
+        128,
+        256
+      ]
+    },
+    "icon.icns": {
+      "records": [
+        {
+          "type": "ic08",
+          "size": 256
+        },
+        {
+          "type": "ic09",
+          "size": 512
+        },
+        {
+          "type": "ic10",
+          "size": 1024
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "icon.png": {
+      "bytes": 5917,
+      "sha256": "9fddd360374d2b474942ce06817cafc5f851f772a32f6e1b4a7546dcfcc15476"
+    },
+    "icon.ico": {
+      "bytes": 4810,
+      "sha256": "f9e03642a473e7adf8bcd2a817532363c38bf05e87748a17e33a225a5da1f813"
+    },
+    "icon.icns": {
+      "bytes": 29102,
+      "sha256": "4213fed077b6f7199a74998f88de2dc4f895b566242e5be85e0bd77bf68dca51"
+    }
+  }
+}

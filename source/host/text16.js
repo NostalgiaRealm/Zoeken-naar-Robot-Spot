@@ -1,11 +1,13 @@
 // Text for GDI: logical fonts -> pixel metrics and 1-bit glyph masks. The original Windows 3.1 raster fonts
 // (System, MS Sans Serif, Helv) are Microsoft files and are not shipped; substitutes are Liberation fonts
-// (SIL OFL) rasterised without anti-aliasing. Metrics of the raster faces used by the game's dialogs follow
+// (SIL OFL). For the raster faces their glyphs are pre-rendered bitmaps (tools/font-glyphs.py: FreeType hinted monochrome)
+// placed in the original advance widths; other faces are drawn by the canvas without anti-aliasing. Metrics of the raster faces used by the game's dialogs follow
 // Windows 3.1 at 96 dpi (System 16 px cell / 7 px average; MS Sans Serif 8 pt 13 px cell), so dialog layouts
 // (dialog base units 6x13, confirmed with the Wine reference run) are the original ones.
 
 import { toCP1252 } from './machine16.js';
 import RASTER from './raster-widths.json' with { type: 'json' };
+import GLYPHS from './raster-glyphs.json' with { type: 'json' };
 
 // The raster faces keep the advance widths, ascent and internal leading of the original Windows 3.1 font files
 // (tools/font-widths.py reads them from VGASYS.FON and SSERIFE.FON); a substitute glyph wider than the original advance
@@ -63,7 +65,8 @@ export class TextEngine {
     const ascent = rs ? rs.ascent : d.raster && cell === d.cell ? d.ascent : Math.round(cell * 0.8);
     f = { css, cell, em, ascent, descent: cell - ascent, bold, italic: !!lf.italic, underline: !!lf.underline, strike: !!lf.strike,
       fixed: !!d.fixed, widthReq: lf.width | 0, face: lf.face || 'System', ave: rs ? rs.ave : d.raster && cell === d.cell ? d.ave : 0, widths: new Map(),
-      adv: rs ? rs.widths : null, advDefault: rs ? rs.widths[rs.default] || rs.ave : 0, synthBold };
+      adv: rs ? rs.widths : null, advDefault: rs ? rs.widths[rs.default] || rs.ave : 0, synthBold,
+      glyphs: rs && !lf.italic ? GLYPHS[rface]?.[String(rs.cell)] || null : null };
     if (!f.ave) f.ave = Math.max(1, Math.round(this.measure(f, 'x')));
     if (synthBold) f.ave += 1;   // GDI's emboldening widens every raster character by one pixel (tmAveCharWidth too)
     this.cache.set(key, f);
@@ -93,6 +96,23 @@ export class TextEngine {
   rasterize(f, s) {
     const w = Math.max(1, this.extent(f, s)), h = f.cell;
     const bits = new Uint8Array(w * h);
+    if (f.glyphs) {   // raster face: pre-rendered bitmaps in the original advance widths
+      let x = 0;
+      for (const ch of s) {
+        const cw = this.charWidth(f, ch), g = f.glyphs[toCP1252(ch.charCodeAt(0))];
+        if (g) {
+          const [bear, gw, above, gh, hex] = g, tw = f.synthBold ? Math.max(1, cw - 1) : cw;   // room for the overstrike
+          const ox = x + (gw >= tw ? 0 : Math.max(0, Math.min(bear, tw - gw))), top = f.ascent - above;
+          hex.split('.').forEach((row, r) => {
+            const y = top + r; if (y < 0 || y >= h) return;
+            const v = parseInt(row, 16);
+            for (let k = 0; k < gw; k++) if ((v >> (gw - 1 - k)) & 1 && ox + k < w) bits[y * w + ox + k] = 1;
+          });
+        }
+        x += cw;
+      }
+      return this.finish(f, w, h, bits);
+    }
     if (!this.ctx) {   // headless: outline boxes so layouts stay visible in test dumps
       let x = 0;
       for (const ch of s) { const cw = this.charWidth(f, ch); if (ch !== ' ') for (let y = f.cell - f.em; y < f.ascent; y++) for (let k = 1; k < cw - 1; k++) if (y === f.cell - f.em || y === f.ascent - 1 || k === 1 || k === cw - 2) bits[y * w + x + k] = 1; x += cw; }
@@ -114,6 +134,9 @@ export class TextEngine {
     }
     const img = c.getImageData(0, 0, w, h).data;
     for (let i = 0; i < w * h; i++) bits[i] = img[i * 4 + 3] >= 110 ? 1 : 0;
+    return this.finish(f, w, h, bits);
+  }
+  finish(f, w, h, bits) {
     if (f.synthBold) for (let y = 0; y < h; y++) for (let x = w - 1; x > 0; x--) bits[y * w + x] |= bits[y * w + x - 1];
     if (f.underline) for (let k = 0; k < w; k++) bits[Math.min(h - 1, f.ascent + 1) * w + k] = 1;
     if (f.strike) for (let k = 0; k < w; k++) bits[Math.round(f.ascent * 0.65) * w + k] = 1;

@@ -1,10 +1,13 @@
 {
   "name": "zoekennaarrobotspot-port",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Browser port of Zoeken naar Robot Spot (1996), the original Windows 3.1 programs recompiled to WebAssembly",
+  "description": "Browser and desktop port of Zoeken naar Robot Spot (1996), the original Windows 3.1 programs recompiled to WebAssembly",
+  "main": "electron/main.mjs",
+  "desktopName": "zoekennaarrobotspot.desktop",
   "author": "NostalgiaRealm",
+  "homepage": "https://github.com/NostalgiaRealm/Zoeken-naar-Robot-Spot",
   "license": "UNLICENSED",
   "scripts": {
     "recompile": "${ZRS_PYTHON:-python3} -I tools/recomp/build.py",
@@ -15,9 +18,17 @@
     "preview": "node tools/serve.mjs --dist",
     "test:node": "node tools/host-test/run-node.mjs",
     "bench": "node tools/benchmark.mjs",
-    "release:archives": "node tools/package-release.mjs"
+    "release:archives": "node tools/package-release.mjs",
+    "desktop": "npm run prepare:game && npm run bundle && electron .",
+    "desktop:icons": "node tools/prepare-desktop-icons.mjs",
+    "desktop:prepare": "npm run build && node tools/prepare-desktop-icons.mjs --check",
+    "desktop:linux": "npm run desktop:prepare && electron-builder --linux --x64 --publish never",
+    "desktop:win": "npm run desktop:prepare && electron-builder --win --x64 --publish never",
+    "check:desktop": "node tools/check-desktop.mjs"
   },
   "devDependencies": {
+    "electron": "45.3.2",
+    "electron-builder": "26.18.0",
     "esbuild": "0.28.2",
     "playwright": "1.58.2"
   }

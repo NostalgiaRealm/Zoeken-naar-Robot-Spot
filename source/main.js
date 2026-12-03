@@ -382,6 +382,20 @@ $('#reset-btn').onclick = async () => {
   await drive.reset(); location.reload();
 };
 
+// For the desktop shell: closing its window asks the program to close as Windows would (Alt+F4 to the active
+// program, so the game's own Afsluiten questions and saves run), and reports when every program has ended.
+window.__game = {
+  state: () => ({ running: runners.some(r => !r.exited) }),
+  close() {
+    if (!active || active.exited) return false;
+    window.dispatchEvent(new Event('focus'));
+    // spaced like real keystrokes: the host reads the Alt state when it handles F4
+    const r = active, evs = [{ type: 'keydown', vk: 0x12, ch: 0, scan: 0x38 }, { type: 'keydown', vk: 0x73, ch: 0, scan: 0x3e },
+      { type: 'keyup', vk: 0x73, scan: 0x3e }, { type: 'keyup', vk: 0x12, scan: 0x38 }];
+    evs.forEach((ev, i) => setTimeout(() => { if (!r.exited) r.input(ev); }, i * 60));
+    return true;
+  },
+};
 function showEnded(r) {
   $('#ended-title').textContent = `${r.info.title} is afgesloten.`;
   $('#ended').hidden = false; document.title = 'Zoeken naar robot Spot';

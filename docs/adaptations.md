@@ -10,7 +10,7 @@ The game logic, graphics, sounds, music, Dutch texts and dialogs are the origina
 | Install | `INSTAL.EXE` creates `C:\MBWINCD\` and `C:\WINDOWS\MB4.INI` | Created on first start with the same contents (`source/page/storage.js`) | Installer not needed in a browser |
 | Drive C: | Hard disk | IndexedDB `zoekennaarrobotspot-cdrive`; zip import/export | Persistence in the browser |
 | Drive D: | CD-ROM | Read-only files fetched from `game/d/` | — |
-| Fonts | Windows 3.1 raster fonts (System, MS Sans Serif) and TrueType Arial/Times | Liberation Sans/Serif/Mono with the **original raster advance widths** from VGASYS.FON/SSERIFE.FON (numbers only); bold synthesized where the raster face has no bold | Microsoft font files are not redistributed |
+| Fonts | Windows 3.1 raster fonts (System, MS Sans Serif) and TrueType Arial/Times | Raster faces: Liberation Sans glyphs pre-rendered as 1-bit bitmaps (FreeType hinted monochrome, `tools/font-glyphs.py`) in the **original cell sizes and advance widths** from VGASYS.FON/SSERIFE.FON (numbers only); bold synthesized where the raster face has no bold. TrueType: Liberation Sans/Serif/Mono drawn by the canvas without smoothing | Microsoft font files are not redistributed |
 | Dialog font | Template font, created bold by Windows 3.1 | Bold, base units and MulDiv rounding as measured on Windows 3.1 (not an adaptation; listed because the face is substituted) | — |
 | Help | WinHelp 3.1 window | Text viewer with topic list; context ids map to the original topics; no formatting, hotspots or pictures | WinHelp not available |
 | Printing | Printer driver (RGB device) | Print overlay: browser print or PNG; the page is 8-bit, DIBs map to the nearest of the 256 system-palette colours | Single palette-based GDI model |
@@ -22,6 +22,8 @@ The game logic, graphics, sounds, music, Dutch texts and dialogs are the origina
 | WIN.INI | User's international settings and colours | No intl section: default (US) formats; system colours are those of the reference Windows 3.1 install (sky-blue caption, cream window background) | Matches the comparison reference |
 | Output | 640×480 256 colours | Scaled, letter-boxed, palette in a WebGL2 shader (Canvas2D fallback); resolution presets and render scale | Modern displays |
 | Input | Mouse + keyboard | Also touch taps and an on-screen number keypad | Phones/tablets |
+| Desktop window | Program window on the Windows desktop; Alt+F4 / close asks the program to end | Electron app (Linux, Windows, macOS) with the web build; closing the window sends Alt+F4 to the active program and closes when it has ended | Desktop packages like the other ports |
+| Favicon / app icon | `MBWIN.ICO` (installer's Program Manager icon) | The same file as the page's favicon; desktop icons scaled from it by pixel replication | — |
 | Focus | Game keeps running | Pauses when the tab is hidden or (optional) unfocused; state kept | Battery, audio |
 
 ## Gaps

@@ -16,7 +16,9 @@ The repository holds the port and the decompile; `.gitignore` decides what stays
 
 1. Set `version` in `package.json`, add the `## <version>` section to `CHANGELOG.md` and write `docs/releases/<version>.md`.
 2. Commit, tag `v<version>`, push the branch and the tag to `origin` (GitHub) and `gitlab`.
-3. `npm run release:archives` (`tools/package-release.mjs`): builds and writes `release/<version>/` with the web zip, source and decompile archives, changelog section, `BUILD-INFO`, `SHA256SUMS.txt`.
-4. Check: unpack the source archive elsewhere, `npm ci && npm run build`, and compare its `dist/` tree hash with `distTreeSha256` in BUILD-INFO.
-5. `tools/publish-release.sh <version>`: verifies the sums, creates the GitHub release with all files, uploads them to GitLab's generic package registry and creates the GitLab release linking them.
-6. Verify each host on its own: release present, asset count, download one asset and check it against `SHA256SUMS.txt`.
+3. `npm run desktop:linux` and `npm run desktop:win` (Wine on the path): packages and `integrity-*.json` in `release/<version>/`; the afterPack step fails if the packaged game differs from `dist/`.
+4. `npm run release:archives` (`tools/package-release.mjs`): web zip, source and decompile archives, changelog section, `BUILD-INFO`.
+5. Checks: `node tools/check-desktop.mjs --exe release/<version>/linux-unpacked/zoekennaarrobotspot` under an X server (Xvfb) or with `--headless`; unpack the source archive elsewhere, `npm ci && npm run build`, compare the `dist/` tree hash with `distTreeSha256`.
+6. `gh release create v<version> --draft --verify-tag`, then `gh workflow run macos-release.yml -f tag=v<version>` and wait for it: it adds the two `.dmg` files and `integrity-darwin-*.json` to the draft.
+7. `tools/publish-release.sh <version>`: fetches the macOS files, writes `SHA256SUMS.txt`, uploads everything to the GitHub draft and publishes it, uploads to GitLab's generic package registry and creates the GitLab release.
+8. Verify each host on its own: release present, asset count, downloads checked against `SHA256SUMS.txt`.

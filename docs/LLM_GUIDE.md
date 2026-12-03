@@ -35,4 +35,6 @@ Read `README.md`, then `original-game-decompiled/LLM_GUIDE.md` for the binaries.
 - Dialog template fonts are GDI font objects (type 6); MB4EDIT needs MB4DLL.DLL in its program.
 - A saved mission is the `[<student>]` section of `C:\MBWINCD\MB4.INI` (`Short …` = Kleine, `Long …` = Grote opdracht). `Short activity`: 5 briefing, 0 WANTED, 1 VV, 2 GR, 3 GZ, 4 SM. Diploma dialog 146 is created at MB4 `1018:5b0f`.
 - Win 3.1 measurements used by the host (from `validation/win31-reference/`): maximized captioned window (−1,−1)…(643,483); dialog text bold; menu item height 18.
+- Text of the raster faces is drawn from `source/host/raster-glyphs.json` (pre-rendered by `tools/font-glyphs.py`), not the canvas; regenerate it after changing fonts or `raster-widths.json`.
+- Desktop shell: `electron/` (scheme `robotspot://game/`, COOP/COEP); window close → `window.__game.close()` in `source/main.js` (Alt+F4 to the active program).
 - Static colours come from the reference driver `S3VSND.DRV` (table at file offset 0x29164); its sky blue is (164,200,240). DOSBox Staging screenshots are RGB and 6-bit, so palette-slot questions are answered from driver data plus the harness `--pixel` palette dump.
