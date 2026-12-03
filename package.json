@@ -14,7 +14,8 @@
     "build": "node tools/build.mjs",
     "preview": "node tools/serve.mjs --dist",
     "test:node": "node tools/host-test/run-node.mjs",
-    "bench": "node tools/benchmark.mjs"
+    "bench": "node tools/benchmark.mjs",
+    "release:archives": "node tools/package-release.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

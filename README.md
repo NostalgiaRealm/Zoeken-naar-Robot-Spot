@@ -6,6 +6,8 @@ Live: https://games.nostalgiarealm.com/zoekennaarrobotspot/
 
 Source: https://github.com/NostalgiaRealm/Zoeken-naar-Robot-Spot · https://gitlab.com/Nostalgia_Realm/Zoeken-naar-Robot-Spot
 
+Releases: [GitHub](https://github.com/NostalgiaRealm/Zoeken-naar-Robot-Spot/releases) · [GitLab](https://gitlab.com/Nostalgia_Realm/Zoeken-naar-Robot-Spot/-/releases) · [changelog](CHANGELOG.md) · how to release: [docs/releasing.md](docs/releasing.md)
+
 | Program | Original | Wasm | Functions lifted |
 |---|---|---|---|
 | Game | `MB4.EXE` + `WANIM.DLL` + `MB4DLL*.DLL` (bitmap banks) | `game/mb4.wasm` | 1834 / 1834 |

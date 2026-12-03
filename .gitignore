@@ -53,3 +53,6 @@ original-game-decompiled/original/disc-packard-bell/files/*
 !original-game-decompiled/original/disc-packard-bell/files/MESSAGE4.TXT
 !original-game-decompiled/original/disc-packard-bell/files/MYRES.DLL
 !original-game-decompiled/original/disc-packard-bell/files/WANIM.DLL
+
+# Release assets (tools/package-release.mjs)
+release/
