@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Launch check of a desktop build (Linux): the page loads from robotspot:// cross-origin isolated, the game boots
 // to the sign-in, a student signs in, Vuilnis Vernietigen shows sums and the answers typed reach the game; then closing the
-// window runs the game's own exit (Alt+F4, its question answered) and a second start with the same profile finds the student again (drive C: persisted). A launch check: it does not play
+// window runs the game's own exit (Alt+F4, its question answered) and a second start with the same profile finds the student again (drive C: persisted), and
+// Schaling Naaste buur at a fixed resolution fits and fixes the window (released in full screen and by the bilinear filter). A launch check: it does not play
 // a mission through and says nothing about Windows or macOS.
 //   node tools/check-desktop.mjs --exe release/1.1.0/linux-unpacked/zoekennaarrobotspot [--out validation/desktop/linux] [--headless]
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -101,12 +102,45 @@ const click = async (page, [x, y]) => {
     };
   })), 15000).catch(() => false);
   await within(page.screenshot({ path: join(out, 'signin-again.png') }), 5000).catch(() => {});
+  // Schaling: nearest neighbour at a fixed resolution fits the window's inner area to the rendering resolution and
+  // fixes its size; full screen is left alone and leaving it restores the fit; the bilinear filter frees the window.
+  const set = (scaling, resolution) => page.evaluate(([a, b]) => {
+    for (const [id, v] of [['#res', b], ['#scaling', a]]) { const e = document.querySelector(id); e.value = v; e.dispatchEvent(new Event('change')); }
+  }, [scaling, resolution]).then(() => page.waitForTimeout(1500));
+  const win = () => app.evaluate(({ BrowserWindow }) => { const w = BrowserWindow.getAllWindows()[0];
+    return { content: w.getContentSize(), resizable: w.isResizable(), fullScreen: w.isFullScreen() }; });
+  const view = () => page.evaluate(() => ({ dpr: devicePixelRatio, inner: [innerWidth, innerHeight], buffer: __zrs.buffer,
+    stage: __zrs.stage, shown: document.querySelector('#res-out').textContent }));
+  // colours in a screenshot of the stage: nearest neighbour shows palette colours only, the bilinear edges add blends
+  const colours = async () => { const png = (await page.screenshot()).toString('base64');
+    return page.evaluate(async b64 => {
+      const bm = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
+      const c = new OffscreenCanvas(bm.width, bm.height), g = c.getContext('2d'); g.drawImage(bm, 0, 0);
+      const d = g.getImageData(0, 0, bm.width, bm.height).data, seen = new Set();
+      for (let y = 0, i = 0; y < bm.height; y++) for (let x = 0; x < bm.width; x++, i += 4)
+        if (!(x >= bm.width - 60 && y < 60)) seen.add(d[i] << 16 | d[i + 1] << 8 | d[i + 2]);   // without the menu button
+      return seen.size;
+    }, png); };
+  const scaling = report.checks.scaling = {};
+  await set('nearest', '640x480'); scaling.nearest640 = { window: await win(), view: await view() };
+  await set('nearest', '960x720'); scaling.nearest960 = { window: await win(), view: await view(), colours: await colours() };
+  await within(page.screenshot({ path: join(out, 'nearest-960x720.png') }), 5000).catch(() => {});
+  await page.evaluate(() => window.zrsDesktop.toggleFullScreen()); await page.waitForTimeout(2500);
+  scaling.fullScreen = { window: await win(), view: await view() };
+  await page.evaluate(() => window.zrsDesktop.toggleFullScreen()); await page.waitForTimeout(2500);
+  scaling.afterFullScreen = { window: await win(), view: await view() };
+  await set('sharp', '960x720'); scaling.sharp960 = { window: await win(), view: await view(), colours: await colours() };
+  await set('sharp', 'auto');
+  const fit = (r, w, h) => r.window.resizable === false && r.view.buffer[0] === w && r.view.buffer[1] === h
+    && r.window.content[0] === Math.round(w / r.view.dpr) && r.window.content[1] === Math.round(h / r.view.dpr);
+  scaling.pass = fit(scaling.nearest640, 640, 480) && fit(scaling.nearest960, 960, 720) && fit(scaling.afterFullScreen, 960, 720)
+    && scaling.sharp960.window.resizable === true && scaling.nearest960.colours <= 256;
   app.process().kill('SIGKILL');
 }
 rmSync(profile, { recursive: true, force: true });
 
 const c = report.checks;
-report.pass = !report.errors.length && !report.http.length && c.crossOriginIsolated && c.sumsAnswered.length >= 3 && c.closedThroughGame && c.studentKept;
+report.pass = !report.errors.length && !report.http.length && c.crossOriginIsolated && c.sumsAnswered.length >= 3 && c.closedThroughGame && c.studentKept && c.scaling?.pass;
 writeFileSync(join(out, 'summary.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report, null, 2));
 process.exit(report.pass ? 0 : 1);

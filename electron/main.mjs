@@ -1,4 +1,4 @@
-import {app,BrowserWindow,Menu,dialog,protocol,session} from 'electron';
+import {app,BrowserWindow,Menu,dialog,ipcMain,protocol,screen,session} from 'electron';
 import {mkdirSync} from 'node:fs';
 import path from 'node:path';
 import {assertGameRuntime,createGameProtocolHandler} from './game-protocol.mjs';
@@ -65,14 +65,51 @@ function attachGracefulClose(window){
   });
 }
 
+// Nearest neighbour at a fixed resolution (the page's Schaling and Resolutie settings): the inner area of the window
+// is the rendering resolution, one screen pixel per rendered pixel, and the window keeps that size. Full screen is
+// left alone; leaving it restores the fitted size. A resolution larger than the screen's work area is not fitted.
+const fits=new WeakMap();
+function applyFit(window){
+  if(window.isDestroyed()||window.isFullScreen())return;
+  const size=fits.get(window);
+  window.setResizable(true);window.setMaximizable(true);
+  if(!size)return;
+  const [outerW,outerH]=window.getSize(),[innerW,innerH]=window.getContentSize();
+  const width=Math.round(size.width),height=Math.round(size.height);
+  const area=screen.getDisplayMatching(window.getBounds()).workArea;
+  if(width+outerW-innerW>area.width||height+outerH-innerH>area.height)return;
+  if(window.isMaximized())window.unmaximize();
+  window.setContentSize(width,height);
+  const b=window.getBounds();
+  window.setPosition(Math.min(Math.max(b.x,area.x),area.x+area.width-b.width),Math.min(Math.max(b.y,area.y),area.y+area.height-b.height));
+  window.setResizable(false);window.setMaximizable(false);
+}
+function toggleFullScreen(window){
+  if(window.isFullScreen()){window.setFullScreen(false);return;}
+  window.setResizable(true);   // some window managers refuse full screen to a fixed-size window
+  window.setFullScreen(true);
+}
+ipcMain.on('zrs:fit',(event,size)=>{
+  const window=BrowserWindow.fromWebContents(event.sender);
+  if(!window||!isGameNavigation(event.senderFrame?.url))return;
+  const ok=size&&[size.width,size.height].every(v=>Number.isFinite(v)&&v>=160&&v<=16384);
+  fits.set(window,ok?{width:size.width,height:size.height}:null);
+  applyFit(window);
+});
+ipcMain.on('zrs:fullscreen',event=>{
+  const window=BrowserWindow.fromWebContents(event.sender);
+  if(window&&isGameNavigation(event.senderFrame?.url))toggleFullScreen(window);
+});
+
 const startURL=launchURL(process.argv);
 function createWindow(paths){
   const window=new BrowserWindow({title:APP_NAME,icon:paths.icon,width:1280,height:960,
-    minWidth:640,minHeight:480,backgroundColor:'#000000',show:false,
-    webPreferences:{...RENDERER_PREFERENCES}});
+    minWidth:320,minHeight:240,backgroundColor:'#000000',show:false,
+    webPreferences:{...RENDERER_PREFERENCES,preload:path.join(import.meta.dirname,'preload.cjs')}});
   mainWindow=window;
   window.once('ready-to-show',()=>window.show());
   attachGracefulClose(window);
+  window.on('leave-full-screen',()=>setTimeout(()=>applyFit(window),50));
   window.on('closed',()=>{if(mainWindow===window)mainWindow=null;});
   window.on('page-title-updated',event=>event.preventDefault());
   window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
@@ -82,7 +119,7 @@ function createWindow(paths){
   window.webContents.on('will-attach-webview',event=>event.preventDefault());
   window.webContents.on('before-input-event',(event,input)=>{
     if(input.type==='keyDown'&&input.key==='F11'){
-      event.preventDefault();if(!input.isAutoRepeat)window.setFullScreen(!window.isFullScreen());
+      event.preventDefault();if(!input.isAutoRepeat)toggleFullScreen(window);
     }
   });
   window.loadURL(startURL).catch(error=>{
@@ -121,7 +158,8 @@ app.whenReady().then(async()=>{
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     ...(mac?[{role:'appMenu',label:APP_NAME}]:[{label:'Spel',submenu:[{role:'quit',label:'Stoppen'}]}]),
     {label:'Bewerken',submenu:[{role:'undo'},{role:'redo'},{type:'separator'},{role:'cut'},{role:'copy'},{role:'paste'},{role:'selectAll'}]},
-    {label:'Beeld',submenu:[{role:'togglefullscreen',label:'Volledig scherm',accelerator:mac?'Control+Command+F':'F11'}]},
+    {label:'Beeld',submenu:[{label:'Volledig scherm',accelerator:mac?'Control+Command+F':'F11',
+      click:(item,window)=>{if(window)toggleFullScreen(window);}}]},
     ...(mac?[{role:'windowMenu'}]:[]),
   ]));
   runtimePaths=paths;

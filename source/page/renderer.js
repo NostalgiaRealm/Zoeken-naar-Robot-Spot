@@ -1,6 +1,6 @@
 // Shows the 640x480 palette screen with WebGL2: palette indices and the system palette as textures, looked up and
-// scaled in the fragment shader ("sharp bilinear": square pixels, edges blended over one output pixel), fitted 4:3
-// into the viewport buffer.
+// scaled in the fragment shader, fitted 4:3 into the viewport buffer. Two filters: "sharp bilinear" (square pixels,
+// edges blended over one output pixel) and nearest neighbour (every output pixel takes one source pixel).
 import { W, H } from '../channel.js';
 
 const VS = `#version 300 es
@@ -8,10 +8,11 @@ in vec2 p; out vec2 uv;
 void main() { uv = vec2(p.x * 0.5 + 0.5, 0.5 - p.y * 0.5); gl_Position = vec4(p, 0.0, 1.0); }`;
 const FS = `#version 300 es
 precision highp float; precision highp usampler2D;
-uniform usampler2D idx; uniform sampler2D pal; uniform vec2 scale;
+uniform usampler2D idx; uniform sampler2D pal; uniform vec2 scale; uniform bool nearest;
 in vec2 uv; out vec4 o;
 vec3 col(ivec2 q) { q = clamp(q, ivec2(0), ivec2(${W - 1}, ${H - 1})); uint i = texelFetch(idx, q, 0).r; return texelFetch(pal, ivec2(int(i), 0), 0).rgb; }
 void main() {
+  if (nearest) { o = vec4(col(ivec2(floor(uv * vec2(${W}.0, ${H}.0)))), 1.0); return; }
   vec2 t = uv * vec2(${W}.0, ${H}.0) - 0.5;
   ivec2 b = ivec2(floor(t)); vec2 f = fract(t);
   vec2 r = clamp((f - 0.5) * scale + 0.5, 0.0, 1.0);
@@ -35,10 +36,10 @@ export class Renderer {
     this.idxTex = this.tex(0, gl.R8UI, W, H, gl.RED_INTEGER);
     this.palTex = this.tex(1, gl.RGBA8, 256, 1, gl.RGBA);
     gl.uniform1i(gl.getUniformLocation(pr, 'idx'), 0); gl.uniform1i(gl.getUniformLocation(pr, 'pal'), 1);
-    this.uScale = gl.getUniformLocation(pr, 'scale');
+    this.uScale = gl.getUniformLocation(pr, 'scale'); this.uNearest = gl.getUniformLocation(pr, 'nearest');
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     this.pal = new Uint8Array(256 * 4).fill(255); this.lastPal = new Uint8Array(768); this.palValid = false;
-    this.stage = { x: 0, y: 0, w: W, h: H };
+    this.stage = { x: 0, y: 0, w: W, h: H }; this.nearest = false;
   }
   tex(unit, ifmt, w, h, fmt) {
     const gl = this.gl, t = gl.createTexture();
@@ -77,13 +78,13 @@ export class Renderer {
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.viewport(s.x, this.canvas.height - s.y - s.h, s.w, s.h);
-    gl.uniform2f(this.uScale, s.w / W, s.h / H);
+    gl.uniform2f(this.uScale, s.w / W, s.h / H); gl.uniform1i(this.uNearest, this.nearest ? 1 : 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 }
 
 /** Canvas 2D fallback when WebGL2 is missing: palette lookup on the CPU, nearest upscale to a whole multiple,
- * then one smoothed scale to the stage (the same "sharp bilinear" look). */
+ * then one smoothed scale to the stage (the same "sharp bilinear" look), or one unsmoothed scale for nearest. */
 export class Renderer2D {
   constructor(canvas) {
     this.canvas = canvas; this.ctx = canvas.getContext('2d', { alpha: false });
@@ -92,7 +93,7 @@ export class Renderer2D {
     this.sctx = this.src.getContext('2d', { alpha: false });
     this.img = this.sctx.createImageData(W, H); this.px = new Uint32Array(this.img.data.buffer);
     this.lut = new Uint32Array(256); this.up = document.createElement('canvas'); this.uctx = this.up.getContext('2d', { alpha: false });
-    this.k = 0; this.stage = { x: 0, y: 0, w: W, h: H };
+    this.k = 0; this.stage = { x: 0, y: 0, w: W, h: H }; this.nearest = false;
   }
   upload(frame) {
     const p = frame.subarray(W * H, W * H + 768), lut = this.lut;
@@ -113,6 +114,7 @@ export class Renderer2D {
   draw() {
     const g = this.ctx, s = this.stage;
     g.fillStyle = '#000'; g.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    if (this.nearest) { g.imageSmoothingEnabled = false; g.drawImage(this.src, s.x, s.y, s.w, s.h); return; }
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'medium';
     g.drawImage(this.k > 1 ? this.up : this.src, s.x, s.y, s.w, s.h);
   }

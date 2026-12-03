@@ -17,7 +17,7 @@ const SETTINGS_KEY = 'zoekennaarrobotspot.settings';
 const PROGRAMS = { 'MB4.EXE': { id: 'mb4', title: 'Zoeken naar robot Spot' }, 'MB4EDIT.EXE': { id: 'mb4edit', title: 'Sommenmaker' }, 'MB4RECS.EXE': { id: 'mb4recs', title: 'Resultaten' } };
 const RESOLUTIONS = { auto: 0, '640x480': 480, '960x720': 720, '1280x960': 960, '1920x1440': 1440 };
 
-const settings = Object.assign({ resolution: 'auto', renderScale: 100, pauseOnBlur: true, keypad: 'auto', muted: false },
+const settings = Object.assign({ resolution: 'auto', renderScale: 100, scaling: 'sharp', pauseOnBlur: true, keypad: 'auto', muted: false },
   JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'));
 const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 
@@ -129,10 +129,15 @@ function layout() {
     const stageCssH = Math.min(css.height, css.width * 3 / 4);
     const k = target / stageCssH * scale; bw = css.width * k; bh = css.height * k;
   }
+  const nearest = settings.scaling === 'nearest';
+  renderer.nearest = nearest; renderer.dirtyDraw = -1;
+  canvas.style.imageRendering = nearest ? 'pixelated' : '';   // a buffer that is not device-sized is scaled unsmoothed too
   renderer.resize(Math.round(bw), Math.round(bh));
   const s = renderer.stage, kx = css.width / canvas.width, ky = css.height / canvas.height;
   stats.stageCss = { x: s.x * kx, y: s.y * ky, w: s.w * kx, h: s.h * ky };
   stats.buffer = [canvas.width, canvas.height];
+  stats.stage = { w: s.w, h: s.h };
+  $('#res-out').textContent = `${s.w} × ${s.h} (${+(s.w / W).toFixed(2)}×)`;
   placeKeypad();
   applyCursor();
 }
@@ -310,12 +315,24 @@ $('#readme-btn').onclick = async () => {
   $('#readme-text').textContent = t; $('#readme').hidden = false;
 };
 $('#readme-close').onclick = () => { $('#readme').hidden = true; };
-$('#fs-btn').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {}); };
+$('#fs-btn').onclick = () => { if (desktop) desktop.toggleFullScreen(); else if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {}); };
 
 const resSel = $('#res'), scaleIn = $('#scale'), scaleOut = $('#scale-out');
 resSel.value = settings.resolution; scaleIn.value = settings.renderScale; scaleOut.textContent = settings.renderScale + '%';
-resSel.onchange = () => { settings.resolution = resSel.value; saveSettings(); layout(); };
-scaleIn.oninput = () => { settings.renderScale = +scaleIn.value; scaleOut.textContent = scaleIn.value + '%'; saveSettings(); layout(); };
+const scalingSel = $('#scaling'); scalingSel.value = settings.scaling;
+resSel.onchange = () => { settings.resolution = resSel.value; saveSettings(); layout(); fitWindow(); };
+scaleIn.oninput = () => { settings.renderScale = +scaleIn.value; scaleOut.textContent = scaleIn.value + '%'; saveSettings(); layout(); fitWindow(); };
+scalingSel.onchange = () => { settings.scaling = scalingSel.value; saveSettings(); layout(); fitWindow(); };
+
+// Desktop shell (electron/preload.cjs): with nearest neighbour and a fixed resolution the window's inner size is the
+// rendering resolution, one screen pixel per rendered pixel; outside full screen only (the shell keeps that apart).
+const desktop = window.zrsDesktop || null;
+function fitWindow() {
+  if (!desktop) return;
+  const lines = RESOLUTIONS[settings.resolution] || 0, dpr = window.devicePixelRatio || 1;
+  const h = Math.round(lines * Math.max(25, Math.min(200, settings.renderScale)) / 100), w = Math.round(h * W / H);
+  desktop.fit(settings.scaling === 'nearest' && lines ? { width: w / dpr, height: h / dpr } : null);
+}
 $('#blur-pause').checked = settings.pauseOnBlur;
 $('#blur-pause').onchange = e => { settings.pauseOnBlur = e.target.checked; saveSettings(); };
 $('#kp-toggle').onchange = e => { settings.keypad = e.target.checked ? 'on' : 'off'; saveSettings(); placeKeypad(); };
@@ -419,9 +436,9 @@ async function main() {
   new ResizeObserver(layout).observe(canvas);
   window.addEventListener('resize', layout);
   screen.orientation?.addEventListener?.('change', layout);
-  const watchDpr = () => matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => { layout(); watchDpr(); }, { once: true });
+  const watchDpr = () => matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => { layout(); fitWindow(); watchDpr(); }, { once: true });
   watchDpr();
-  layout();
+  layout(); fitWindow();
   await drive.load();
   requestAnimationFrame(frameLoop);
   const start = params.get('program');

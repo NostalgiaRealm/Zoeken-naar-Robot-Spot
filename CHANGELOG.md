@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 — 2026-12-03
+
+Nearest-neighbour scaling, and desktop windows sized to the rendering resolution. [Release notes](docs/releases/1.2.0.md).
+
+### Added
+
+- Menu option *Schaling*: *Scherp (bilineair)* as before, or *Naaste buur* (nearest neighbour, every screen pixel one game pixel, no blended edges). The resolution the game is drawn at is shown beside it.
+- Desktop apps: with *Naaste buur* and a fixed resolution (640×480 … 1920×1440 × render scale), the window's inner area is sized to that resolution, one screen pixel per rendered pixel, and keeps that size; full screen is not affected, and leaving it restores the fitted window.
+
 ## 1.1.0 — 2026-12-03
 
 Desktop builds for Linux, Windows and macOS, cleaner text, and the game's icon. [Release notes](docs/releases/1.1.0.md).

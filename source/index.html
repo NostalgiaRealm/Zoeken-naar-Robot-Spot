@@ -45,6 +45,11 @@
         <option value="1920x1440">1920 × 1440</option>
       </select></label>
     <label>Renderschaal <input id="scale" type="range" min="25" max="200" step="5"> <output id="scale-out"></output></label>
+    <label>Schaling
+      <select id="scaling">
+        <option value="sharp">Scherp (bilineair)</option>
+        <option value="nearest">Naaste buur (nearest neighbour)</option>
+      </select> <output id="res-out" title="Resolutie waarin het spel nu getekend wordt"></output></label>
     <label><input id="kp-toggle" type="checkbox"> Cijfertoetsen op het scherm</label>
     <label><input id="blur-pause" type="checkbox"> Pauzeren als het venster niet actief is</label>
     <label><input id="mute" type="checkbox"> Geluid uit</label>

@@ -99,6 +99,8 @@ Electron 45 shell (`electron/`), the web build served from `robotspot://game/` w
 | Windows exe icon | The disc's `MBWIN.ICO` 32 px image embedded byte for byte (its 24 bytes of trailing padding dropped), plus 48–256 px nearest-neighbour PNGs |
 | Linux launch (`tools/check-desktop.mjs`, Xvfb, SwiftShader) | see `validation/desktop/linux/summary.json` |
 
+Schaling *Naaste buur* (release 1.2.0; `tools/check-desktop.mjs` under Xvfb, see `validation/desktop/linux/summary.json` → `scaling`): 640×480 and 960×720 give exactly those inner window sizes, fixed; full screen frees the window and leaving it restores 960×720; *Scherp* makes it resizable again. A 960×720 nearest-neighbour screenshot has 159 colours (palette only) against 4378 with the bilinear filter. Not checked on Windows or macOS window managers, nor with display scaling ≠ 100 %.
+
 The window's close button sends Alt+F4 to the active program, so the game's own questions ("Wil je deze kleine opdracht opslaan?", "Wil je Zoeken naar robot Spot verlaten?") run and drive C: is written before the window closes; the third close while the game still runs offers to quit directly.
 
 ## Original behaviour kept (confirmed from code)
