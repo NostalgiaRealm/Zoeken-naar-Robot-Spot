@@ -231,7 +231,13 @@ def build(name, outdir, trace_blocks=False):
     blob = mod.encode()
     os.makedirs(outdir, exist_ok=True)
     open(os.path.join(outdir, name + '.wasm'), 'wb').write(blob)
-    meta = dict(program=name, built=time.strftime('%Y-%m-%d %H:%M:%S'), wasm_sha256=hashlib.sha256(blob).hexdigest(),
+    digest = hashlib.sha256(blob).hexdigest()
+    built = time.strftime('%Y-%m-%d %H:%M:%S')
+    try:   # an identical wasm keeps its build time, so a recompile that changes nothing leaves the tree clean
+        old = json.load(open(os.path.join(outdir, name + '.meta.json')))
+        if old.get('wasm_sha256') == digest: built = old.get('built', built)
+    except (OSError, ValueError): pass
+    meta = dict(program=name, built=built, wasm_sha256=digest,
                 modules=[dict(name=m['name'], file=m['file'], sha256=m['sha256'], dgroup_sel=m['dgroup_sel'],
                               exe=not (m['ne'].flags & 0x8000), cs_ip=[m['ne'].cs, m['ne'].ip], ss_sp=[m['ne'].ss, m['ne'].sp],
                               heap=m['ne'].heap, stack=m['ne'].stack, autodata=m['ne'].autodata, modrefs=list(m['ne'].modrefs),
