@@ -32,6 +32,9 @@ if (!isMainThread) {
   const mod = workerData.mod;
   parentPort.on('message', t => parentPort.postMessage(runCase(mod, t, workerData.tracing)));
 } else {
+  // difftest.py killed or gone: stop too instead of running on as an orphan (one did, for three days)
+  const parent = process.ppid;
+  setInterval(() => { if (process.ppid !== parent) process.exit(2); }, 1000).unref();
   const job = JSON.parse(fs.readFileSync(0, 'utf8'));
   const mod = new WebAssembly.Module(fs.readFileSync(job.wasm));
   const LIMIT = job.timeout_ms || 3000;
