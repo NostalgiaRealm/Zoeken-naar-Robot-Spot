@@ -39,7 +39,7 @@ hosts = {
 }
 for host, base in hosts.items():
     t = s.replace('](../../CHANGELOG.md)', '](%sCHANGELOG.md)' % base)
-    t = re.sub(r'\]\(\.\./([A-Za-z_-]+\.md)\)', lambda m: '](%sdocs/%s)' % (base, m.group(1)), t)
+    t = re.sub(r'\]\(\.\./([A-Za-z_-]+\.md(?:#[A-Za-z0-9_-]+)?)\)', lambda m: '](%sdocs/%s)' % (base, m.group(1)), t)
     assert '](../' not in t
     open('%s/notes-%s.md' % (work, host), 'w').write(t)
 PY
