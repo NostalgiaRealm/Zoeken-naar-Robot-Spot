@@ -171,8 +171,12 @@ export function installKernel(m, sys) {
     const want = typeof name === 'number' ? name & 0x7fff : name;
     const idx = mod.resources.findIndex(r => r[0] === tname && (typeof want === 'number' ? (r[1] & 0x7fff) === want : String(r[1]).toUpperCase() === want));
     if (idx < 0) return 0;
-    m.resTable.push({ mod, res: mod.resources[idx] });
-    return m.resTable.length - 1;
+    // one HRSRC per resource, as in Windows (a handle into the module's resource table): a new entry per call grew
+    // without bound (~15k/h of play) and would pass the 16-bit handle range after a few hours
+    if (!mod.hrsrc) mod.hrsrc = new Map();
+    let h = mod.hrsrc.get(idx);
+    if (!h) { m.resTable.push({ mod, res: mod.resources[idx] }); h = m.resTable.length - 1; mod.hrsrc.set(idx, h); }
+    return h;
   };
   m.resourceBytes = function (hres) {
     const e = m.resTable[hres]; if (!e) return null;

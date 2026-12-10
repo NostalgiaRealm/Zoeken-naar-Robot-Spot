@@ -21,6 +21,7 @@ Read `README.md`, then `original-game-decompiled/LLM_GUIDE.md` for the binaries.
 | Performance | `npm run bench`; worker load is `workerBusyPercent` |
 | Pixel differences vs Windows 3.1 | `tools/frame-dump.mjs` (raw 640×480 frames, palette at points) against `validation/win31-reference/`; `run-node.mjs --pixel x,y` names the call that drew a pixel, `--probe` reads bitmap surfaces |
 | Reaching late game states | `run-node.mjs --cdir dir --text --bot bot.mjs` (example: `validation/diploma/`) |
+| Memory growth / leaks | `node --expose-gc tools/host-test/run-node.mjs --text --log-tail 2000 --bot validation/memory/soak-bot.mjs --ms 14400000 --mem 60000` writes `<prog>-mem.json`; compare with `validation/memory/soak-4h.json` |
 
 ## Host module map (`source/host/`)
 

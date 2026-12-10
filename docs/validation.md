@@ -61,6 +61,33 @@ Method, with one labelled manipulation: a Kleine opdracht was started and saved 
 - Fixed: the diploma printed in the 20 static colours. The game selects a palette into the printer DC without realizing it, so the port mapped DIB colours to the statics; a Windows printer is an RGB device. The port now maps printer DIBs to the full 256-colour page palette.
 - Not covered: the diploma in the browser page (same host code, real fonts) and on real Windows. The first three activities of a full mission were not played in one run.
 
+## Memory over long play (2026-12-10, Node host harness)
+
+Question: does the fixed 64 MB wasm memory, and the Win16 limits the host emulates, last a full game and longer sessions?
+
+Limits (`source/host/machine16.js`, `gdi16.js`): global heap up to 64 MB − 64 KiB, 8192 selectors, 16380 GDI handles, 64 KiB per local heap (DGROUP).
+
+Method: `run-node.mjs --mem 60000` samples the global heap, selectors, local heaps, GDI/USER objects and the JS heap. The diploma scenario (`validation/diploma/`) covers the end of a mission; a soak bot (`validation/memory/soak-bot.mjs`) switches activity, topic and level and starts new missions through the menus every 12 s, answers the save questions and sums, for 4 h of game time (1200 actions). Record: `validation/memory/soak-4h.json` (one sample per 10 min).
+
+Results after the fixes below:
+
+| | Start | Peak | After 4 h |
+|---|---|---|---|
+| Global heap top | 6.26 MB | 6.26 MB | 6.26 MB (of 64 MB) |
+| Globals / selectors | 13 / 65 | 16 / 68 | 15 / 67 (of 8192) |
+| GDI objects | 31 | 248 (Sprongen Maken frames ~500 in the diploma run) | 208 (of 16380) |
+| MB4 local heap used | 540 B | 3.6 KB | ~1 KB; largest free block ≥ 37 KB |
+| JS heap (after full GC) | 6.8 MB | 11.2 MB | 10.8 MB, steps per hour 0.4 → 0.3 → 0.2 MB (V8 code caches) |
+
+All counters go back down when an activity is left. Conclusion: the memory is enough for a full game and for long sessions; nothing grows with play time.
+
+Fixed (host bugs, not original behaviour):
+- `FindResource` added a new resource-table entry per call (~15k per hour of play). Windows returns one HRSRC per resource; a 16-bit handle would have overflowed after about 4.4 h and pointed at the wrong resource. Now one stable handle per resource.
+- Dialog and control-painting buffers (`sys.scratchPerm`) were never given back: one global and one selector per ~6 min of play. They now return to a pool.
+- Message boxes put the focus and the default on the last button (Annuleren) instead of the MB_DEFBUTTON one, and dialog tab, arrow-group and mnemonic order ran backwards: the host reversed the control list, which is already in template order. Enter on "Wil je deze kleine opdracht opslaan?" now answers Ja, as on Windows 3.1.
+
+Not covered: the browser and Electron builds over hours (same host code; browser GC and audio buffers not measured).
+
 ## Pixel comparison with Windows 3.1 (2026-12-03)
 
 Reference: the original disc run in DOSBox (S3, 640×480×256) under real Windows 3.1 (`validation/win31-reference/dosbox-ref.conf`), captured with X11. Port frames are raw 640×480 frames (`tools/frame-dump.mjs`). Colours are compared at the 6-bit DAC precision (`(v>>2)<<2`).

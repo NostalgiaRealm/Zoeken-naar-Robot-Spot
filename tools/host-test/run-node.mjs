@@ -2,6 +2,7 @@
 // API calls (relay style, comparable with validation/reference-wine/*.log) and writes screen dumps as PNG.
 // usage: node run-node.mjs [--program mb4] [--ms 20000] [--script file.json] [--out dir] [--relay] [--max-calls N] [--cmdline "D:\\MBDATA1.MBD"]
 //   [--text] log drawn strings · [--bot bot.mjs] react to them with input · [--cdir dir] load/save drive C: · [--pixel x,y] who drew a screen pixel · [--probe "h:x,y;..."] surface values at the end
+//   [--log-tail N] keep only the last N log lines · [--mem ms] sample memory use (global heap, selectors, local heaps, GDI and USER objects) every ms of virtual time into <prog>-mem.json and MEM log lines
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -39,7 +40,7 @@ const io = {
   clock: () => vclock,
   wait: ms => { vclock += Math.max(1, Math.min(ms, 50)); if (vclock > limitMs) throw new Stop('time limit'); },
   pollInput: () => { const out = []; while (pending.length && pending[0].t <= vclock) { const e = pending.shift(); if (e.type === 'shot') { shot(e.name); continue; } out.push({ time: vclock, ...e }); } return out; },
-  present: gdi => { frames++; bot?.onFrame?.(vclock); if (vclock - lastShot >= (+args.every || 5000)) { lastShot = vclock; shot('t' + String(vclock).padStart(6, '0')); } },
+  present: gdi => { frames++; bot?.onFrame?.(vclock); memSample(); if (vclock - lastShot >= (+args.every || 5000)) { lastShot = vclock; shot('t' + String(vclock).padStart(6, '0')); } },
   canvas: null,
   audio: { available: true, play: (b, loop) => log('AUDIO play ' + b.length + ' bytes' + (loop ? ' loop' : '')), stop: () => log('AUDIO stop'), tones: l => log('TONES ' + l.length), stopTones: () => {} },
   beep: t => log('BEEP ' + t),
@@ -51,9 +52,29 @@ const io = {
   vfs: { index, fetchFile: p => new Uint8Array(fs.readFileSync(path.join(DISC, p.slice(3)))), files, onChange: (p, e) => log('VFS ' + (e ? 'write ' : 'delete ') + p + (e && e.data ? ' ' + e.data.length : '')) },
 };
 const logLines = [];
-function log(s) { const l = `[${String(vclock).padStart(7)}] ${s}`; logLines.push(l); if (args.verbose) console.log(s); if (args.stream) fs.appendFileSync(path.join(OUT, `${prog}-stream.log`), l + '\n'); }
+const logTail = +(args['log-tail'] || 0);   // --log-tail N: keep only the last N lines (long runs)
+function log(s) { const l = `[${String(vclock).padStart(7)}] ${s}`; logLines.push(l); if (logTail && logLines.length > logTail * 2) logLines.splice(0, logLines.length - logTail); if (args.verbose) console.log(s); if (args.stream) fs.appendFileSync(path.join(OUT, `${prog}-stream.log`), l + '\n'); }
 
 let gdiRef = null;
+// --mem: memory use of the running program, sampled on presented frames
+const memEvery = +(args.mem || 0), memRows = []; let memNext = 0;
+function memStats() {
+  const m = globalThis.__m, sys = globalThis.__sys; if (!m || !sys) return null;
+  const free = m.freeBlocks.reduce((a, b) => a + b.size, 0), largest = m.freeBlocks.reduce((a, b) => Math.max(a, b.size), 0);
+  let gBytes = 0; for (const g of m.globals.values()) gBytes += g.alloc;
+  let sels = 0; for (let i = 0; i < m.selUsed.length; i++) sels += m.selUsed[i] ? 1 : 0;
+  const locals = [...m.localHeaps].map(([sel, h]) => { const f = h.free.reduce((a, b) => a + b.size, 0); return { sel, used: h.end - h.start - f, free: f, largest: h.free.reduce((a, b) => Math.max(a, b.size), 0), blocks: h.blocks.size }; });
+  const gdi = {}; for (const o of sys.gdi.objs.values()) if (!o.stock) gdi[o.type] = (gdi[o.type] || 0) + 1;
+  return { t: vclock, heapTop: m.heapTop, freeListBytes: free, freeListLargest: largest, freeBlocks: m.freeBlocks.length, globals: m.globals.size, globalBytes: gBytes,
+    selectors: sels, locals, gdi, gdiTotal: sys.gdi.objs.size, windows: sys.user.wins.size, timers: sys.user.timers.length, hooks: sys.user.hooks.length,
+    menus: sys.user.menus.size, props: sys.user.props.size, catchBufs: m.catchBufs.size, jsHeapMB: (globalThis.gc?.(), +(process.memoryUsage().heapUsed / 1048576).toFixed(1)) };   // node --expose-gc: after a full collection
+}
+function memSample(force) {
+  if (!memEvery || (!force && vclock < memNext)) return; memNext = vclock + memEvery;
+  const st = memStats(); if (!st) return; memRows.push(st);
+  const dg = st.locals.map(l => `${l.sel.toString(16)}:${l.used}/${l.largest}`).join(' ');
+  log(`MEM top=${(st.heapTop / 1048576).toFixed(2)}MB freelist=${st.freeListBytes}(${st.freeBlocks}, max ${st.freeListLargest}) globals=${st.globals}/${(st.globalBytes / 1048576).toFixed(2)}MB sel=${st.selectors} gdi=${st.gdiTotal} ${JSON.stringify(st.gdi)} wins=${st.windows} timers=${st.timers} local[used/largest]=${dg} js=${st.jsHeapMB}MB`);
+}
 function shot(name) {
   if (!gdiRef) return;
   const g = gdiRef, s = g.screen, rgba = new Uint8Array(s.w * s.h * 4);
@@ -103,7 +124,8 @@ let exitReason = 'returned';
 const t0 = Date.now();
 try { m.startTask(args.cmdline || ''); }
 catch (e) { exitReason = e instanceof Stop ? e.message : (e.name === 'GameExit' ? 'exit ' + e.code : 'ERROR ' + (e.stack || e)); }
-shot('final');
+shot('final'); memSample(true);
+if (memRows.length) fs.writeFileSync(path.join(OUT, `${prog}-mem.json`), JSON.stringify(memRows) + '\n');
 if (CDIR) for (const [k, v] of files) if (k.startsWith('C:\\') && v && v.data) { const out = path.join(CDIR, ...k.slice(3).split('\\')); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, v.data); }
 if (args.probe) for (const q of String(args.probe).split(';')) { const [h, xy] = q.split(':'); const [x, y] = xy.split(',').map(Number); const o = sys.gdi.get(parseInt(h, 16)); const sf = o && o.surf; log(`PROBE ${q} ` + (sf ? `bpp=${sf.bpp ?? '?'} ${sf.w}x${sf.h} row=${Array.from(sf.bits.subarray(y * sf.w + x - 8, y * sf.w + x + 8)).join(',')}` : 'none')); }
 if (args.pixel) for (const o of sys.gdi.objs.values()) if (o.entries) log(`PALETTE ${o.h.toString(16)} n=${o.entries.length} map=${o.map ? Array.from(o.map).join(',') : '-'} entries=${o.entries.map(e => e.slice(0, 3).join('/')).join(' ')} flags=${o.entries.map(e => e[3] | 0).join(',')}`);

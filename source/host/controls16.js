@@ -30,16 +30,26 @@ export function installControls(m, sys) {
   };
   /** paint helper: BeginPaint, run fn(dc, hdc), EndPaint */
   function paint(w, fn) {
-    if (!w.psBuf) w.psBuf = sys.scratchPerm(32);
-    const hdc = H['USER.BeginPaint'](w.hwnd, w.psBuf); const dc = gdi.dc(hdc);
-    if (dc) fn(dc, hdc);
-    H['USER.EndPaint'](w.hwnd, w.psBuf);
+    const ps = sys.scratchPerm(32);
+    try {
+      const hdc = H['USER.BeginPaint'](w.hwnd, ps); const dc = gdi.dc(hdc);
+      if (dc) fn(dc, hdc);
+      H['USER.EndPaint'](w.hwnd, ps);
+    } finally { sys.scratchRelease(ps, 32); }
   }
-  let permBase = 0, permNext = 0x1000;
+  // buffers in task memory that outlive a call (PAINTSTRUCT, a dialog loop's MSG): taken from 4 KiB blocks and given
+  // back with scratchRelease, so that painting controls and opening dialogs do not use up the global heap and selectors
+  let permBase = 0, permNext = 0x1000; const permFree = new Map();   // size -> free addresses
   sys.scratchPerm = function (n) {
     n = (n + 15) & ~15;
+    const pool = permFree.get(n); if (pool && pool.length) return pool.pop();
     if (permNext + n > 0x1000) { permBase = (m.gsel(m.globalAlloc(0x42, 0x1000)) << 16) >>> 0; permNext = 0; }
     const p = permBase + permNext; permNext += n; return p >>> 0;
+  };
+  sys.scratchRelease = function (p, n) {
+    n = (n + 15) & ~15;
+    let pool = permFree.get(n); if (!pool) permFree.set(n, pool = []);
+    pool.push(p >>> 0);
   };
   /** a DC for drawing into a control outside WM_PAINT (state changes); released by the caller with done() */
   function ctlDC(w) { const hdc = H['USER.GetDC'](w.hwnd); return { dc: gdi.dc(hdc), hdc, done: () => H['USER.ReleaseDC'](w.hwnd, hdc) }; }
@@ -328,7 +338,7 @@ export function installControls(m, sys) {
     notify(w, 0);   // BN_CLICKED
   }
   function groupOf(w) {
-    const sib = w.parent ? w.parent.children.slice().reverse() : [];   // creation order (children[0] is the top)
+    const sib = w.parent ? w.parent.children.slice() : [];   // z-order = creation order: a new child goes to the bottom (user16 link)
     const i = sib.indexOf(w); let a = i, b = i;
     while (a > 0 && !(sib[a].style & WS.GROUP)) a--;
     while (b + 1 < sib.length && !(sib[b + 1].style & WS.GROUP)) b++;
@@ -1000,7 +1010,9 @@ export function installControls(m, sys) {
   void DLGCLASS;
 
   function dlgItem(w, id) { return w.children.find(c => c.id === (id & 0xffff)) || null; }
-  const creationOrder = w => w.children.slice().reverse();
+  // dialog order is the z-order of the controls, top first: children[0] is the first control of the template, as a new
+  // child window is linked at the bottom (user16.js createWindow)
+  const creationOrder = w => w.children.slice();
   function tabbable(c) { return (c.style & WS.TABSTOP) && (c.style & WS.VISIBLE) && !(c.style & WS.DISABLED); }
   function nextTab(dlg, cur, prev) {
     const list = creationOrder(dlg); if (!list.length) return null;
@@ -1145,13 +1157,15 @@ export function installControls(m, sys) {
       if (ownerWasEnabled) H['USER.EnableWindow'](ownerH, 0);
       U.showWindow(hwnd, 5); H['USER.UpdateWindow'](hwnd);
       const msgBuf = sys.scratchPerm(32);
-      while (!w.dlg.ended && W(hwnd)) {
-        if (!U.peek(0, 0, 0, false)) { sys.pumpInput(); if (!U.peek(0, 0, 0, false)) { if (!(t.style & 0x100) && ownerH) send(ownerH, WM.ENTERIDLE, 0, hwnd); if (w.dlg.ended) break; } }
-        const q = U.getMessage(msgBuf, 0, 0, 0, true, true);
-        if (q.msg === WM.QUIT) { U.quit = q.wp; break; }
-        if (U.callMsgFilter(q, 0)) continue;
-        if (!isDialogMessage(hwnd, msgBuf, q)) { H['USER.TranslateMessage'](msgBuf); H['USER.DispatchMessage'](msgBuf); }
-      }
+      try {
+        while (!w.dlg.ended && W(hwnd)) {
+          if (!U.peek(0, 0, 0, false)) { sys.pumpInput(); if (!U.peek(0, 0, 0, false)) { if (!(t.style & 0x100) && ownerH) send(ownerH, WM.ENTERIDLE, 0, hwnd); if (w.dlg.ended) break; } }
+          const q = U.getMessage(msgBuf, 0, 0, 0, true, true);
+          if (q.msg === WM.QUIT) { U.quit = q.wp; break; }
+          if (U.callMsgFilter(q, 0)) continue;
+          if (!isDialogMessage(hwnd, msgBuf, q)) { H['USER.TranslateMessage'](msgBuf); H['USER.DispatchMessage'](msgBuf); }
+        }
+      } finally { sys.scratchRelease(msgBuf, 32); }
     }
     const result = w.dlg.result;
     if (ownerWasEnabled && W(ownerH)) H['USER.EnableWindow'](ownerH, 1);
@@ -1293,7 +1307,8 @@ export function installControls(m, sys) {
     const relX = ow ? x - ow.client.l : x, relY = ow ? y - ow.client.t : y;
     const tpl = { style: (WS.POPUP | WS.CAPTION | WS.SYSMENU | 0x80) >>> 0, x: Math.round(relX / 2), y: Math.round(relY / 2), cx, cy, menu: '', cls: '', caption, items };
     const proc = m.hostProc((h, msg, wp) => {
-      if (msg === WM.INITDIALOG) return 1;
+      // Windows 3.1 puts the focus on the default button (MB_DEFBUTTON1..3)
+      if (msg === WM.INITDIALOG) { const d = W(h), b = d && dlgItem(d, btns[Math.min(defIdx, btns.length - 1)]); if (!b) return 1; dlgSetFocus(d, b); return 0; }
       if (msg === WM.COMMAND && btns.includes(wp & 0xffff)) { H['USER.EndDialog'](h, wp & 0xffff); return 1; }
       if (msg === WM.COMMAND && (wp & 0xffff) === 2 && !btns.includes(2) && btns.length === 1) { H['USER.EndDialog'](h, btns[0]); return 1; }
       return 0;
