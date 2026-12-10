@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.1 — 2026-12-10
+
+Fixes for long play sessions and message boxes. [Release notes](docs/releases/1.2.1.md).
+
+### Fixed
+
+- Memory over long sessions: every resource lookup added a new entry to the host's resource table (about 15,000 per hour of play); after about 4.4 h the 16-bit handles would have run out and loaded wrong resources. Each resource now has one fixed handle, as on Windows.
+- Dialog and control-painting buffers were never given back (one memory block and one selector about every 6 minutes of play); they are now reused. In a 4-hour test the heap, selectors, GDI objects and local heaps stay flat.
+- Message boxes now put the focus and the default on the first button (e.g. *Ja*), as on Windows 3.1, instead of *Annuleren*: Enter on "Wil je deze kleine opdracht opslaan?" answers Ja. Tab, arrow-key and Alt+letter order in dialogs no longer runs backwards.
+
 ## 1.2.0 — 2026-12-03
 
 Nearest-neighbour scaling, and desktop windows sized to the rendering resolution. [Release notes](docs/releases/1.2.0.md).
