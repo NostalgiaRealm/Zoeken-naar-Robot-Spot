@@ -14,7 +14,7 @@ The repository holds the port and the decompile; `.gitignore` decides what stays
 
 ## Steps
 
-1. Set `version` in `package.json` (`npm version <v> --no-git-tag-version`), add the `## <version>` section to `CHANGELOG.md` and write `docs/releases/<version>.md`.
+1. Set `version` in `package.json` (`npm version <v> --no-git-tag-version`), add the `## <version>` section to `CHANGELOG.md` and write `docs/releases/<version>.md`. If the project's state changes (a new target, paused, finished), update `.recomp.json` too: [recomp.board](https://recomp.fyi/spec) and other lists read it as the project's own word.
 2. Launch check before committing, since it rewrites `validation/desktop/linux/`: `npm run desktop:linux`, then `node tools/check-desktop.mjs --exe release/<version>/linux-unpacked/zoekennaarrobotspot` under an X server (`Xvfb :78 -screen 0 1600x1200x24`, `DISPLAY=:78`) or with `--headless`. Xvfb has no window manager: full screen does not enlarge the window there.
 3. Commit, tag `v<version>`, push the branch and the tag to `origin` (GitHub) and `gitlab`.
 4. Website: `tools/deploy-website.sh` (SSH via the systemd agent socket); it checks the live copy.

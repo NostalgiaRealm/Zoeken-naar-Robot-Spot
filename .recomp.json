@@ -1,0 +1,29 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Zoeken naar robot Spot: een rekenavontuur in de ruimte",
+  "wikidata": "Q3298503",
+  "system": "PC (Windows)",
+  "type": "recomp",
+  "original": {
+    "region": "Netherlands",
+    "revision": "V1.2nl",
+    "sha1": "50f64dfaee59a2afc800a4e062be7f1ea338e6c8",
+    "files": [
+      { "name": "WANIM.DLL", "sha1": "25c79c2220ca20f2a5e04b32320fe08d06a780bd" },
+      { "name": "MB4DLL.DLL", "sha1": "e19c5d35c6d7cf3e0c9396382d6dee4747a69c92" },
+      { "name": "MB4DLL2.DLL", "sha1": "d27f695f5e0609519da61e16e7a5e9d0aa046818" },
+      { "name": "MB4DLL3.DLL", "sha1": "2f17bb5ae1dec894b3dd71f495ff61b8960be23e" },
+      { "name": "MB4DLL4.DLL", "sha1": "a77ee53de956bdb26366ebd711669a5d73c0ff6d" },
+      { "name": "MB4EDIT.EXE", "sha1": "252e69704c8b1102a3f1118642174ea765c7b8b2" },
+      { "name": "MB4RECS.EXE", "sha1": "75169a64e9667189ddcc273a438ebf868df48b2a" }
+    ]
+  },
+  "project": "Zoeken naar Robot Spot (1996, PC) — browser port",
+  "status": "released",
+  "targets": ["Browser", "Windows", "Linux", "macOS"],
+  "approach": "The three Win16 programs statically recompiled from 16-bit x86 (NE) to WebAssembly at build time, every discovered function lifted; Win16 host (KERNEL, USER, GDI, MMSYSTEM, COMMDLG) written in JavaScript; WebGL2 renderer; Electron for the desktop builds",
+  "started": "2026-12-02",
+  "maintainers": [{ "name": "NostalgiaRealm", "link": "https://github.com/NostalgiaRealm" }],
+  "mirrors": ["https://gitlab.com/Nostalgia_Realm/Zoeken-naar-Robot-Spot"],
+  "notes": "The Dutch Windows 3.1 edition (A.W. Bruna, V1.2nl) of Davidson's Math Blaster Episode I: In Search of Spot, as found on a 1998 Packard Bell bundle CD. sha1 is that of MB4.EXE, the game; files lists the animation library, the four bitmap banks and the two tools, the modules the recompiler is bound to by SHA-256. The game, the exercise editor (Sommenmaker) and the results viewer (Uitslagen) all run from their original code: sign-in, all four activities, the Kleine and Grote opdracht, 8 topics at 6 levels, saved missions, the diploma, help and printing. Window frames, fonts, menus and the S3 driver's palette were measured on Windows 3.1 running in DOSBox. The repository also holds a decompilation of the original modules (Ghidra output, not rebuildable source)."
+}
