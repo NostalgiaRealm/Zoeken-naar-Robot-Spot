@@ -1,6 +1,6 @@
 # Zoeken naar Robot Spot (1996, PC) — browser port
 
-**Full functional parity testing against the original has not been run.** This port is not 100% checked. Earlier checks covered parts of the game only. See [what was checked](docs/validation.md).
+Tested: Vuilnis Vernietigen (Optellen, niveau 1) played with results recorded; the other three activities, Sommenmaker and Uitslagen opened and used; the diploma reached from a prepared state in the Node harness; the Linux desktop package's launch check. Not tested: a full mission in one run, Grote opdracht, real phones and tablets. See [what was checked](docs/validation.md).
 
 The Dutch Windows 3.1 release of *Zoeken naar robot Spot: een rekenavontuur in de ruimte* (A.W. Bruna V1.2nl of Davidson's *Math Blaster Episode I*), running in the browser. The original 16-bit code of the three programs is recompiled ahead of time to WebAssembly and runs live in the page against a Win16 host written in JavaScript. No game logic is rewritten.
 
