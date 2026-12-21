@@ -56,7 +56,11 @@ echo "== Checking $url"
 failed=
 for file in index.html src/main.js src/worker.js game/mb4.wasm; do
   want=$(sha256sum < "dist/$file" | cut -d' ' -f1)
-  live=$(curl -fsSL --max-time 120 -H 'Cache-Control: no-cache' "${url%/}/$file" | sha256sum | cut -d' ' -f1) || live=unreachable
+  # The server adds the social preview tags before </head> (nginx sub_filter, snippets/game-previews.conf on the
+  # server); they are left out of the comparison.
+  live=$(curl -fsSL --max-time 120 -H 'Cache-Control: no-cache' "${url%/}/$file" |
+    { if [ "$file" = index.html ]; then perl -0pe 's#<meta name="description"[^<]*>(<meta (?:property="og:|name="twitter:)[^<]*>)*</head>#</head>#'; else cat; fi; } |
+    sha256sum | cut -d' ' -f1) || live=unreachable
   if [ "$live" = "$want" ]; then echo "   $file: live copy matches"
   else echo "   Warning: the live $file differs from the upload ($live)" >&2; failed=1; fi
 done
