@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.2.2 — 2026-12-21
+
+Busy servers, website updates, a Y2K fix and the Windows installer under Wine. [Release notes](docs/releases/1.2.2.md).
 
 ### Added
 

@@ -1,8 +1,8 @@
 # Functional parity and release checks
 
-What was checked on the candidate after release 1.2.1, how, and what came out. The scope follows the shared testing rule of 2026-12-20 ([AGENTS.md](../AGENTS.md#testing-scope)): one representative activity played for real with exit and relaunch, a smoke load of the rest, the configurations, and the website checks. It is not a full parity test: not every activity, topic, level or the whole mission was played through. Earlier, wider results are in [validation.md](validation.md).
+What was checked on the candidate after release 1.2.1 (released as 1.2.2), how, and what came out. The scope follows the shared testing rule of 2026-12-20 ([AGENTS.md](../AGENTS.md#testing-scope)): one representative activity played for real with exit and relaunch, a smoke load of the rest, the configurations, and the website checks. It is not a full parity test: not every activity, topic, level or the whole mission was played through. Earlier, wider results are in [validation.md](validation.md).
 
-Candidate: `dist/` built from this commit, `version` 1.2.1 in `package.json` (unreleased changes in [CHANGELOG.md](../CHANGELOG.md#unreleased)), build id `6858603e00bb7da5`. Date: 2026-12-21. Host: Fedora 45, x86-64; Playwright 1.58.2 (Chromium 145.0.7632.6, Firefox 146.0.1, WebKit 26.0).
+Candidate: `dist/` built from this commit, `version` 1.2.1 in `package.json`, released unchanged as 1.2.2 apart from the version number ([CHANGELOG.md](../CHANGELOG.md#122--2026-12-21)), build id `6858603e00bb7da5`. Date: 2026-12-21. Host: Fedora 45, x86-64; Playwright 1.58.2 (Chromium 145.0.7632.6, Firefox 146.0.1, WebKit 26.0).
 
 ## Summary
 
