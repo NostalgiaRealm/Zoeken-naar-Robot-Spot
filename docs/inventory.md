@@ -31,12 +31,12 @@ Status: **V** = exercised in the browser port (evidence in [validation.md](valid
 | Feature | Where | Status |
 |---|---|---|
 | Mouse, keyboard (incl. Alt menu accelerators), touch taps | `source/page/keys.js`, `main.js` | V |
-| On-screen number keypad (0–9, −, ×, backspace, Enter, abc → text keyboard) | `#keypad` | V (portrait) |
+| On-screen number keypad (0–9, −, ×, backspace, Enter, abc → text keyboard) | `#keypad` | V (portrait and landscape, Android emulator; keys at least 40 CSS px) |
 | Orientation change / resize, focus loss → pause, state kept | `main.js` | V (landscape → portrait mid-sum) |
 | Resolution: Auto (native DPR) / 640×480 / 960×720 / 1280×960 / 1920×1440; render scale 25–200 %; Schaling Scherp / Naaste buur (whole multiples, black borders) with the rendering resolution shown | menu ☰ | V (Auto 100 % = 1600×720 buffer at 800×360 DPR 2) |
 | Fullscreen, mute, pause-on-blur toggle | menu ☰ | R |
 | Persistence of drive C: (INI files, student records `.REC`, saved `.MBD`) | IndexedDB `zoekennaarrobotspot-cdrive` | V (reload) |
 | Import / export (.zip of C:, or single .MBD/.INI), wipe | "Bestanden" panel | R |
 | Printing (game, Sommenmaker, Uitslagen) | print overlay: browser print or PNG | V (Sommenmaker answer sheet) |
-| Desktop apps: Linux AppImage/tar.gz, Windows installer, macOS dmg (Electron) | `electron/`, `electron-builder.json` | Linux V (launch check); Windows package content V, not started; macOS built by GitHub Actions, not started |
+| Desktop apps: Linux AppImage/tar.gz, Windows installer, macOS dmg (Electron) | `electron/`, `electron-builder.json` | Linux V (launch check); Windows V under Wine only (install, start, play, restart: [functional-parity](functional-parity.md#desktop-packages)), not on real Windows; macOS built by GitHub Actions, not started |
 | Renderer WebGL2, fallback Canvas2D | `source/page/renderer.js` | V both |
