@@ -16,7 +16,7 @@ Record every difference you find between the original and the port in the parity
 
 ### Testing scope
 
-Follow [the shared testing rule](/home/rick/Documents/Work/Ports/preferences/functional-parity.md) (2026-12-20). Full functional parity testing (every activity, level, topic and mission) is not required and not offered by default; Rick asks for deeper testing when he wants it. A change or release is done when these pass and no crash, hang, softlock or progression blocker is open:
+Follow [the shared testing rule](/home/rick/Documents/Work/Ports/preferences/functional-parity.md) (2026-12-20); results per candidate are in [docs/functional-parity.md](docs/functional-parity.md). Full functional parity testing (every activity, level, topic and mission) is not required and not offered by default; Rick asks for deeper testing when he wants it. A change or release is done when these pass and no crash, hang, softlock or progression blocker is open:
 
 - Shared layers: `npm run test:node` for `mb4`, `mb4edit` and `mb4recs` as far as the change touches them.
 - Representative activity: sign in, play Vuilnis Vernietigen (Optellen, niveau 1) to the scorebord with Uitslagen bijhouden on, including wrong answers, then exit, relaunch and check student, results and settings.
@@ -36,7 +36,7 @@ Enter previously unvisited content, read new ranges of partially cached archives
 
 In staging, change validators on byte-identical media. Record `Range`, `If-Range`, `ETag`, `Last-Modified`, status, `Content-Range` and actual transferred bytes. Verify exact `206` ranges and lengths on range hosts. Handle legitimate full `200` responses safely without mixing versions. Fail stale or mixed code or media, worker crashes, stalls, lost state and unnecessary full downloads even when play continues.
 
-Use versioned URLs or equivalent and retain assets needed by old tabs. Preserve validators only for verified byte-identical media on independent staging copies when needed. Never reuse validators for changed bytes. Record reproducible per-version evidence, gaps, fixes and retests in `docs/functional-parity.md`. Distinguish staged results from live verification.
+Use versioned URLs or equivalent and retain assets needed by old tabs. Preserve validators only for verified byte-identical media on independent staging copies when needed. Never reuse validators for changed bytes. Record reproducible per-version evidence, gaps, fixes and retests in [docs/functional-parity.md](docs/functional-parity.md). Distinguish staged results from live verification.
 
 ## Locate a change
 
@@ -46,6 +46,7 @@ Use versioned URLs or equivalent and retain assets needed by old tabs. Preserve 
 | Investigate translation | [tools/recomp/build.py](tools/recomp/build.py) reads the NE executables and companion DLLs, then emits Wasm, metadata and source maps in `public/game/`. [Recompiler guide](docs/recompiler.md) covers segmented pointers, Win16 calling conventions and the instruction lifter. |
 | Fix an OS or graphics call | [source/host/system16.js](source/host/system16.js) wires the Win16 services; [machine16.js](source/host/machine16.js) owns memory, selectors and imports. Look in `user16.js` for messages, `controls16.js` for dialogs, `gdi16.js` for drawing, and `sound16.js` for audio. The [debugging guide](docs/LLM_GUIDE.md) maps traps to traces and native addresses. |
 | Change browser or desktop behavior | [source/worker.js](source/worker.js) runs the selected program. [source/main.js](source/main.js) and [source/channel.js](source/channel.js) connect it to the page. `source/page/` owns rendering, audio, keyboard input, persistent drive C: and ZIP transfers. [electron/main.mjs](electron/main.mjs) provides the offline shell. Record changes to platform behavior in [adaptations](docs/adaptations.md). |
+| Reuse a game tool outside the repo | Archived copies of the game-specific data tools (NE executable, relocation and resource readers; font glyph and width tools) with a README and checked examples: `/mnt/Storage/Cloud/YouTube/Games/Zoeken naar Robot Spot (1996, PC)/Tools/` (snapshot of checkout `dfb09d9`, 2026-12-15). Shared programs live under `/mnt/Storage/Cloud/Programs/`. |
 | Assemble the site or release | [tools/prepare-game.mjs](tools/prepare-game.mjs) stages disc assets and fonts, [tools/bundle.mjs](tools/bundle.mjs) bundles the authored page and worker, and [tools/build.mjs](tools/build.mjs) assembles `dist/`. Regenerate the staged `public/game/`, `public/src/` and distribution when their inputs change. See [release instructions](docs/releasing.md) for packaged builds. |
 
 ## Build, run and verify

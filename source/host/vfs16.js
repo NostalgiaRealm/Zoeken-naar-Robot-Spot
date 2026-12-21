@@ -8,11 +8,12 @@ export class Vfs {
    * fetchFile(path): synchronous fetch of a read-only file's bytes (Uint8Array)
    * files: Map of writable files: path -> {data: Uint8Array, time}
    * onChange(path, entry|null): called after every change of a writable file
+   * cache: [[path, bytes], ...] read-only files already fetched
    */
-  constructor({ index, fetchFile, files = new Map(), onChange = () => {} }) {
+  constructor({ index, fetchFile, files = new Map(), onChange = () => {}, cache = [] }) {
     this.index = new Map(Object.entries(index).map(([k, v]) => [k.toUpperCase(), v]));
     this.fetchFile = fetchFile; this.files = files; this.onChange = onChange;
-    this.cache = new Map();
+    this.cache = new Map(cache);   // read-only files already fetched (by another program of the same page)
     this.dirs = new Set(['C:\\', 'D:\\', 'C:\\WINDOWS', 'C:\\WINDOWS\\SYSTEM', 'C:\\MBWINCD']);
     for (const k of [...this.index.keys(), ...this.files.keys()]) this.addParents(k);
     this.readOnlyDrives = new Set(['D']);

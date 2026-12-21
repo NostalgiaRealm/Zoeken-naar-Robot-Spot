@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-21T14:51:32.542Z",
+ "engine": "chromium",
+ "dir": "<scratch>/final",
+ "seconds": 168,
+ "checks": [
+  {
+   "name": "fresh profile: game starts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "results date has the full year",
+   "ok": true,
+   "detail": "december 21, 2026"
+  },
+  {
+   "name": "round played to the scorebord, results file written",
+   "ok": true,
+   "detail": "C:\\MBWINCD\\MB4.REC: 25 right, 3 wrong first, 38 beams, 125 s"
+  },
+  {
+   "name": "Afsluiten: questions answered, game ended",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "relaunch: game starts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "relaunch: student kept (C:\\WINDOWS\\MB4.INI Student=Proef)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "relaunch: tracking setting kept (Record keeping=1)",
+   "ok": true,
+   "detail": "Activity=0, Level=0, Subject=0, Record keeping=1"
+  },
+  {
+   "name": "relaunch: results file kept",
+   "ok": true,
+   "detail": "C:\\MBWINCD\\MB4.REC"
+  },
+  {
+   "name": "Uitslagen bekijken opens the results program",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 // into a ring and wakes it. The worker writes finished frames (640x480 palette indices + palette) into two slots.
 
 export const W = 640, H = 480;
-export const CTL = { SIGNAL: 0, PAUSED: 1, FRAME_SEQ: 2, RING_W: 3, RING_R: 4, QUIT: 5, IDLE_MS: 6, RUN_MS: 7 };
+export const CTL = { SIGNAL: 0, PAUSED: 1, FRAME_SEQ: 2, RING_W: 3, RING_R: 4, QUIT: 5, IDLE_MS: 6, RUN_MS: 7, RETRY: 8 };
 export const RING_BYTES = 8 << 20;
 export const SLOT = W * H + 768 + 16;          // indices, palette rgb, 16 bytes spare
 export const MSG_EVENT = 1, MSG_FILE = 2, MSG_CMD = 3;

@@ -130,9 +130,12 @@ Schaling *Naaste buur* (release 1.2.0; `tools/check-desktop.mjs`, packaged app u
 
 The window's close button sends Alt+F4 to the active program, so the game's own questions ("Wil je deze kleine opdracht opslaan?", "Wil je Zoeken naar robot Spot verlaten?") run and drive C: is written before the window closes; the third close while the game still runs offers to quit directly.
 
+## Original bugs fixed
+
+- Y2K: MB4 showed the four-digit year as 19 + two digits (2026 as 1926; `MB4` `1000:16f2`, `1000:176b`, `1000:17e1`, `1000:1f2f`). Fixed in the translated code (`GAME_FIXES`, `tools/recomp/loader16.py`); the scorebord and new results read 2026 (`validation/representative/04-scorebord.png`, `07-uitslagen.png`). Results saved by 1.2.1 and earlier keep the stored text "1926".
+
 ## Original behaviour kept (confirmed from code)
 
-- Y2K: the year is shown as 19 + two digits, e.g. 1926 for 2026 (`MB4` `1000:16f2`).
 - MB4RECS: a long date overlaps the next column (same drawing calls as the original; not compared with real Windows).
 
 ## Not verified

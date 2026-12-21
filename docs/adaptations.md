@@ -24,7 +24,21 @@ The game logic, graphics, sounds, music, Dutch texts and dialogs are the origina
 | Input | Mouse + keyboard | Also touch taps and an on-screen number keypad | Phones/tablets |
 | Desktop window | Program window on the Windows desktop; Alt+F4 / close asks the program to end | Electron app (Linux, Windows, macOS) with the web build; closing the window sends Alt+F4 to the active program and closes when it has ended. With *Naaste buur* and a fixed resolution the window's inner area is that whole multiple of 640×480 and its size is fixed, except in full screen (multiple kept, black around it); a multiple larger than the screen is not fitted | Desktop packages like the other ports |
 | Favicon / app icon | `MBWIN.ICO` (installer's Program Manager icon) | The same file as the page's favicon; desktop icons scaled from it by pixel replication | — |
+| Downloads | Files read from the CD-ROM and hard disk | Page and workers share one download gate (`source/net.js`): HTTP 429/503 are retried after the server's Retry-After or 1–30 s waits, at most 2 downloads at a time while limited, with a status line *De server is druk*; after 7 rounds a *Laden lukt niet* dialog with *Opnieuw proberen* (the game waits, nothing is lost). A short or wrong-sized file counts as failed. Each program file, font and CD file is downloaded once per page and shared with later programs | Busy or rate-limited web servers |
+| Updates | — | Each build carries its id and file hashes; a page that meets files of another build shows *Nieuwe versie* with *Pagina herladen* instead of mixing versions. A worker of a newer build started by an older page loads its own files | Website updates while a tab is open |
+| Gamepad | — | Standard-mapping button 2 (Square / X) sends Shift: it skips the introduction like any key and does nothing during a sum | Controllers; Shift is a key the game ignores elsewhere |
 | Focus | Game keeps running | Pauses when the tab is hidden or (optional) unfocused; state kept | Battery, audio |
+
+## Original bugs fixed
+
+| Bug in the original | Fix | Where |
+|---|---|---|
+| The four-digit year in dates (scorebord, results) is `tm_year % 100 + 1900`: 2026 shows as 1926 | `CWD; IDIV CX` → `MOV DX,AX; NOP` at four places, so the year is `tm_year + 1900`; the two-digit year is unchanged. Applied to the image before translation, never to the files. Results saved before the fix keep their stored date text | `GAME_FIXES` in `tools/recomp/loader16.py`; MB4 `1000:16f9`, `1000:1772`, `1000:17e8`, `1000:1f36` |
+
+## Original behaviour that may look like a port bug
+
+- *Uitslagen bijhouden* is greyed during the mission (the game disables it at WM_INITMENUPOPUP); results are kept for an activity chosen on its own from *Activiteit*.
+- The introduction is skipped by any key, a click or a tap (MBHELP: "druk je op een willekeurige toets of klik je met de muisknop").
 
 ## Gaps
 
@@ -33,5 +47,5 @@ The game logic, graphics, sounds, music, Dutch texts and dialogs are the origina
 - MessageBox question icon is drawn as a "?" character, not the Windows icon.
 - Sound-cue mapping not audited event by event.
 - Worker CPU throttling cannot be emulated in Chrome; the 8× benchmark throttles the page only.
-- Not tested on real phones, tablets or GPUs.
+- Not tested on real phones, tablets or GPUs; Android Chrome was tested in the emulator only.
 - Decompilation: MB4.EXE far data segments 6–9 (animation tables) not decoded into named records; `.MBD` format not documented.

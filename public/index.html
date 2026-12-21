@@ -22,6 +22,17 @@
 </div>
 
 <div id="loading" class="overlay"><div class="box">Laden…</div></div>
+<div id="netwait" role="status" hidden></div>
+<section id="stalled" class="overlay" hidden>
+  <div class="box"><h2>Laden lukt niet</h2><p id="stalled-text"></p>
+    <p>Je resultaten en het spel blijven bewaard.</p>
+    <button id="stalled-retry" class="primary">Opnieuw proberen</button></div>
+</section>
+<section id="stale" class="overlay" hidden>
+  <div class="box"><h2>Nieuwe versie</h2>
+    <p>Er staat een nieuwe versie van het spel op de server. Herlaad de pagina om verder te spelen; je resultaten en instellingen blijven bewaard.</p>
+    <button id="stale-reload" class="primary">Pagina herladen</button></div>
+</section>
 <div id="paused" class="overlay" hidden><div class="box">Gepauzeerd — tik of klik om verder te gaan</div></div>
 
 <section id="panel" class="overlay" hidden>

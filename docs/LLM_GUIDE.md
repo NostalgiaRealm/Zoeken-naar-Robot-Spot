@@ -5,7 +5,7 @@ Read `README.md`, then `original-game-decompiled/LLM_GUIDE.md` for the binaries.
 ## Rules
 
 - Never modify the archives or `original-game-decompiled/original/`. Generated files (`public/game/*`, `public/src/*`, `dist/`, `decompiled/`) are regenerated, not edited.
-- Original behaviour must be backed by code, data or runtime evidence (module + `seg:off`). Label inferences. Do not "fix" original bugs (Y2K year, MB4RECS column overlap).
+- Original behaviour must be backed by code, data or runtime evidence (module + `seg:off`). Label inferences. Original bugs are fixed unless that would change intended mechanics (AGENTS.md); code fixes go in `GAME_FIXES` in `tools/recomp/loader16.py` (original bytes checked, files untouched) and in docs/adaptations.md.
 - Game logic stays in the recompiled code. Port changes belong in `source/host/` (Windows behaviour) or `source/page/` (browser integration); record them in `docs/adaptations.md`.
 - Keep storage, URLs and caches scoped to `zoekennaarrobotspot`.
 

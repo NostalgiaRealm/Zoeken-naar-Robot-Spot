@@ -1,0 +1,355 @@
+{
+ "simulated": true,
+ "date": "2026-12-21T14:32:50.731Z",
+ "dir": "<scratch>/final",
+ "limit": 4,
+ "switchRefusals": 2,
+ "windowS": 10,
+ "status": 503,
+ "retryAfter": "",
+ "block": false,
+ "counts": {
+  "cold": {
+   "requests": 45,
+   "refused": 29
+  },
+  "activity": {
+   "requests": 4,
+   "refused": 3
+  },
+  "program": {
+   "requests": 5,
+   "refused": 2
+  }
+ },
+ "seconds": 83.6,
+ "checks": [
+  {
+   "name": "cold start reaches the game",
+   "ok": true,
+   "detail": "after 46.5 s"
+  },
+  {
+   "name": "Vuilnis Vernietigen plays: sums answered",
+   "ok": true,
+   "detail": "3 at 63.1 s"
+  },
+  {
+   "name": "Sommenmaker starts as second program",
+   "ok": true,
+   "detail": "at 68.4 s"
+  },
+  {
+   "name": "the limit was reached (requests refused)",
+   "ok": true,
+   "detail": "{\"cold\":{\"requests\":45,\"refused\":29},\"activity\":{\"requests\":4,\"refused\":3},\"program\":{\"requests\":5,\"refused\":2}}"
+  },
+  {
+   "name": "the player saw the waiting notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CD files read match the release files",
+   "ok": true,
+   "detail": "9 reads, 0 wrong"
+  },
+  {
+   "name": "each CD file fetched once per page (no extra synchronous reads)",
+   "ok": true,
+   "detail": "5 fetched, 5 distinct read"
+  },
+  {
+   "name": "both programs left normally (Alt+F4, Ja)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the student was saved on C: (MB4.INI)",
+   "ok": true,
+   "detail": "C:\\MBWINCD\\MB4.INI C:\\WINDOWS\\MB4.INI C:\\WINDOWS\\MB4EDIT.INI"
+  },
+  {
+   "name": "no stale-version notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no errors on the page",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "log": [
+  [
+   "cold",
+   "?keeprunning&debug=text",
+   200
+  ],
+  [
+   "cold",
+   "src/style.css",
+   200
+  ],
+  [
+   "cold",
+   "src/main.js",
+   200
+  ],
+  [
+   "cold",
+   "src/worker.js",
+   200
+  ],
+  [
+   "cold",
+   "game/d/index.json",
+   503
+  ],
+  [
+   "cold",
+   "fonts/LiberationSans-Regular.ttf",
+   503
+  ],
+  [
+   "cold",
+   "fonts/LiberationSans-Bold.ttf",
+   503
+  ],
+  [
+   "cold",
+   "fonts/LiberationSerif-Regular.ttf",
+   503
+  ],
+  [
+   "cold",
+   "fonts/LiberationMono-Regular.ttf",
+   503
+  ],
+  [
+   "cold",
+   "fonts/LiberationMono-Bold.ttf",
+   503
+  ],
+  [
+   "cold",
+   "game/mb4.meta.json",
+   503
+  ],
+  [
+   "cold",
+   "fonts/LiberationSerif-Bold.ttf",
+   503
+  ],
+  [
+   "cold",
+   "game/mb4.wasm",
+   503
+  ],
+  [
+   "cold",
+   "fonts/LiberationSerif-Bold.ttf",
+   503
+  ],
+  [
+   "cold",
+   "game/mb4.wasm",
+   503
+  ],
+  [
+   "cold",
+   "fonts/LiberationSerif-Bold.ttf",
+   503
+  ],
+  [
+   "cold",
+   "game/mb4.wasm",
+   503
+  ],
+  [
+   "cold",
+   "fonts/LiberationSerif-Bold.ttf",
+   503
+  ],
+  [
+   "cold",
+   "game/mb4.wasm",
+   503
+  ],
+  [
+   "cold",
+   "fonts/LiberationSerif-Bold.ttf",
+   503
+  ],
+  [
+   "cold",
+   "game/mb4.wasm",
+   503
+  ],
+  [
+   "cold",
+   "game/mb4.wasm",
+   200
+  ],
+  [
+   "cold",
+   "fonts/LiberationSerif-Bold.ttf",
+   200
+  ],
+  [
+   "cold",
+   "fonts/LiberationMono-Bold.ttf",
+   200
+  ],
+  [
+   "cold",
+   "fonts/LiberationSerif-Regular.ttf",
+   200
+  ],
+  [
+   "cold",
+   "game/mb4.meta.json",
+   503
+  ],
+  [
+   "cold",
+   "game/d/index.json",
+   503
+  ],
+  [
+   "cold",
+   "game/d/index.json",
+   503
+  ],
+  [
+   "cold",
+   "game/mb4.meta.json",
+   503
+  ],
+  [
+   "cold",
+   "game/d/index.json",
+   503
+  ],
+  [
+   "cold",
+   "game/mb4.meta.json",
+   503
+  ],
+  [
+   "cold",
+   "game/d/index.json",
+   503
+  ],
+  [
+   "cold",
+   "game/mb4.meta.json",
+   503
+  ],
+  [
+   "cold",
+   "game/d/index.json",
+   200
+  ],
+  [
+   "cold",
+   "game/mb4.meta.json",
+   200
+  ],
+  [
+   "cold",
+   "fonts/LiberationSans-Regular.ttf",
+   200
+  ],
+  [
+   "cold",
+   "fonts/LiberationSans-Bold.ttf",
+   200
+  ],
+  [
+   "cold",
+   "fonts/LiberationMono-Regular.ttf",
+   503
+  ],
+  [
+   "cold",
+   "fonts/LiberationMono-Regular.ttf",
+   503
+  ],
+  [
+   "cold",
+   "fonts/LiberationMono-Regular.ttf",
+   503
+  ],
+  [
+   "cold",
+   "fonts/LiberationMono-Regular.ttf",
+   503
+  ],
+  [
+   "cold",
+   "fonts/LiberationMono-Regular.ttf",
+   200
+  ],
+  [
+   "cold",
+   "game/d/MB4.EXE",
+   200
+  ],
+  [
+   "cold",
+   "game/d/MB4DLL.DLL",
+   200
+  ],
+  [
+   "cold",
+   "game/d/MBDATA1.MBD",
+   200
+  ],
+  [
+   "activity",
+   "game/d/MB4DLL3.DLL",
+   503
+  ],
+  [
+   "activity",
+   "game/d/MB4DLL3.DLL",
+   503
+  ],
+  [
+   "activity",
+   "game/d/MB4DLL3.DLL",
+   503
+  ],
+  [
+   "activity",
+   "game/d/MB4DLL3.DLL",
+   200
+  ],
+  [
+   "program",
+   "game/mb4edit.meta.json",
+   503
+  ],
+  [
+   "program",
+   "game/mb4edit.wasm",
+   503
+  ],
+  [
+   "program",
+   "game/mb4edit.meta.json",
+   200
+  ],
+  [
+   "program",
+   "game/mb4edit.wasm",
+   200
+  ],
+  [
+   "program",
+   "game/d/MB4EDIT.EXE",
+   200
+  ]
+ ]
+}

@@ -13,6 +13,17 @@ Layout of the Wasm linear memory (all addresses are byte addresses):
   heap      GlobalAlloc, grows upward (host-managed)
 """
 import os, struct, sys
+
+# (module, segment, offset, original bytes, replacement, reason). Listed in docs/adaptations.md.
+# Y2K: MB4 formats the four-digit year of a date (scorebord, results file) as tm_year % 100 + 1900, so 2026 shows as
+# 1926. `CWD; IDIV CX` becomes `MOV DX,AX; NOP`: DX = tm_year before the original `ADD DX,1900`. CX keeps 100 and AX is
+# overwritten before it is read again, as after the division. The two-digit year (tm_year % 100) is unchanged.
+GAME_FIXES = [
+    ('MB4', 1, 0x16f9, '99f7f9', '8bd090', 'four-digit year (date format d...)'),
+    ('MB4', 1, 0x1772, '99f7f9', '8bd090', 'four-digit year (date format y...)'),
+    ('MB4', 1, 0x17e8, '99f7f9', '8bd090', 'four-digit year (other date formats)'),
+    ('MB4', 1, 0x1f36, '99f7f9', '8bd090', 'four-digit year (date picture yyyy)'),
+]
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'original-game-decompiled', 'scripts'))
 from ne import NE                     # noqa: E402  (the decompilation package's NE parser)
@@ -65,6 +76,20 @@ class Program:
         self.heap_base = (self.addr + 0xFFFF) & ~0xFFFF
         for m in self.mods: self._fixups(m)
         for m in self.mods: self._patch_dll_prologues(m)
+        self._game_fixes()
+
+    def _game_fixes(self):
+        """Fixes to bugs in the original code (AGENTS.md: inherited defects are fixed unless that would change intended
+        mechanics). Applied to the loaded image before translation, never to the files; the original bytes are checked."""
+        self.fixes = []
+        for mod, seg, off, old, new, why in GAME_FIXES:
+            if (mod, seg) not in self.segs: continue
+            buf = self.segs[(mod, seg)]['data']
+            old, new = bytes.fromhex(old), bytes.fromhex(new)
+            if bytes(buf[off:off + len(old)]) != old:
+                raise ValueError('game fix %s %d:%04x: expected %s, found %s' % (mod, seg, off, old.hex(), bytes(buf[off:off + len(old)]).hex()))
+            buf[off:off + len(new)] = new
+            self.fixes.append('%s %d:%04x %s' % (mod, seg, off, why))
 
     def sel_of(self, mod, seg): return self.segs[(mod, seg)]['sel']
 

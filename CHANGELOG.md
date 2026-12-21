@@ -5,6 +5,22 @@
 ### Added
 
 - `.recomp.json`: what the project is, from which release and how far along, in the format of [recomp.fyi](https://recomp.fyi/spec), so lists such as recomp.board show it as the project describes itself.
+- Busy servers: when the web server answers 429 or 503, downloads wait (the server's Retry-After, otherwise 1–30 s) and try again, with a line *De server is druk. Wachten…*; if it keeps refusing, a *Laden lukt niet* dialog offers *Opnieuw proberen*, and the game and results stay as they were. Before this, a refused file stopped the game with a JSON error.
+- *Nieuwe versie* notice: when the website was updated while a tab was open and the tab meets files of the new build, it asks to reload instead of mixing versions.
+- Gamepad: Square / X (standard button 2) skips the introduction.
+- Self-hosting guide in [docs/hosting.md](docs/hosting.md#host-your-own-copy): required headers, MIME types, caching, request counts per start and examples for Apache, nginx and Caddy.
+- Test tools: `check-rate-limit` (local limited server), `check-upgrade` (website update rehearsal on local HTTPS), `check-representative` (a real round with results kept, exit and relaunch), `check-browsers` (Chromium, Firefox, WebKit), `check-android` (Chrome in the emulator) and `check-wine.sh` (Windows installer in a fresh Wine prefix). Results in [docs/functional-parity.md](docs/functional-parity.md).
+
+### Fixed
+
+- The Windows installer now installs under Wine. Its check whether the game is still running asked PowerShell, which under Wine answers yes to everything, so the installer quit without installing; under Wine it now uses the tasklist check instead (Windows unchanged).
+- The bottom row of the on-screen number keys (abc, −, ✕) is now 40 px high instead of 30, easier to hit on a phone.
+- Dates on the scorebord and in Uitslagen showed 2026 as 1926 (a year-2000 bug in the original game: the four-digit year was formed from the last two digits plus 1900). The translated game now writes the full year; results saved earlier keep their stored date.
+
+### Changed
+
+- Program files, fonts and CD files are downloaded once per page and shared with Sommenmaker and Uitslagen (a cold start makes 16 requests; Sommenmaker 3 more instead of 5).
+- Website deploys keep file dates of unchanged files (`rsync --no-times`), so a returning player's browser revalidates instead of downloading identical files again.
 
 ## 1.2.1 — 2026-12-10
 

@@ -1,0 +1,93 @@
+{
+ "device": {
+  "android": "16",
+  "model": "sdk_gphone64_x86_64",
+  "abi": "x86_64"
+ },
+ "date": "2026-12-21T14:59:13.933Z",
+ "chrome": "158.0.8127.125",
+ "slowLoad": {
+  "cpu": 4,
+  "downMbit": 1.6,
+  "latencyMs": 150,
+  "screenS": 67.816,
+  "signInS": 67.868
+ },
+ "portrait": {
+  "w": 411,
+  "h": 834,
+  "dpr": 2.625,
+  "stage": {
+   "x": 0,
+   "y": 262.8571401099636,
+   "w": 411.0476379394531,
+   "h": 308.19047296950805
+  },
+  "buffer": [
+   1079,
+   2190
+  ]
+ },
+ "landscape": {
+  "w": 914,
+  "h": 331,
+  "dpr": 2.625,
+  "stage": {
+   "x": 236.1904739379883,
+   "y": 0,
+   "w": 441.90475769042973,
+   "h": 331.4226379394531
+  },
+  "buffer": [
+   2400,
+   870
+  ]
+ },
+ "checks": [
+  {
+   "name": "slow load (4x CPU, 1.6 Mbit/s, 150 ms): game up",
+   "ok": true,
+   "detail": "screen after 67.8 s, sign-in drawn after 67.868 s"
+  },
+  {
+   "name": "on-screen number keys shown (touch)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "touch targets: number keys at least 40 CSS px",
+   "ok": true,
+   "detail": "smallest side 40 px"
+  },
+  {
+   "name": "portrait: a sum after the tap-skip",
+   "ok": true,
+   "detail": "1 + 2 ="
+  },
+  {
+   "name": "portrait: answer by keypad accepted (next sum)",
+   "ok": true,
+   "detail": "2 + 0 ="
+  },
+  {
+   "name": "landscape: layout follows the rotation",
+   "ok": true,
+   "detail": "411x834 -> 914x331, stage 411 -> 442 css px"
+  },
+  {
+   "name": "landscape: the sum shown before rotating is answered after it (state kept, taps aligned)",
+   "ok": true,
+   "detail": "1 + 5 ="
+  },
+  {
+   "name": "back to portrait: play continues",
+   "ok": true,
+   "detail": "3 + 1 ="
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

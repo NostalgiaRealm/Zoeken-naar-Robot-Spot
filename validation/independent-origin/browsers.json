@@ -1,0 +1,126 @@
+{
+ "date": "2026-12-21T14:48:26.026Z",
+ "url": "http://localhost:47450/robotspot/",
+ "results": {
+  "chromium": {
+   "checks": [
+    {
+     "name": "starts (cross-origin isolated)",
+     "ok": true,
+     "detail": "webgl2"
+    },
+    {
+     "name": "Vuilnis Vernietigen: sums answered",
+     "ok": true,
+     "detail": "3"
+    },
+    {
+     "name": "sound events played",
+     "ok": true,
+     "detail": "12"
+    },
+    {
+     "name": "left normally (Alt+F4, Ja, Ja)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "restarts after reload",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "student and setting kept",
+     "ok": true,
+     "detail": "{\"student\":true,\"scaling\":\"nearest\"}"
+    },
+    {
+     "name": "no errors",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "version": "145.0.7632.6"
+  },
+  "firefox": {
+   "checks": [
+    {
+     "name": "starts (cross-origin isolated)",
+     "ok": true,
+     "detail": "webgl2"
+    },
+    {
+     "name": "Vuilnis Vernietigen: sums answered",
+     "ok": true,
+     "detail": "3"
+    },
+    {
+     "name": "sound events played",
+     "ok": true,
+     "detail": "12"
+    },
+    {
+     "name": "left normally (Alt+F4, Ja, Ja)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "restarts after reload",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "student and setting kept",
+     "ok": true,
+     "detail": "{\"student\":true,\"scaling\":\"nearest\"}"
+    },
+    {
+     "name": "no errors",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "version": "146.0.1"
+  },
+  "webkit": {
+   "checks": [
+    {
+     "name": "starts (cross-origin isolated)",
+     "ok": true,
+     "detail": "webgl2"
+    },
+    {
+     "name": "Vuilnis Vernietigen: sums answered",
+     "ok": true,
+     "detail": "3"
+    },
+    {
+     "name": "sound events played",
+     "ok": true,
+     "detail": "12"
+    },
+    {
+     "name": "left normally (Alt+F4, Ja, Ja)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "restarts after reload",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "student and setting kept",
+     "ok": true,
+     "detail": "{\"student\":true,\"scaling\":\"nearest\"}"
+    },
+    {
+     "name": "no errors",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "version": "26.0"
+  }
+ }
+}

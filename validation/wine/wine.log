@@ -1,0 +1,34 @@
+wine: wine-11.23 (Staging)  date: 2026-12-21T17:10:18+01:00  display: Xvfb 1280x900x24
+setup: 51156e45a74b0007bb30c55d9b1f3fc54b428e040e73521f2f4346a5d1d35f88  <scratch>/pkg/Zoeken-naar-Robot-Spot-1.2.1-win-x64.exe
+installer finished in 19 s
+installed: <scratch>/wine/prefix-setup/drive_c/users/rick/AppData/Local/Programs/zoekennaarrobotspot/zoekennaarrobotspot.exe
+== cold-1 (hands-off)
+== cold-2 (hands-off)
+== cold-3 (hands-off)
+== play (play over CDP)
+   ok   game up { isolated: true, renderer: 'canvas2d', audio: 'ok' }
+   ok   sums answered 3
+   ok   sound events 12
+   ok   Afsluiten saved the student {"left":true,"saved":true}
+== restart (hands-off)
+== verify (verify over CDP)
+   ok   game up { isolated: true, renderer: 'canvas2d', audio: 'ok' }
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.screenshot: Timeout 30000ms exceeded.
+Call log:
+  - taking page screenshot
+
+    at tools/check-wine-play.mjs:36:14 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.13.1
+   verify: FAILED
+done: screenshots in validation/wine
+== verify rerun (17:15:05)
+   ok   game up { isolated: true, renderer: 'canvas2d', audio: 'ok' }
+   ok   student kept after restart
+   note screenshot skipped: TimeoutError

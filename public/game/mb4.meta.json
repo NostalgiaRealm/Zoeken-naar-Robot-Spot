@@ -1,7 +1,7 @@
 {
 "program": "mb4",
-"built": "2026-12-03 12:23:50",
-"wasm_sha256": "4373ff7a81939602a7b8ec9e59f3afe724d86864995cce94fe3d3601ffeadf48",
+"built": "2026-12-21 15:21:48",
+"wasm_sha256": "d91da956682a27bf01017cdaf32e8983e1749522c16638612885786bdf3626f2",
 "modules": [
 {
 "name": "MB4",

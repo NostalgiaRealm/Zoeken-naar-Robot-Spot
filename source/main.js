@@ -9,6 +9,7 @@ import { Drive } from './page/storage.js';
 import { makeZip, readZip } from './page/zip.js';
 import { translateKey, charEvents, keyEvents } from './page/keys.js';
 import { dosNow } from './host/vfs16.js';
+import { Gate, HttpError, createGateBuffer } from './net.js';
 
 const $ = s => document.querySelector(s);
 const BASE = new URL('.', location.href).href;
@@ -29,24 +30,124 @@ let renderer = null, active = null;
 const runners = [];
 const stats = window.__zrs = { frames: 0, workerFrames: 0, runners, settings, lastFrameAt: 0 };
 
+// ---------------- downloads ----------------
+// Everything after the page itself goes through one gate shared with the program workers (source/net.js): on a host
+// that answers 429/503 all downloads wait together, the player sees that, and after the waits a retry button.
+// The worker code, fonts and file index are fetched once per page; each program's .wasm once per page too.
+const BUILD = typeof __ZRS_BUILD__ === 'object' ? __ZRS_BUILD__ : { id: 'dev', files: {} };
+const net = { sab: createGateBuffer(), epoch: Date.now() };
+let netTimer = 0;
+const gate = new Gate(net.sab, net.epoch, { onBusy: ms => netBusy(ms), onClear: () => netBusy(0) });
+stats.build = BUILD;
+function netBusy(ms) {
+  clearInterval(netTimer);
+  const el = $('#netwait');
+  if (!ms) { el.hidden = true; return; }
+  const until = performance.now() + ms;
+  const show = () => {
+    const s = Math.ceil((until - performance.now()) / 1000);
+    el.textContent = s > 0 ? `De server is druk. Wachten… opnieuw over ${s} s` : 'De server is druk. Opnieuw proberen…';
+  };
+  show(); el.hidden = false;
+  netTimer = setInterval(show, 500);
+}
+let retryAction = null;
+/** the waits ran out (or the server refused a file): name the file and status, offer a retry; nothing is lost */
+function loadFailed(err, retry) {
+  netBusy(0);
+  const busy = err instanceof HttpError ? err.busy : false;
+  $('#stalled-text').textContent = err instanceof HttpError
+    ? `Het spel kan ${err.file} niet laden (HTTP ${err.status}).` + (busy ? ' De server krijgt nu te veel verzoeken.' : '')
+    : `Laden is mislukt: ${err && err.message || err}`;
+  retryAction = retry;
+  $('#stalled').hidden = false; $('#loading').hidden = true;
+  stats.stalled = (stats.stalled || 0) + 1;
+}
+$('#stalled-retry').onclick = () => {
+  $('#stalled').hidden = true; gate.reset();
+  const r = retryAction; retryAction = null; if (r) r();
+};
+/** this tab is older than the files on the server: reload rather than mix two versions (C: is in IndexedDB) */
+function showStale() { $('#stale').hidden = false; $('#loading').hidden = true; stats.stale = true; }
+$('#stale-reload').onclick = () => location.reload();
+
+async function sha256(buf) {
+  if (!crypto.subtle) return null;
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+class StaleBuild extends Error { constructor(f) { super(f + ' belongs to another version'); this.name = 'StaleBuild'; } }
+async function checked(file) {
+  const buf = await gate.get(new URL(file, BASE));
+  const want = BUILD.files && BUILD.files[file];
+  if (want) { const got = await sha256(buf); if (got && got !== want) throw new StaleBuild(file); }
+  return buf;
+}
+let shared = null;
+const programs = new Map();
+const cdFiles = new Map();   // CD files a program read: a program started later gets them instead of downloading again
+function loadShared() {
+  return shared ||= (async () => {
+    const faces = [['PortSans', 'LiberationSans-Regular.ttf', '400'], ['PortSans', 'LiberationSans-Bold.ttf', '700'],
+      ['PortSerif', 'LiberationSerif-Regular.ttf', '400'], ['PortSerif', 'LiberationSerif-Bold.ttf', '700'],
+      ['PortMono', 'LiberationMono-Regular.ttf', '400'], ['PortMono', 'LiberationMono-Bold.ttf', '700']];
+    const [code, index, ...fonts] = await Promise.all([
+      gate.get(new URL('worker.js', import.meta.url)),
+      gate.json(new URL('game/d/index.json', BASE)),
+      ...faces.map(async ([family, file, weight]) => [family, weight, await gate.get(new URL('fonts/' + file, BASE))]),
+    ]);
+    const workerUrl = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+    return { workerUrl, index, fonts };
+  })().catch(e => { shared = null; throw e; });
+}
+function loadProgram(id) {
+  let p = programs.get(id);
+  if (!p) {
+    p = (async () => {
+      const [meta, wasm] = await Promise.all([checked(`game/${id}.meta.json`), checked(`game/${id}.wasm`)]);
+      return { meta: JSON.parse(new TextDecoder().decode(meta)), module: await WebAssembly.compile(wasm) };
+    })().catch(e => { programs.delete(id); throw e; });
+    programs.set(id, p);
+  }
+  return p;
+}
+
 // ---------------- programs ----------------
 class Runner {
   constructor(file, cmdline = '', parent = null) {
     this.file = file; this.info = PROGRAMS[file]; this.parent = parent; this.cmdline = cmdline;
     this.ch = createChannel(); this.ctl = new Int32Array(this.ch.ctl); this.frame = new Uint8Array(this.ch.frame);
     this.ring = new RingWriter(this.ch); this.seq = 0; this.cursor = 'default'; this.exited = false;
-    this.worker = new Worker(new URL('worker.js', import.meta.url), { type: 'module', name: this.info.id });
+    this.worker = null;
+    runners.push(this);
+    this.boot();
+  }
+  async boot() {
+    let shared, prog;
+    try { [shared, prog] = await Promise.all([loadShared(), loadProgram(this.info.id)]); }
+    catch (e) {
+      if (this.exited) return;
+      if (e instanceof StaleBuild) { showStale(); return; }
+      loadFailed(e, () => this.boot()); return;
+    }
+    if (this.exited) return;
+    this.worker = new Worker(shared.workerUrl, { type: 'module', name: this.info.id });
     this.worker.onmessage = e => this.onMessage(e.data);
     this.worker.onerror = e => fatal(`${this.info.title}: ${e.message || 'fout in de worker'}`);
+    // C: as it is now (a program started later sees the files the others wrote)
     this.worker.postMessage({ type: 'start', program: this.info.id, base: BASE, channel: this.ch, files: drive.entries().concat(dirEntries()),
-      audio: audio.available, cmdline, debug: params.get('debug') === 'log', debugText: params.get('debug') === 'text' });
-    runners.push(this);
+      audio: audio.available, cmdline: this.cmdline, debug: params.get('debug') === 'log', debugText: params.get('debug') === 'text',
+      build: BUILD.id, module: prog.module, meta: prog.meta, index: shared.index, fonts: shared.fonts, net, cd: [...cdFiles] });
   }
   setPaused(p) { Atomics.store(this.ctl, CTL.PAUSED, p ? 1 : 0); Atomics.notify(this.ctl, CTL.PAUSED); }
   input(ev) { this.ring.event(ev); }
   onMessage(msg) {
     switch (msg.type) {
       case 'started': if (this === active) $('#loading').hidden = true; break;
+      case 'cdfile': cdFiles.set(msg.path, msg.bytes); break;
+      case 'busy': netBusy(msg.ms); break;
+      case 'unbusy': netBusy(0); break;
+      case 'stalled': loadFailed(new HttpError(msg.file, msg.status, true), () => { Atomics.store(this.ctl, CTL.RETRY, 1); Atomics.notify(this.ctl, CTL.RETRY); }); break;
+      case 'stale': showStale(); this.onExit(-1); break;
       case 'file':
         drive.set(msg.path, msg.entry);
         for (const r of runners) if (r !== this && !r.exited) r.ring.file(msg.path, msg.entry);
@@ -59,6 +160,7 @@ class Runner {
         break;
       case 'beep': if (this === active) audio.beep(); break;
       case 'text': (stats.texts ||= []).push(msg.text); if (stats.texts.length > 40) stats.texts.shift(); break;
+      case 'cd': (stats.cd ||= []).push(...msg.files.map(f => [this.info.id, ...f])); break;
       case 'trace': (stats.trace ||= []).push(...msg.lines); if (stats.trace.length > 20000) stats.trace.splice(0, 10000); break;
       case 'cursor': this.cursor = msg.cursor; if (this === active) applyCursor(); break;
       case 'print': showPrint(msg.doc); break;
@@ -70,7 +172,7 @@ class Runner {
   }
   onExit() {
     if (this.exited) return;
-    this.exited = true; this.worker.terminate();
+    this.exited = true; this.worker?.terminate();
     runners.splice(runners.indexOf(this), 1);
     if (this === active) {
       audio.stop(); audio.stopTones();
@@ -106,7 +208,25 @@ function frameLoop(t) {
   const w0 = performance.now();
   try { frameWork(t); } finally { const d = performance.now() - w0; if (stats.work) { stats.work.push(d); if (stats.work.length > 20000) stats.work.shift(); } }
 }
+// Gamepad: Square (PlayStation) / X (Xbox), standard button 2, skips the introduction like any key does in the
+// original ("druk je op een willekeurige toets", MBHELP.HLP). It sends Shift: a key the game takes as "any key" in
+// the introduction and at "Druk op een toets" but that types nothing in an answer field. Held until released.
+let padHeld = false;
+function pollGamepad() {
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  let down = false;
+  for (const g of pads) if (g && g.buttons[2] && g.buttons[2].pressed) down = true;
+  if (down === padHeld) return;
+  padHeld = down;
+  if (!active || active.exited) return;
+  // a press under an open panel or dialog of the page does nothing; a release always reaches the game
+  if (!down || !document.querySelector('.overlay:not([hidden])')) active.input({ type: down ? 'keydown' : 'keyup', vk: 0x10, scan: 0x2a });
+}
+let padsSeen = false;
+window.addEventListener('gamepadconnected', () => { padsSeen = true; });
+
 function frameWork(t) {
+  if (padsSeen) pollGamepad();
   for (const r of runners) r.ring.flush();
   if (!active || !renderer) return;
   const seq = Atomics.load(active.ctl, CTL.FRAME_SEQ);
@@ -289,7 +409,11 @@ async function showHelp(file, cmd, data) {
   if (!name) return;
   let doc = helpCache.get(name);
   if (!doc) {
-    try { doc = await (await fetch(new URL(`game/help/${name}.json`, BASE))).json(); } catch { doc = null; }
+    try { doc = await gate.json(new URL(`game/help/${name}.json`, BASE)); }
+    catch (e) {
+      if (e instanceof HttpError && e.busy) { loadFailed(e, () => showHelp(file, cmd, data)); return; }
+      doc = null;
+    }
     helpCache.set(name, doc);
   }
   if (!doc) { $('#help-title').textContent = 'Help'; $('#help-index').replaceChildren(); $('#help-text').textContent = `Het Help-bestand ${name}.HLP is niet gevonden.`; $('#help').hidden = false; return; }
@@ -321,7 +445,9 @@ $('#menu-btn').onclick = () => { $('#panel').hidden = !$('#panel').hidden; syncP
 $('#panel-close').onclick = () => { $('#panel').hidden = true; canvas.focus(); syncPause(); };
 for (const b of document.querySelectorAll('[data-launch]')) b.onclick = () => { $('#panel').hidden = true; audio.unlock(); launch(b.dataset.launch, '', null); syncPause(); canvas.focus(); };
 $('#readme-btn').onclick = async () => {
-  const t = new TextDecoder('windows-1252').decode(await (await fetch(new URL('game/d/LEESMIJ.TXT', BASE))).arrayBuffer());
+  let t;
+  try { t = new TextDecoder('windows-1252').decode(await gate.get(new URL('game/d/LEESMIJ.TXT', BASE))); }
+  catch (e) { loadFailed(e, () => $('#readme-btn').onclick()); return; }
   $('#readme-text').textContent = t; $('#readme').hidden = false;
 };
 $('#readme-close').onclick = () => { $('#readme').hidden = true; };

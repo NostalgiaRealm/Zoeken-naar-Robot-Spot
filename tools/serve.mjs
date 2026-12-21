@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // Static file server for the game. Sends the cross-origin isolation headers the program workers need
 // (SharedArrayBuffer), like the Nginx location in docs/hosting.md.
-//   node tools/serve.mjs [--dist]  (PORT, default 4181)
+//   node tools/serve.mjs [--dist | --dir <folder>]  (PORT, default 4181)
 import { createServer } from 'node:http';
 import { createReadStream, statSync, existsSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const root = join(ROOT, process.argv.includes('--dist') ? 'dist' : 'public');
+const dirArg = process.argv.indexOf('--dir');
+const root = dirArg > 0 ? normalize(process.argv[dirArg + 1]).replace(/[\\/]$/, '') : join(ROOT, process.argv.includes('--dist') ? 'dist' : 'public');
 const prefix = '/zoekennaarrobotspot';
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',

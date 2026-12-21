@@ -46,8 +46,10 @@ du -sh dist | cut -f1 | sed 's/^/   size: /'
 echo "== Uploading to $host:$dest/${dry:+ (dry run)}"
 if [ -n "$dry" ]; then report=(--dry-run --itemize-changes --info=stats1)
 else report=(--info=progress2,stats1); fi
-# Every build stamps dist/ with new file times, so compare contents instead.
-rsync -az --checksum --no-owner --no-group --delete-delay --delay-updates --chmod=D755,F644 --mkpath "${report[@]}" dist/ "$host:$dest/"
+# Every build stamps dist/ with new file times, so compare contents instead. --no-times keeps the server's time on
+# files whose bytes did not change: Nginx derives ETag and Last-Modified from it, so a returning player revalidates
+# them (304) instead of downloading identical .wasm and CD files again. Changed files get the upload time.
+rsync -az --no-times --checksum --no-owner --no-group --delete-delay --delay-updates --chmod=D755,F644 --mkpath "${report[@]}" dist/ "$host:$dest/"
 
 if [ -n "$dry" ] || [ -z "$url" ]; then exit 0; fi
 echo "== Checking $url"
