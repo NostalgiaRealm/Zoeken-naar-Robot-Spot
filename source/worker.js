@@ -59,7 +59,7 @@ async function start({ program, base, channel, files, audio, cmdline = '', debug
       ['PortMono', 'LiberationMono-Regular.ttf', '400'], ['PortMono', 'LiberationMono-Bold.ttf', '700']];
     let wasm;
     [meta, wasm, index, fonts] = await Promise.all([
-      gate.json(new URL(`game/${program}.meta.json`, base)), gate.get(new URL(`game/${program}.wasm`, base)),
+      gate.json(new URL(`game/${program}.meta.json`, base)), gate.get(new URL(`game/${program}.wasm`, base), b => WebAssembly.validate(b)),
       gate.json(new URL('game/d/index.json', base)),
       Promise.all(faces.map(async ([family, file, weight]) => [family, weight, await gate.get(new URL('fonts/' + file, base))])),
     ]);
