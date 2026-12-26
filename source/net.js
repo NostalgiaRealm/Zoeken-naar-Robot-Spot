@@ -13,7 +13,7 @@ export const createGateBuffer = () => new SharedArrayBuffer(16);
 
 export class HttpError extends Error {
   constructor(url, status, busy) {
-    super(`${String(url).replace(/^.*\/(game|src|fonts)\//, '$1/')}: HTTP ${status}`);
+    super(`${String(url).replace(/^.*\/(game|src|fonts)\//, '$1/')}: ${BUSY.has(status) || status >= 300 ? 'HTTP ' + status : 'incomplete download'}`);
     this.name = 'HttpError'; this.url = String(url); this.status = status; this.busy = busy;
     this.file = String(url).replace(/^.*\/(game|src|fonts)\//, '$1/').replace(/\?.*$/, '');
   }
@@ -31,6 +31,12 @@ function lengthOk(len, contentLength, contentEncoding) {
   if (contentEncoding && contentEncoding !== 'identity') return true;
   return contentLength == null || contentLength === '' || Number(contentLength) === len;
 }
+
+/**
+ * The address for asking again after a short answer: a synchronous request cannot pass the cache in every browser
+ * (WebKit and Firefox may hand back the short body they kept), another address does. Servers ignore the addition.
+ */
+const askAgain = (url) => `${url}${String(url).includes('?') ? '&' : '?'}retry=${Date.now().toString(36)}`;
 
 export class Gate {
   /** sab: createGateBuffer() shared by the page and its workers; epoch: Date.now() of the page at start. */
@@ -55,9 +61,13 @@ export class Gate {
   reset() { Atomics.store(this.s, R_ROUNDS, 0); Atomics.store(this.s, R_AT, 0); }
   left() { return Atomics.load(this.s, R_AT) - this.now(); }
 
-  /** fetch that returns only a 200 response with the announced length, as an ArrayBuffer. Waits on 429/503. */
-  async get(url) {
-    for (;;) {
+  /**
+   * fetch that returns only a 200 response with the announced length, as an ArrayBuffer. Waits on 429/503, and the
+   * same way when the connection breaks or the body ends early. whole(body): false when part of the file is missing,
+   * for a server that announces no length.
+   */
+  async get(url, whole = () => true) {
+    for (let again = false; ; again = true) {
       while (this.limited && this.running >= BUSY_AT_ONCE) await new Promise(r => this.queue.push(r));
       this.running++;
       let sentAt, r;
@@ -65,47 +75,62 @@ export class Gate {
         // in short steps: a retry by the player (reset) ends the pause for downloads already waiting
         for (let ms = this.left(); ms > 0; ms = this.left()) await new Promise(res => setTimeout(res, Math.min(ms, 250)));
         sentAt = this.now(); this.requests++;
-        r = await fetch(url);
-        if (r.status === 200) {
-          const body = await r.arrayBuffer();
-          if (!lengthOk(body.byteLength, r.headers.get('Content-Length'), r.headers.get('Content-Encoding'))) throw new HttpError(url, 'short body', false);
-          this.good();
-          return body;
+        try {
+          // again: past the browser's cache, which may have kept a body that ended early
+          r = await fetch(url, again ? { cache: 'reload' } : {});
+          if (r.status === 200) {
+            const body = await r.arrayBuffer();
+            if (lengthOk(body.byteLength, r.headers.get('Content-Length'), r.headers.get('Content-Encoding')) && await whole(body)) {
+              this.good();
+              return body;
+            }
+          }
+        } catch (e) {
+          if (!(e instanceof TypeError)) throw e;
+          r = null;                                    // the connection broke
         }
       } finally {
         this.running--;
         const next = this.queue.shift(); if (next) next();
       }
-      if (!BUSY.has(r.status)) throw new HttpError(url, r.status, false);
-      const ms = this.refused(sentAt, r.headers.get('Retry-After'));
-      if (this.rounds() >= ROUNDS) throw new HttpError(url, r.status, true);
+      const status = r ? r.status : 0;
+      if (r && status !== 200 && !BUSY.has(status)) throw new HttpError(url, status, false);
+      const ms = this.refused(sentAt, r && r.headers.get('Retry-After'));
+      if (this.rounds() >= ROUNDS) throw new HttpError(url, status, true);
       this.waiting = true; this.onBusy(ms, url);
     }
   }
-  async json(url) { return JSON.parse(new TextDecoder().decode(await this.get(url))); }
+  async json(url) {
+    let value;
+    await this.get(url, (body) => { try { value = JSON.parse(new TextDecoder().decode(body)); return true; } catch { return false; } });
+    return value;
+  }
 
   /**
-   * Synchronous GET for a worker (it may block): waits with Atomics.wait on 429/503. When the waits run out it calls
+   * Synchronous GET for a worker (it may block): waits with Atomics.wait on 429/503, and when the connection breaks or
+   * fewer bytes than the file has (size, when known) arrive. When the waits run out it calls
    * stalled(error), which blocks until the player asks to try again (or throws to give up), and starts over.
    */
-  getSync(url, stalled) {
+  getSync(url, stalled, size = null) {
     const nap = new Int32Array(new SharedArrayBuffer(4));
-    for (;;) {
+    for (let again = false; ; again = true) {
       const left = this.left();
       if (left > 0) Atomics.wait(nap, 0, 0, left);
       const sentAt = this.now(); this.requests++;
       const x = new XMLHttpRequest();
-      x.open('GET', url, false); x.responseType = 'arraybuffer';
-      x.send();
-      if (x.status === 200) {
+      x.open('GET', again ? askAgain(url) : url, false); x.responseType = 'arraybuffer';
+      let status = 0;
+      try { x.send(); status = x.status; } catch { /* the connection broke */ }
+      if (status === 200) {
         const body = new Uint8Array(x.response);
-        if (!lengthOk(body.length, x.getResponseHeader('Content-Length'), x.getResponseHeader('Content-Encoding'))) throw new HttpError(url, 'short body', false);
-        this.good();
-        return body;
+        if (lengthOk(body.length, x.getResponseHeader('Content-Length'), x.getResponseHeader('Content-Encoding')) && !(size != null && body.length < size)) {
+          this.good();
+          return body;
+        }
       }
-      if (!BUSY.has(x.status)) throw new HttpError(url, x.status, false);
-      const ms = this.refused(sentAt, x.getResponseHeader('Retry-After'));
-      if (this.rounds() >= ROUNDS) { stalled(new HttpError(url, x.status, true)); this.reset(); continue; }
+      if (status && status !== 200 && !BUSY.has(status)) throw new HttpError(url, status, false);
+      const ms = this.refused(sentAt, status ? x.getResponseHeader('Retry-After') : null);
+      if (this.rounds() >= ROUNDS) { stalled(new HttpError(url, status, true)); this.reset(); continue; }
       this.waiting = true; this.onBusy(ms, url);
     }
   }

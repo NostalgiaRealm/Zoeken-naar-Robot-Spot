@@ -204,3 +204,11 @@ Behaviour kept because the original does the same: any key or click skips the in
 - Real phones and tablets, real GPUs, native Windows and macOS: not tested (emulator, SwiftShader, Wine only).
 - Apache and Caddy hosting examples: not run.
 - Live site: nothing in this report was run against games.nostalgiarealm.com; the upgrade was rehearsed on local staging only.
+
+## Downloads that end early (26 December 2026)
+
+- Symptom: A download that ended early (a 200 or 206 with too few bytes, or a broken connection) was not asked for again by itself. The port stopped with an error, asked the player or used the short data. Servers that limit requests cause this: Chromium joins a cached piece with a refused one and reports no error.
+- Correction: Too few bytes now count as a refusal: all downloads wait 1, 2, 4, 8, 16 and 30 seconds (or as long as Retry-After asks) and the file is asked for again, past the browser's cache. The player is asked only after the last attempt. Synchronous reads add `retry=...` to the address, because they cannot pass the cache in every browser.
+- Check: `node tools/check-short-answers.mjs [chromium|firefox|webkit]` runs the port's own download functions against a local server that cuts the first one or three answers. Passed in Playwright Chromium, Firefox and WebKit.
+- In the game: The route of `tools/check-rate-limit.mjs` with three data answers cut in half (local server, Chromium): both programs ran, the CD files matched and the student was saved. The three extra requests are the repeated ones.
+- Not released yet.

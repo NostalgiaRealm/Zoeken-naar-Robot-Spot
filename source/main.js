@@ -57,7 +57,7 @@ function loadFailed(err, retry) {
   netBusy(0);
   const busy = err instanceof HttpError ? err.busy : false;
   $('#stalled-text').textContent = err instanceof HttpError
-    ? `Het spel kan ${err.file} niet laden (HTTP ${err.status}).` + (busy ? ' De server krijgt nu te veel verzoeken.' : '')
+    ? `Het spel kan ${err.file} niet laden (${err.status >= 300 ? 'HTTP ' + err.status : 'de download breekt steeds af'}).` + (busy && err.status >= 300 ? ' De server krijgt nu te veel verzoeken.' : '')
     : `Laden is mislukt: ${err && err.message || err}`;
   retryAction = retry;
   $('#stalled').hidden = false; $('#loading').hidden = true;
@@ -77,7 +77,12 @@ async function sha256(buf) {
 }
 class StaleBuild extends Error { constructor(f) { super(f + ' belongs to another version'); this.name = 'StaleBuild'; } }
 async function checked(file) {
-  const buf = await gate.get(new URL(file, BASE));
+  // cut short is not another version: a program that ends early does not validate, a list does not parse
+  const whole = (b) => {
+    if (/\.wasm$/.test(file)) return WebAssembly.validate(b);
+    try { JSON.parse(new TextDecoder().decode(b)); return true; } catch { return false; }
+  };
+  const buf = await gate.get(new URL(file, BASE), whole);
   const want = BUILD.files && BUILD.files[file];
   if (want) { const got = await sha256(buf); if (got && got !== want) throw new StaleBuild(file); }
   return buf;

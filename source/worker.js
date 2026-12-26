@@ -42,7 +42,7 @@ function fetchSync(url, size) {
       Atomics.wait(ctl, CTL.RETRY, 0, 1000);
     }
     Atomics.store(ctl, CTL.RETRY, 0);
-  });
+  }, size);
   if (size != null && bytes.length !== size) throw new Error(`${url.pathname || url}: ${bytes.length} bytes instead of ${size}`);
   return bytes;
 }
