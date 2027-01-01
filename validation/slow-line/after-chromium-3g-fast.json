@@ -1,0 +1,81 @@
+{
+ "date": "2027-01-01T06:37:59.778Z",
+ "dir": "dist",
+ "results": [
+  {
+   "line": "3g",
+   "simulated": {
+    "delayMs": 200,
+    "bytesPerSecond": 375000,
+    "gzip": true
+   },
+   "engine": "chromium",
+   "fast": true,
+   "parts": {
+    "start": {
+     "waited": 8,
+     "files": [
+      "MB4.EXE 4",
+      "MB4DLL.DLL 3",
+      "MBDATA1.MBD 0"
+     ]
+    },
+    "Vuilnis Vernietigen": {
+     "waited": 1,
+     "files": [
+      "MB4DLL3.DLL 1"
+     ]
+    },
+    "Grotten Zoeken": {
+     "waited": 2,
+     "files": [
+      "MB4DLL4.DLL 2"
+     ]
+    },
+    "Getallen Recyclen": {
+     "waited": 0,
+     "files": []
+    },
+    "Sprongen Maken": {
+     "waited": 0,
+     "files": []
+    },
+    "Sommenmaker": {
+     "waited": 3,
+     "files": [
+      "MB4EDIT.EXE 0",
+      "MB4DLL.DLL 3",
+      "MBDATA1.MBD 0"
+     ]
+    }
+   },
+   "checks": [
+    {
+     "name": "game starts",
+     "ok": true,
+     "detail": "10.3 s"
+    },
+    {
+     "name": "no black screen for files after \"Laden…\"",
+     "ok": true,
+     "detail": "8 ms"
+    },
+    {
+     "name": "the last activity plays",
+     "ok": true,
+     "detail": "417 -> 492 frames"
+    },
+    {
+     "name": "Sommenmaker opens",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "no errors",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  }
+ ]
+}

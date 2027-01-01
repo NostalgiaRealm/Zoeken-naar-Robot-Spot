@@ -215,3 +215,22 @@ Behaviour kept because the original does the same: any key or click skips the in
 - Released in 1.2.3 on 27 December 2026.
 - Desktop packages of 1.2.3: The Linux app started and played under Xvfb. The Windows package started, played and kept the student after a restart (Wine 11.23, fresh prefixes, first screen photographed without input). Native Windows and the macOS packages were not started by hand.
 - Website update to 1.2.3, on a local copy of the live site in Chromium: All 31 checks passed.
+
+## Waiting for files during play (1 January 2027)
+
+- Symptom: The game read its CD files with blocking downloads. Until each one arrived the game stood still: a black screen after *Laden…*, and a stop at the first use of a picture library. Present up to and including 1.2.3.
+- Correction: The page does all downloads (`source/ahead.js`, the port kit's part, unchanged). Files a program reads at its start come before it starts; `MB4DLL3.DLL`, `MB4DLL2.DLL` and `MB4DLL4.DLL` follow while the game runs. The program reads them from shared memory.
+- Check: `tools/check-slow.mjs` plays the route on a simulated line (4G: 70 ms and 12 Mbit/s; 3G: 200 ms and 3 Mbit/s; gzip as on the live site). Not a real phone or network. Time the game stood still, Chromium:
+
+| Part | 4G before | 4G after | 3G before | 3G after |
+|---|---|---|---|---|
+| Start, after *Laden…* | 1865 ms | 6 ms | 6977 ms | 4 ms |
+| Vuilnis Vernietigen | 190 ms | 1 ms | 606 ms | 0 ms |
+| Grotten Zoeken | 892 ms | 2 ms | 3412 ms | 4 ms |
+| Getallen Recyclen, Sprongen Maken | 0 ms | 0 ms | 0 ms | 0 ms |
+| Sommenmaker | 133 ms | 3 ms | 433 ms | 2 ms |
+| Page opened to game playing | 3.5 s | 2.9 s | 11.4 s | 10.4 s |
+
+- Also passed: 3G while rushing through the activities (Chromium), 4G in Playwright Firefox and WebKit, `check-rate-limit` (no limit, 429, everything refused first), `check-short-answers`, `check-smoke` and `check-representative` (Chromium), and the website update from 1.2.1 and 1.2.3 with a tab left open. Results: `validation/slow-line/`.
+- If a player reaches an activity before its file is in, the game still waits for it.
+- Not tested: desktop packages with this change, Android, real phones.

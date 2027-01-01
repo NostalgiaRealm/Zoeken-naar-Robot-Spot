@@ -3,8 +3,8 @@
 // seconds the proxy answers --status (429 or 503) to everything, with Retry-After when --retry-after is set.
 // Route: cold start to the sign-in screen, sign in (C: is written), Esc into Vuilnis Vernietigen, answer sums, then
 // open Sommenmaker from the menu (a second program: new .wasm and CD files) and go back. Checks: the game gets through,
-// the CD files the programs read are byte for byte the release files, no error page was kept, each CD file was read
-// once per program, the student was saved. --block refuses everything until the retry button shows, then lets go.
+// the CD files the programs read are byte for byte the release files, no error page was kept, each CD file was fetched
+// once, the student was saved. --block refuses everything until the retry button shows, then lets go.
 //   node tools/check-rate-limit.mjs [--dir dist] [--limit 8] [--window 10] [--status 429] [--retry-after 0]
 //                                   [--block] [--json out.json]
 // --limit 0: no limit, only counts the requests.
@@ -140,7 +140,7 @@ try {
   const wrong = read.filter(([p, n, h]) => createHash('sha256').update(readFileSync(join(dir, 'game/d', p.slice(3)))).digest('hex') !== h);
   check('CD files read match the release files', read.length > 0 && wrong.length === 0, `${read.length} reads, ${wrong.length} wrong`);
   const cdGets = log.filter(([, p, s]) => s === 200 && p.startsWith('game/d/') && p !== 'game/d/index.json').map(([, p]) => p);
-  check('each CD file fetched once per page (no extra synchronous reads)', cdGets.length === new Set(cdGets).size && new Set(cdGets).size === new Set(read.map(r => r[0])).size, `${cdGets.length} fetched, ${new Set(read.map(r => r[0])).size} distinct read`);
+  check('each CD file fetched once per page', cdGets.length === new Set(cdGets).size && read.every(r => cdGets.includes('game/d/' + r[0].slice(3))), `${cdGets.length} fetched, ${new Set(read.map(r => r[0])).size} distinct read`);
   check('both programs left normally (Alt+F4, Ja)', await leaveGame(page));
   const saved = await readDrive(page);
   check('the student was saved on C: (MB4.INI)', studentSaved(saved, 'Limiet'), Object.keys(saved).join(' '));

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Fixed:** on a mobile connection the game stood still while it loaded pictures for an activity, and the screen stayed black for a while after *Laden…*. The files are now loaded before the game starts and while you play.
+
 ## 1.2.3 — 2026-12-27
 
 - **Fixed:** when a download ended early or the connection broke, loading could stop or ask you to try again. The game now waits and asks again by itself.

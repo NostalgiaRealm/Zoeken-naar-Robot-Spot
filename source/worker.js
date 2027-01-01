@@ -5,6 +5,7 @@ import { createSystem } from './host/system16.js';
 import api from './host/win16-api.json';
 import { CTL, W, H, SLOT, RingReader } from './channel.js';
 import { Gate, createGateBuffer } from './net.js';
+import { readStore } from './ahead.js';
 
 let ctl, ring, frameU8, sys = null, m = null;
 let t0 = 0, pausedTotal = 0, idle = 0, caretOn = false, lastCaret = null, frameSeq = 0, lastPal = -1;
@@ -21,7 +22,7 @@ self.onmessage = async e => {
 
 // One build: the page that loaded this worker's code must be the same build (see tools/bundle.mjs)
 const BUILD = typeof __ZRS_BUILD__ === 'object' ? __ZRS_BUILD__ : { id: 'dev' };
-let gate = null, testHooks = false, legacyPage = false;
+let testHooks = false;
 
 async function addFonts(fonts) {
   await Promise.all(fonts.map(async ([family, weight, buf]) => {
@@ -30,30 +31,13 @@ async function addFonts(fonts) {
   }));
 }
 
-/** A CD file, read when the program opens it. On a busy host the read waits (the program is blocked meanwhile, as on a
- *  slow CD); when the waits run out the page shows the file and status with a retry button, and the read starts over. */
-function fetchSync(url, size) {
-  const bytes = gate.getSync(url, err => {
-    if (legacyPage) throw err;   // that page has no retry button: report the error as those versions did
-    Atomics.store(ctl, CTL.RETRY, 0);
-    post({ type: 'stalled', file: err.file, status: err.status });
-    while (!Atomics.load(ctl, CTL.RETRY)) {
-      if (Atomics.load(ctl, CTL.QUIT)) throw new QuitRequest();
-      Atomics.wait(ctl, CTL.RETRY, 0, 1000);
-    }
-    Atomics.store(ctl, CTL.RETRY, 0);
-  }, size);
-  if (size != null && bytes.length !== size) throw new Error(`${url.pathname || url}: ${bytes.length} bytes instead of ${size}`);
-  return bytes;
-}
-
-async function start({ program, base, channel, files, audio, cmdline = '', debug = false, debugText = false, build, module, meta, index, fonts, net, cd }) {
+async function start({ program, base, channel, files, audio, cmdline = '', debug = false, debugText = false, build, module, meta, index, fonts, store }) {
+  let cd = [];
   ctl = new Int32Array(channel.ctl); ring = new RingReader(channel); frameU8 = new Uint8Array(channel.frame);
   if (!module) {
     // a page of 1.2.1 or older, open since before a website update, started this (new) worker by its URL: it sends
-    // only the program name, so the worker loads its own files as those versions did, through a gate of its own
-    legacyPage = true;
-    gate = new Gate(createGateBuffer(), Date.now(), { onBusy: () => {}, onClear: () => {} });
+    // only the program name, so the worker loads its own files, all before the program starts
+    const gate = new Gate(createGateBuffer(), Date.now(), { onBusy: () => {}, onClear: () => {} });
     const faces = [['PortSans', 'LiberationSans-Regular.ttf', '400'], ['PortSans', 'LiberationSans-Bold.ttf', '700'],
       ['PortSerif', 'LiberationSerif-Regular.ttf', '400'], ['PortSerif', 'LiberationSerif-Bold.ttf', '700'],
       ['PortMono', 'LiberationMono-Regular.ttf', '400'], ['PortMono', 'LiberationMono-Bold.ttf', '700']];
@@ -63,11 +47,9 @@ async function start({ program, base, channel, files, audio, cmdline = '', debug
       gate.json(new URL('game/d/index.json', base)),
       Promise.all(faces.map(async ([family, file, weight]) => [family, weight, await gate.get(new URL('fonts/' + file, base))])),
     ]);
+    cd = await Promise.all(Object.entries(index).map(async ([p, f]) => [p, new Uint8Array(await gate.get(new URL('game/d/' + p.slice(3), base), b => b.byteLength === f.size))]));
     module = await WebAssembly.compile(wasm);
-  } else {
-    if (build !== BUILD.id) { post({ type: 'stale' }); return; }
-    gate = new Gate(net.sab, net.epoch, { onBusy: ms => post({ type: 'busy', ms }), onClear: () => post({ type: 'unbusy' }) });
-  }
+  } else if (build !== BUILD.id) { post({ type: 'stale' }); return; }
   await addFonts(fonts);
   const fileMap = new Map(files.map(([k, v]) => [k, v]));
   t0 = performance.now();
@@ -98,10 +80,11 @@ async function start({ program, base, channel, files, audio, cmdline = '', debug
     setCursor: c => post({ type: 'cursor', cursor: c }),
     log: debug ? (...a) => console.log(program, ...a) : null,
     vfs: {
-      index, files: fileMap, cache: cd || [],   // CD files an earlier program of this page already read
+      index, files: fileMap, cache: cd,
       fetchFile: p => {
-        const d = fetchSync(new URL('game/d/' + p.slice(3), base), index[p]?.size);
-        if (!legacyPage) post({ type: 'cdfile', path: p, bytes: d.slice() });   // the page keeps it for later programs
+        const w0 = performance.now();
+        const d = readStore(store, index[p], () => post({ type: 'need', path: p }), () => { if (Atomics.load(ctl, CTL.QUIT)) throw new QuitRequest(); });
+        post({ type: 'read', path: p, waited: performance.now() - w0 });
         return d;
       },
       onChange: (p, entry) => post({ type: 'file', path: p, entry: entry ? (entry.dir ? { dir: true, time: entry.time } : { data: entry.data.slice(), time: entry.time }) : null }),

@@ -10,6 +10,7 @@ import { makeZip, readZip } from './page/zip.js';
 import { translateKey, charEvents, keyEvents } from './page/keys.js';
 import { dosNow } from './host/vfs16.js';
 import { Gate, HttpError, createGateBuffer } from './net.js';
+import { Ahead, createStore } from './ahead.js';
 
 const $ = s => document.querySelector(s);
 const BASE = new URL('.', location.href).href;
@@ -31,13 +32,13 @@ const runners = [];
 const stats = window.__zrs = { frames: 0, workerFrames: 0, runners, settings, lastFrameAt: 0 };
 
 // ---------------- downloads ----------------
-// Everything after the page itself goes through one gate shared with the program workers (source/net.js): on a host
-// that answers 429/503 all downloads wait together, the player sees that, and after the waits a retry button.
+// Everything after the page itself goes through one gate (source/net.js): on a host that answers 429/503 all
+// downloads wait together, the player sees that, and after the waits a retry button. The program workers download
+// nothing: the page puts the CD files in shared memory for them, ahead of use (source/ahead.js).
 // The worker code, fonts and file index are fetched once per page; each program's .wasm once per page too.
 const BUILD = typeof __ZRS_BUILD__ === 'object' ? __ZRS_BUILD__ : { id: 'dev', files: {} };
-const net = { sab: createGateBuffer(), epoch: Date.now() };
 let netTimer = 0;
-const gate = new Gate(net.sab, net.epoch, { onBusy: ms => netBusy(ms), onClear: () => netBusy(0) });
+const gate = new Gate(createGateBuffer(), Date.now(), { onBusy: ms => netBusy(ms), onClear: () => netBusy(0) });
 stats.build = BUILD;
 function netBusy(ms) {
   clearInterval(netTimer);
@@ -59,7 +60,7 @@ function loadFailed(err, retry) {
   $('#stalled-text').textContent = err instanceof HttpError
     ? `Het spel kan ${err.file} niet laden (${err.status >= 300 ? 'HTTP ' + err.status : 'de download breekt steeds af'}).` + (busy && err.status >= 300 ? ' De server krijgt nu te veel verzoeken.' : '')
     : `Laden is mislukt: ${err && err.message || err}`;
-  retryAction = retry;
+  const waiting = retryAction; retryAction = () => { waiting?.(); retry(); };
   $('#stalled').hidden = false; $('#loading').hidden = true;
   stats.stalled = (stats.stalled || 0) + 1;
 }
@@ -89,7 +90,16 @@ async function checked(file) {
 }
 let shared = null;
 const programs = new Map();
-const cdFiles = new Map();   // CD files a program read: a program started later gets them instead of downloading again
+// CD files each program reads at its start: loaded behind "Laden…". The other picture libraries of the game follow while
+// it runs, in the order a mission needs them. Any other file is small and fetched when a program opens it.
+const AT_START = { 'MB4.EXE': ['MB4.EXE', 'MB4DLL.DLL', 'MBDATA1.MBD'], 'MB4EDIT.EXE': ['MB4EDIT.EXE', 'MB4DLL.DLL', 'MBDATA1.MBD'], 'MB4RECS.EXE': ['MB4RECS.EXE'] };
+const WHILE_PLAYING = { 'MB4.EXE': ['MB4DLL3.DLL', 'MB4DLL2.DLL', 'MB4DLL4.DLL'] };
+const onCd = names => (names || []).map(f => 'D:\\' + f);
+const cdFile = (url, size) => gate.get(url, b => b.byteLength === size);
+/** a file a program waits for: after the last refusal the player decides when to ask again */
+async function cdFileWanted(url, size) {
+  for (;;) try { return await cdFile(url, size); } catch (e) { await new Promise(r => loadFailed(e, r)); }
+}
 function loadShared() {
   return shared ||= (async () => {
     const faces = [['PortSans', 'LiberationSans-Regular.ttf', '400'], ['PortSans', 'LiberationSans-Bold.ttf', '700'],
@@ -101,7 +111,10 @@ function loadShared() {
       ...faces.map(async ([family, file, weight]) => [family, weight, await gate.get(new URL('fonts/' + file, BASE))]),
     ]);
     const workerUrl = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
-    return { workerUrl, index, fonts };
+    for (const [p, f] of Object.entries(index)) f.url = new URL('game/d/' + p.slice(3), BASE).href;
+    const store = createStore(index);
+    const ahead = new Ahead(store, index, {}, cdFile, () => { if (!retryAction) { gate.reset(); netBusy(0); } });
+    return { workerUrl, index, fonts, store, ahead };
   })().catch(e => { shared = null; throw e; });
 }
 function loadProgram(id) {
@@ -128,30 +141,33 @@ class Runner {
   }
   async boot() {
     let shared, prog;
-    try { [shared, prog] = await Promise.all([loadShared(), loadProgram(this.info.id)]); }
+    try {
+      [shared, prog] = await Promise.all([
+        loadShared().then(async s => { await Promise.all(onCd(AT_START[this.file]).map(p => s.ahead.load(p))); return s; }),
+        loadProgram(this.info.id)]);
+    }
     catch (e) {
       if (this.exited) return;
       if (e instanceof StaleBuild) { showStale(); return; }
       loadFailed(e, () => this.boot()); return;
     }
     if (this.exited) return;
+    this.ahead = shared.ahead;
     this.worker = new Worker(shared.workerUrl, { type: 'module', name: this.info.id });
     this.worker.onmessage = e => this.onMessage(e.data);
     this.worker.onerror = e => fatal(`${this.info.title}: ${e.message || 'fout in de worker'}`);
     // C: as it is now (a program started later sees the files the others wrote)
     this.worker.postMessage({ type: 'start', program: this.info.id, base: BASE, channel: this.ch, files: drive.entries().concat(dirEntries()),
       audio: audio.available, cmdline: this.cmdline, debug: params.get('debug') === 'log', debugText: params.get('debug') === 'text',
-      build: BUILD.id, module: prog.module, meta: prog.meta, index: shared.index, fonts: shared.fonts, net, cd: [...cdFiles] });
+      build: BUILD.id, module: prog.module, meta: prog.meta, index: shared.index, fonts: shared.fonts, store: shared.store });
   }
   setPaused(p) { Atomics.store(this.ctl, CTL.PAUSED, p ? 1 : 0); Atomics.notify(this.ctl, CTL.PAUSED); }
   input(ev) { this.ring.event(ev); }
   onMessage(msg) {
     switch (msg.type) {
-      case 'started': if (this === active) $('#loading').hidden = true; break;
-      case 'cdfile': cdFiles.set(msg.path, msg.bytes); break;
-      case 'busy': netBusy(msg.ms); break;
-      case 'unbusy': netBusy(0); break;
-      case 'stalled': loadFailed(new HttpError(msg.file, msg.status, true), () => { Atomics.store(this.ctl, CTL.RETRY, 1); Atomics.notify(this.ctl, CTL.RETRY); }); break;
+      case 'started': if (this === active) $('#loading').hidden = true; this.ahead.want(onCd(WHILE_PLAYING[this.file])); break;
+      case 'need': this.ahead.need(msg.path, cdFileWanted); break;
+      case 'read': (stats.reads ||= []).push({ path: msg.path, waited: msg.waited }); break;
       case 'stale': showStale(); this.onExit(-1); break;
       case 'file':
         drive.set(msg.path, msg.entry);

@@ -1,0 +1,106 @@
+{
+ "date": "2027-01-01T06:33:44.772Z",
+ "dir": "dist",
+ "results": [
+  {
+   "line": "4g",
+   "simulated": {
+    "delayMs": 70,
+    "bytesPerSecond": 1500000,
+    "gzip": true
+   },
+   "engine": "firefox",
+   "fast": false,
+   "parts": {
+    "start": {
+     "waited": 1,
+     "files": [
+      "MB4.EXE 1",
+      "MB4DLL.DLL 1",
+      "MBDATA1.MBD 0"
+     ]
+    },
+    "Vuilnis Vernietigen": {
+     "waited": 0,
+     "files": [
+      "MB4DLL3.DLL 0"
+     ]
+    },
+    "Grotten Zoeken": {
+     "waited": 2,
+     "files": [
+      "MB4DLL4.DLL 2"
+     ]
+    },
+    "Getallen Recyclen": {
+     "waited": 0,
+     "files": []
+    },
+    "Sprongen Maken": {
+     "waited": 0,
+     "files": []
+    },
+    "Sommenmaker": {
+     "waited": 1,
+     "files": [
+      "MB4EDIT.EXE 0",
+      "MB4DLL.DLL 1",
+      "MBDATA1.MBD 0"
+     ]
+    }
+   },
+   "checks": [
+    {
+     "name": "game starts",
+     "ok": true,
+     "detail": "3.1 s"
+    },
+    {
+     "name": "no black screen for files after \"Laden…\"",
+     "ok": true,
+     "detail": "1 ms"
+    },
+    {
+     "name": "sums answered",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Grotten Zoeken: sound events",
+     "ok": true,
+     "detail": "10"
+    },
+    {
+     "name": "Getallen Recyclen: sound events",
+     "ok": true,
+     "detail": "2"
+    },
+    {
+     "name": "Sprongen Maken: sound events",
+     "ok": true,
+     "detail": "18"
+    },
+    {
+     "name": "the last activity plays",
+     "ok": true,
+     "detail": "375 -> 451 frames"
+    },
+    {
+     "name": "Sommenmaker opens",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "play never waits for a download",
+     "ok": true,
+     "detail": "3 ms"
+    },
+    {
+     "name": "no errors",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  }
+ ]
+}

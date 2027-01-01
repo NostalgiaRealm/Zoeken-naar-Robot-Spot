@@ -16,7 +16,6 @@ function worker() {
   const q = new URL(location.href).searchParams, name = q.get('test'), size = 262144, A = 1000, N = 100000;
   const file = q.get('file') || 'data.bin';
   const dataUrl = (f = file) => `${location.origin}/cut/${q.get('id')}/${q.get('k')}/${q.get('mode')}/${f}`;
-  const manual = () => { postMessage({ manual: true }); };
   const p = (s) => '/r/' + s.split('/').map(encodeURIComponent).join('/');
   const nap = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
   const D = { RS: 'source/net.js' };
@@ -24,7 +23,6 @@ function worker() {
   const W = [0, size], R = [A, A + N];
   const T = {
     'Robot Spot|page whole file': [W, async () => { const m = await load('RS'); return new Uint8Array(await new m.Gate(m.createGateBuffer(), Date.now()).get(dataUrl(), (b) => b.byteLength === size)); }],
-    'Robot Spot|sync whole file': [W, async () => { const m = await load('RS'); const b = new m.Gate(m.createGateBuffer(), Date.now()).getSync(dataUrl(), manual, size); if (b.length !== size) throw Error(`${b.length} bytes instead of ${size} (worker.js fetchSync)`); return b; }],
   };
   if (name === 'list') postMessage({ list: Object.keys(T) });
   else (async () => {
@@ -61,7 +59,7 @@ const srv = http.createServer((q, s) => {
 await new Promise((r) => srv.listen(0, '127.0.0.1', r)); const base = `http://127.0.0.1:${srv.address().port}`;
 const br = await pw[process.argv[2] || 'chromium'].launch(), ctx = await br.newContext(), run = async (query, limit = 40000) => {
   const pg = await ctx.newPage(); await pg.goto(base + '/');
-  const out = await pg.evaluate(([src, limit]) => new Promise((ok) => { const t0 = performance.now(); const w = new Worker(src, { type: 'module' }); const end = (x) => { w.terminate(); ok(x); }; setTimeout(() => end({ result: 'no answer in time', ms: limit }), limit); w.onerror = (e) => end({ result: 'WORKER ' + e.message }); w.onmessage = (e) => end(e.data.manual ? { result: 'ASKS PLAYER', ms: Math.round(performance.now() - t0) } : e.data); }), ['/w.js?' + new URLSearchParams(query), limit]);
+  const out = await pg.evaluate(([src, limit]) => new Promise((ok) => { const w = new Worker(src, { type: 'module' }); const end = (x) => { w.terminate(); ok(x); }; setTimeout(() => end({ result: 'no answer in time', ms: limit }), limit); w.onerror = (e) => end({ result: 'WORKER ' + e.message }); w.onmessage = (e) => end(e.data); }), ['/w.js?' + new URLSearchParams(query), limit]);
   await pg.close(); return out; };
 const { list } = await run({ test: 'list' }); let id = 0; const cases = [];
 for (const t of list) for (const [k, mode] of [[0, 'end'], [1, 'end'], [3, 'end'], [1, 'drop'], [3, 'drop']]) cases.push({ t, k, mode, id: 'c' + id++ });

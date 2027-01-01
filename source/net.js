@@ -1,12 +1,12 @@
 // Downloads that survive a host with a request limit. Such a host answers 429 (or 503) for a while; then every
-// download of the page and of its program workers waits together and tries again, instead of taking the error page
-// for game data. The gate is a small SharedArrayBuffer the page hands to every worker:
+// download waits together and tries again, instead of taking the error page for game data. The page does all
+// downloads, also those for the program workers (ahead.js). The gate is a small SharedArrayBuffer:
 //   [0] resume time (ms since `epoch`), [1] refusals in a row with no good answer in between, [2] 1 once refused.
 // Waits: Retry-After (seconds or a date), else 1, 2, 4, 8, 16 and 30 s; after that the player gets a retry button.
 const BUSY = new Set([429, 503]);
 const ROUNDS = 7;              // refusals in a row before the player is asked: waits of 1, 2, 4, 8, 16 and 30 s
 const MAX_WAIT_MS = 30000;
-const BUSY_AT_ONCE = 2;        // once refused, only this many downloads of one page or worker run at a time
+const BUSY_AT_ONCE = 2;        // once refused, only this many downloads run at a time
 const R_AT = 0, R_ROUNDS = 1, R_LIMITED = 2;
 
 export const createGateBuffer = () => new SharedArrayBuffer(16);
@@ -32,14 +32,8 @@ function lengthOk(len, contentLength, contentEncoding) {
   return contentLength == null || contentLength === '' || Number(contentLength) === len;
 }
 
-/**
- * The address for asking again after a short answer: a synchronous request cannot pass the cache in every browser
- * (WebKit and Firefox may hand back the short body they kept), another address does. Servers ignore the addition.
- */
-const askAgain = (url) => `${url}${String(url).includes('?') ? '&' : '?'}retry=${Date.now().toString(36)}`;
-
 export class Gate {
-  /** sab: createGateBuffer() shared by the page and its workers; epoch: Date.now() of the page at start. */
+  /** sab: createGateBuffer(); epoch: Date.now() of the page at start. */
   constructor(sab, epoch, { onBusy = () => {}, onClear = () => {} } = {}) {
     this.s = new Int32Array(sab); this.epoch = epoch; this.onBusy = onBusy; this.onClear = onClear;
     this.running = 0; this.queue = []; this.requests = 0;
@@ -104,34 +98,5 @@ export class Gate {
     let value;
     await this.get(url, (body) => { try { value = JSON.parse(new TextDecoder().decode(body)); return true; } catch { return false; } });
     return value;
-  }
-
-  /**
-   * Synchronous GET for a worker (it may block): waits with Atomics.wait on 429/503, and when the connection breaks or
-   * fewer bytes than the file has (size, when known) arrive. When the waits run out it calls
-   * stalled(error), which blocks until the player asks to try again (or throws to give up), and starts over.
-   */
-  getSync(url, stalled, size = null) {
-    const nap = new Int32Array(new SharedArrayBuffer(4));
-    for (let again = false; ; again = true) {
-      const left = this.left();
-      if (left > 0) Atomics.wait(nap, 0, 0, left);
-      const sentAt = this.now(); this.requests++;
-      const x = new XMLHttpRequest();
-      x.open('GET', again ? askAgain(url) : url, false); x.responseType = 'arraybuffer';
-      let status = 0;
-      try { x.send(); status = x.status; } catch { /* the connection broke */ }
-      if (status === 200) {
-        const body = new Uint8Array(x.response);
-        if (lengthOk(body.length, x.getResponseHeader('Content-Length'), x.getResponseHeader('Content-Encoding')) && !(size != null && body.length < size)) {
-          this.good();
-          return body;
-        }
-      }
-      if (status && status !== 200 && !BUSY.has(status)) throw new HttpError(url, status, false);
-      const ms = this.refused(sentAt, status ? x.getResponseHeader('Retry-After') : null);
-      if (this.rounds() >= ROUNDS) { stalled(new HttpError(url, status, true)); this.reset(); continue; }
-      this.waiting = true; this.onBusy(ms, url);
-    }
   }
 }
